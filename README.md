@@ -5,17 +5,17 @@ Each project is taught in 20 parts, one for each working day, from setup to the 
 | No. | Project | Status | Live demo |
 |---|---|---|---|
 | 1 | [AI Resume Skill-Gap Analyzer](01-resume-skill-gap-analyzer/README.md) | Ready | [Open demo](https://django-ai-01-resume-skill-gap.vercel.app) |
-| 2 | Smart Lost-and-Found Matcher | Coming soon | |
-| 3 | AI Mock Interview Room | Coming soon | |
+| 2 | [Smart Lost-and-Found Matcher](02-smart-lost-and-found/README.md) | Ready |  |
+| 3 | [AI Mock Interview Room](03-mock-interview-room/README.md) | Ready |  |
 | 4 | Voice Lecture-to-Notes Converter | Coming soon | |
-| 5 | AI Food Recipe Finder | Coming soon | |
+| 5 | [AI Food Recipe Finder](05-food-recipe-finder/README.md) | Ready |  |
 | 6 | Plant Disease Identifier | Coming soon | |
-| 7 | Fake Product Review Detector | Coming soon | |
-| 8 | AI Travel Day Planner | Coming soon | |
+| 7 | [Fake Product Review Detector](07-fake-review-detector/README.md) | Ready |  |
+| 8 | [AI Travel Day Planner](08-travel-day-planner/README.md) | Ready |  |
 | 9 | Code Explanation and Debug Tool | Coming soon | |
 | 10 | AI Book Recommendation Platform | Coming soon | |
 | 11 | Image Caption and Hashtag Maker | Coming soon | |
-| 12 | Skill-Based Team Finder | Coming soon | |
+| 12 | [Skill-Based Team Finder](12-skill-based-team-finder/README.md) | Ready |  |
 | 13 | Personal Expense Insight Tool | Coming soon | |
 | 14 | AI Grammar and Tone Rewriter | Coming soon | |
 | 15 | Mental Wellness Journal | Coming soon | |

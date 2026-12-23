@@ -1,7 +1,6 @@
 """Writes the main README and one README per finished project."""
 import json
 from pathlib import Path
-import importlib.util
 HERE = Path(__file__).resolve().parent; REPO = HERE.parent
 NAMES = ["AI Resume Skill-Gap Analyzer", "Smart Lost-and-Found Matcher", "AI Mock Interview Room", "Voice Lecture-to-Notes Converter", "AI Food Recipe Finder", "Plant Disease Identifier", "Fake Product Review Detector", "AI Travel Day Planner", "Code Explanation and Debug Tool", "AI Book Recommendation Platform", "Image Caption and Hashtag Maker", "Skill-Based Team Finder", "Personal Expense Insight Tool", "AI Grammar and Tone Rewriter", "Mental Wellness Journal", "Weather-Based Outfit Recommender", "AI Fitness Workout Generator", "Movie Mood Recommendation App", "Smart Document Summarizer", "AI Email Reply Generator", "Blood Donor Finder", "Second-Hand Product Marketplace", "Local Service Finder", "Pet Care Assistant", "Digital Recipe Notebook", "Online Skill Exchange", "AI Language Pronunciation Assistant", "Smart Parking Slot Finder", "Image-Based Plant Identifier", "AI News Summary and Bias Detector"]
 rows = []
@@ -10,13 +9,15 @@ for i, name in enumerate(NAMES, 1):
     complete = m.exists() and (REPO / json.loads(m.read_text())['folder'] / 'final-presentation.pptx').exists() and (REPO / 'demos' / json.loads(m.read_text())['folder']).exists()
     if not complete:
         rows.append(f"| {i} | {name} | Coming soon | |"); continue
-    meta = json.loads(m.read_text()); rows.append(f"| {i} | [{name}]({meta['folder']}/README.md) | Ready | {('[Open demo](' + meta['demo'] + ')') if meta.get('demo') else ''} |")
+    meta = json.loads(m.read_text())
+    links = json.loads((HERE / 'demo_links.json').read_text()); meta['demo'] = links.get(str(i))
+    rows.append(f"| {i} | [{name}]({meta['folder']}/README.md) | Ready | {('[Open demo](' + meta['demo'] + ')') if meta.get('demo') else ''} |")
     o = [f"# {name}", "", meta["tagline"] + ".", "", f"![Finished project]({'part-%02d' % meta['parts']}/screenshot.png)", "",
          *([f"**Live demo:** {meta['demo']} (login: `demo` / `demo-pass-123`)", ""] if meta.get("demo") else []),
          "## 20-day plan", "", "Every folder is a complete project that runs on its own.", "", "| Day | Lesson | Slides | Task |", "|---|---|---|---|"]
     for n in range(1, meta["parts"] + 1):
-        spec = importlib.util.spec_from_file_location("x", HERE / f"p{i:02d}/part{n:02d}.py"); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
-        o.append(f"| {n} | [{mod.LESSON['title']}](part-{n:02d}/README.md) | [PPT](part-{n:02d}/lesson-{n:02d}.pptx) | [Task](part-{n:02d}/TASK.txt) |")
+        title = (REPO / meta["folder"] / f"part-{n:02d}/README.md").read_text().splitlines()[0].split(": ", 1)[1]
+        o.append(f"| {n} | [{title}](part-{n:02d}/README.md) | [PPT](part-{n:02d}/lesson-{n:02d}.pptx) | [Task](part-{n:02d}/TASK.txt) |")
     o += ["", "For the last day: [final-presentation.pptx](final-presentation.pptx). Students add their own name and college.", ""]
     (REPO / meta["folder"] / "README.md").write_text("\n".join(o))
 (REPO / "README.md").write_text("\n".join(["# 30 Django AI Projects for a One-Month Internship", "",
