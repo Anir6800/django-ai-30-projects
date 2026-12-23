@@ -1,0 +1,39 @@
+{% extends "journal/base.html" %}
+
+{% block title %}Privacy | Wellness Journal{% endblock %}
+
+{% block content %}
+<h1 class="h3">Privacy</h1>
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card card-body h-100">
+      <h2 class="h5">{% if lock %}Change your PIN{% else %}Add a PIN{% endif %}</h2>
+      <p class="text-secondary">Useful when other people sometimes use your phone or laptop.
+        The journal closes after 10 minutes without use.</p>
+      <form method="post">
+        {% csrf_token %}
+        {% include "journal/_fields.html" %}
+        <button class="btn btn-brand" type="submit">Save PIN</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card card-body h-100">
+      <h2 class="h5">Your journal is {% if lock %}protected with a PIN{% else %}open after login{% endif %}</h2>
+      <ul>
+        <li>Only you can read your entries on this website.</li>
+        <li>Your PIN and password are saved as a hash, not as plain text.</li>
+        <li>The text is not encrypted. The person who runs the server could read the database.</li>
+      </ul>
+      {% if lock %}
+      <form method="post" action="{% url 'lock_now' %}" class="mb-2">
+        {% csrf_token %}
+        <button class="btn btn-outline-secondary btn-sm">Lock now</button>
+      </form>
+      <a href="{% url 'remove_pin' %}">Remove the PIN</a>
+      {% endif %}
+      <!-- data -->
+    </div>
+  </div>
+</div>
+{% endblock %}

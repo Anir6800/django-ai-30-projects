@@ -1,0 +1,18 @@
+{% extends "fitness/base.html" %}
+
+{% block title %}{{ plan }} | Workout Planner{% endblock %}
+
+{% block content %}
+<a href="{% url 'plan_list' %}">Back to my plans</a>
+<div class="d-flex justify-content-between align-items-center my-3">
+  <h1 class="h3 mb-0">{{ plan }}</h1>
+  <a class="btn btn-outline-danger btn-sm" href="{% url 'plan_delete' plan.pk %}">Delete</a>
+</div>
+{% include "fitness/_tips.html" with tips=plan.tips source=plan.source %}
+<div class="row g-3">
+  {% for day in days %}
+  <div class="col-md-6 col-lg-4">{% include "fitness/_day.html" %}</div>
+  {% endfor %}
+</div>
+<p class="text-secondary mt-3">You may skip any exercise or any day. Doing less is always allowed.</p>
+{% endblock %}

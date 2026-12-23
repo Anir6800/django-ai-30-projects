@@ -1,0 +1,29 @@
+{% extends "plantid/base.html" %}
+
+{% block title %}Plants | Leaf Finder{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Plants</h1>
+  <a class="btn btn-brand" href="{% url 'plant_create' %}">Add plant</a>
+</div>
+
+<div class="row g-3">
+  {% for plant in plants %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge text-bg-light border">{{ plant.plant_type }}</span>
+        {% if plant.owner_id %}<span class="badge text-bg-primary">Added by me</span>{% endif %}
+        <h2 class="h5 mt-2 mb-1">{{ plant.name }}</h2>
+        <p class="text-secondary mb-2">{{ plant.local_name }}</p>
+        <p class="mb-2">Leaf: {{ plant.get_leaf_shape_display }}</p>
+        <a href="{% url 'plant_detail' plant.pk %}">Leaf and care tips</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No plants found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

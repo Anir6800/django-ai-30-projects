@@ -1,0 +1,26 @@
+{% extends "lectures/base.html" %}
+
+{% block title %}Lectures | Lecture Notes{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Lectures</h1>
+</div>
+
+<div class="row g-3">
+  {% for lecture in lectures %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5 mb-1">{{ lecture.title }}</h2>
+        <p class="text-secondary mb-2">{{ lecture.subject }}</p>
+        <p>{{ lecture.transcript|truncatewords:18 }}</p>
+        <a href="{% url 'lecture_detail' lecture.pk %}">Read lecture</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No lectures found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

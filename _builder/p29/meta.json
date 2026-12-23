@@ -1,0 +1,10 @@
+{
+ "name": "Image-Based Plant Identifier",
+ "folder": "29-image-based-plant-identifier",
+ "parts": 20,
+ "tagline": "Upload a leaf photo, answer simple questions and see the three closest plants",
+ "app": "plantid",
+ "seed_line": "5 plant types, 15 plants",
+ "shell_code": "PlantType.objects.create(name=\"Herb\")",
+ "vercel": "django-ai-29-plant-identifier"
+}

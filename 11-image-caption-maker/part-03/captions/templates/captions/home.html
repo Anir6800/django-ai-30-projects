@@ -1,0 +1,11 @@
+{% extends "captions/base.html" %}
+
+{% block content %}
+<h1>Get a caption for your photo</h1>
+<p class="lead">Upload a photo and get captions with hashtags.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

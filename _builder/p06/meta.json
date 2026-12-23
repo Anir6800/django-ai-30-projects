@@ -1,0 +1,10 @@
+{
+ "name": "Plant Disease Identifier",
+ "folder": "06-plant-disease-identifier",
+ "parts": 20,
+ "tagline": "Check a leaf photo for colour signs and see possible plant diseases",
+ "app": "plantcare",
+ "seed_line": "7 crops, 15 diseases",
+ "shell_code": "Crop.objects.create(name=\"Tomato\", local_name=\"Tamatar\")",
+ "vercel": "django-ai-06-plant-disease"
+}

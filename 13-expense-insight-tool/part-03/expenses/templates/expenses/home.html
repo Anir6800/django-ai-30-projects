@@ -1,0 +1,11 @@
+{% extends "expenses/base.html" %}
+
+{% block content %}
+<h1>Know where your money goes</h1>
+<p class="lead">Compare months, set budgets and save money.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

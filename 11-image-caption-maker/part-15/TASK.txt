@@ -1,0 +1,25 @@
+============================================================
+IMAGE CAPTION AND HASHTAG MAKER
+DAY 15 OF 20: SAVE SUGGESTIONS AND USE A CAPTION
+============================================================
+
+GOAL
+Save every set of suggestions, and let the user choose one caption and copy it.
+
+YOUR TASK
+1. Create a Suggestion model that stores captions and hashtags.
+2. Save every set of suggestions automatically.
+3. Add a button that puts one caption into the post.
+4. Create a history page.
+5. Add a Copy text button.
+
+YOU ARE DONE WHEN
+[ ] Two sets of suggestions appear in the history
+[ ] Another user cannot open your suggestion
+
+EXTRA CHALLENGE (OPTIONAL)
+Mark the caption that is used now with a small badge on the suggestion page.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Save suggestions and use a caption"

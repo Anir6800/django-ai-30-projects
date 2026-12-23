@@ -1,0 +1,19 @@
+{% extends "exchange/base.html" %}
+
+{% block title %}{{ skill.name }} | Skill Exchange{% endblock %}
+
+{% block content %}
+<a href="{% url 'skill_list' %}">Back to skills</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ skill.name }}</h1>
+    <p class="text-secondary">{{ skill.get_category_display }}</p>
+    {{ skill.description|linebreaks }}
+    {% if skill.first_session %}
+    <p><strong>First session:</strong> {{ skill.first_session }}</p>
+    {% endif %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'skill_update' skill.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'skill_delete' skill.pk %}">Delete</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "writer/base.html" %}
+
+{% block title %}History | Tone Rewriter{% endblock %}
+
+{% block content %}
+<h1 class="h3">My history</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Draft</th><th>Tone</th><th>Changes</th><th></th></tr></thead>
+    <tbody>
+      {% for rewrite in rewrites %}
+      <tr>
+        <td class="text-nowrap">{{ rewrite.created_at|date:"d M Y" }}</td>
+        <td>{{ rewrite.draft.title }}</td>
+        <td>{{ rewrite.tone|title }}</td>
+        <td><strong>{{ rewrite.changes|length }}</strong></td>
+        <td><a href="{% url 'rewrite_detail' rewrite.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No results yet. <a href="{% url 'rewrite_draft' %}">Rewrite a draft</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

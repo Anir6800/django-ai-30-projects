@@ -1,0 +1,10 @@
+{% extends "news/base.html" %}
+
+{% block title %}Check | Fair Reader{% endblock %}
+
+{% block content %}
+<a href="{% url 'article_detail' article.pk %}">Back to article</a>
+<h1 class="h3 mt-3">{{ article.title }}</h1>
+<p class="text-secondary">{{ article.source_name }}</p>
+{% include "news/_report.html" %}
+{% endblock %}

@@ -1,0 +1,24 @@
+============================================================
+ONLINE SKILL EXCHANGE
+DAY 17 OF 20: DASHBOARD AND CHARTS
+============================================================
+
+GOAL
+Show your exchanges in three numbers, and two charts with demand and supply for your skills.
+
+YOUR TASK
+1. Show the number of requests, active exchanges and messages.
+2. Draw a chart of students who want your skills.
+3. Draw a chart of students who teach what you want.
+4. Show a friendly message when there is no profile.
+
+YOU ARE DONE WHEN
+[ ] Both charts are visible after you make a profile
+[ ] A new user sees a message, not an error
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a chart of the 5 most wanted skills in the whole college.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 17: Dashboard and charts"

@@ -1,0 +1,25 @@
+============================================================
+IMAGE CAPTION AND HASHTAG MAKER
+DAY 14 OF 20: CAPTIONS FROM GEMINI AI
+============================================================
+
+GOAL
+Let Gemini look at the photo and write captions, and use our own sentences when there is no key or internet.
+
+YOUR TASK
+1. Create a .env file and read it in settings.
+2. Send the photo and a question to Gemini.
+3. Check that the answer has three captions and some hashtags.
+4. Show on the page which source was used.
+
+YOU ARE DONE WHEN
+[ ] The page works without a key
+[ ] .env is listed in .gitignore
+[ ] Turning off the internet does not crash the page
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the user choose the language of the caption, for example Hindi or Marathi.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Captions from Gemini AI"

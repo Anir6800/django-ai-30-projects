@@ -1,0 +1,34 @@
+{% extends "speaking/base.html" %}
+
+{% block title %}History | Speak Better{% endblock %}
+
+{% block content %}
+<h1 class="h3">My practice</h1>
+<form class="d-flex gap-2 mb-3" method="get">
+  <select class="form-select w-auto" name="result" aria-label="Result filter">
+    <option value="">All results</option>
+    <option value="practise" {% if result == "practise" %}selected{% endif %}>Below 80%</option>
+    <option value="good" {% if result == "good" %}selected{% endif %}>80% and above</option>
+  </select>
+  <button class="btn btn-brand" type="submit">Filter</button>
+</form>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Language</th><th>Phrase</th><th>Score</th><th></th></tr></thead>
+    <tbody>
+      {% for attempt in page %}
+      <tr>
+        <td>{{ attempt.created_at|date:"d M Y" }}</td>
+        <td>{{ attempt.phrase.language }}</td>
+        <td lang="{{ attempt.phrase.language.code }}">{{ attempt.phrase }}</td>
+        <td><strong>{{ attempt.score }}%</strong></td>
+        <td><a href="{% url 'attempt_detail' attempt.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No attempts found. <a href="{% url 'phrase_list' %}">Choose a phrase</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "speaking/_pagination.html" %}
+{% endblock %}

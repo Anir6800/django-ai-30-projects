@@ -1,0 +1,25 @@
+============================================================
+VOICE LECTURE-TO-NOTES CONVERTER
+DAY 12 OF 20: UPLOAD LECTURE AUDIO SAFELY
+============================================================
+
+GOAL
+Upload an MP3 or WAV file, check that it is real audio, and play it only for its owner.
+
+YOUR TASK
+1. Add an audio field to Lecture.
+2. Accept only real MP3 and WAV files up to 14 MB.
+3. Play the audio on the detail page.
+4. Delete the file from the disk when the lecture is deleted.
+
+YOU ARE DONE WHEN
+[ ] The sample audio plays on the page
+[ ] A renamed text file is refused
+[ ] Another user gets a 404 for your audio
+
+EXTRA CHALLENGE (OPTIONAL)
+Also accept .ogg files. Their first bytes are OggS.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Upload lecture audio safely"

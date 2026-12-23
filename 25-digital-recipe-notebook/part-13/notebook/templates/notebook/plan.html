@@ -1,0 +1,52 @@
+{% extends "notebook/base.html" %}
+
+{% block title %}Week plan | Recipe Notebook{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+  <h1 class="h3 mb-0 me-auto">Week of {{ plan.start|date:"d M Y" }}</h1>
+  <a class="btn btn-outline-secondary btn-sm" href="?week={{ plan.previous|date:'Y-m-d' }}">Previous week</a>
+  <a class="btn btn-outline-secondary btn-sm" href="?week={{ plan.next|date:'Y-m-d' }}">Next week</a>
+</div>
+<div class="row g-3">
+  <div class="col-lg-3">
+    <form method="post" class="card card-body">
+      {% csrf_token %}
+      {% include "notebook/_fields.html" %}
+      <button class="btn btn-brand" type="submit">Add meal</button>
+    </form>
+  </div>
+  <div class="col-lg-4">
+    <div class="card card-body">
+      <h2 class="h5">Meals</h2>
+      {% for day, meals in plan.days %}
+      <div class="border-top py-2" data-date="{{ day|date:'Y-m-d' }}">
+        <strong>{{ day|date:"D d M" }}</strong>
+        {% for meal in meals %}
+        <form method="post" action="{% url 'plan_delete' meal.pk %}" class="d-flex justify-content-between">
+          {% csrf_token %}
+          <span>{{ meal.get_meal_display }}: {{ meal.recipe.title }} for {{ meal.servings }}</span>
+          <button class="btn btn-link btn-sm text-danger p-0" aria-label="Remove {{ meal.recipe.title }}">Remove</button>
+        </form>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card card-body">
+      <h2 class="h5">Shopping list</h2>
+      {% if plan.items %}
+      <table class="table table-sm mb-0">
+        {% for item in plan.items %}
+        <tr><td>{{ item.name }}</td><td class="fw-semibold text-nowrap">{{ item.amount }}</td>
+          <td class="small text-secondary">{{ item.recipes|join:", " }}</td></tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p class="mb-0">Add a meal. Its ingredients will appear here.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

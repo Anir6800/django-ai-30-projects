@@ -1,0 +1,20 @@
+TEXT = {
+    "name": "Image-Based Plant Identifier", "brand": "Leaf Finder", "app": "plantid",
+    "headline": "Which plant is this?",
+    "subline": "Upload a leaf photo, answer four simple questions and see the three closest plants.",
+    "subline_short": "Upload a leaf photo and see the three closest plants.",
+    "about_short": "Find the name of a plant from its leaf.",
+    "about_long": "This app compares a leaf with a list of common Indian plants. It gives points\n   for shape, edge, size, smell and colour. It can be wrong, so never eat a plant because of it.",
+    "step1": "Upload a photo", "step1_text": "One clear leaf, close to the camera.",
+    "step2": "Answer four questions", "step2_text": "Shape, edge, size and smell.",
+    "step3_long": "See the three closest plants", "step3": "See three matches", "step3_text": "With points and reasons.",
+    "entity": "plant", "form": "PlantForm", "jobs_word": "plants",
+    "color": "#4d7c0f", "color_dark": "#365314", "color_soft": "#f7fee7", "color_border": "#d9f99d",
+    "tests": "16 tests",
+    "demo_steps": "sign up, upload a sample leaf, find its name, choose your plant, open the dashboard, open the API",
+    "private_note": "The app can be wrong. Tell your audience never to eat a plant because of this app.",
+    "uploads_note": "SQLite data and uploaded photos",
+    "more": {"dark teal": "dark green", "light teal": "light green"},
+}
+P = {"APP": "plantid", "BRAND": "Leaf Finder", "MODEL": "Plant", "FORM": "PlantForm", "ENTITY": "plant",
+     "NOUN": "a plant", "NOUNS": "plants", "URL": "plants"}

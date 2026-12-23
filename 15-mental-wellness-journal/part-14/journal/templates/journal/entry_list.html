@@ -1,0 +1,29 @@
+{% extends "journal/base.html" %}
+
+{% block title %}Journal | Wellness Journal{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Journal</h1>
+  <a class="btn btn-brand" href="{% url 'entry_create' %}">Add entry</a>
+</div>
+
+{% if not user.is_authenticated %}
+<div class="alert alert-info">These are invented sample entries.
+  <a href="{% url 'signup' %}">Sign up</a> to write your own. Only you can read them.</div>
+{% endif %}
+
+{% for entry in entries %}
+<div class="card mb-3">
+  <div class="card-body">
+    <span class="badge mood mood-{{ entry.mood }}">{{ entry.get_mood_display }}</span>
+    <h2 class="h6 mb-1">{{ entry.date|date:"l, d M Y" }}</h2>
+    <p class="small text-secondary mb-2">{{ entry.feeling_names|join:", " }}</p>
+    <p class="mb-2">{{ entry.text|truncatewords:18 }}</p>
+    <a href="{% url 'entry_detail' entry.pk %}">Open</a>
+  </div>
+</div>
+{% empty %}
+<p>Nothing here yet. Write when you feel like it.</p>
+{% endfor %}
+{% endblock %}

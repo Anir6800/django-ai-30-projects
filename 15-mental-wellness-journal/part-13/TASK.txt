@@ -1,0 +1,24 @@
+============================================================
+MENTAL WELLNESS JOURNAL
+DAY 13 OF 20: MAIN LOGIC: PATTERNS AND SAFETY
+============================================================
+
+GOAL
+Find words that appear on better and harder days, and show help contacts when an entry sounds very heavy.
+
+YOUR TASK
+1. Write a check for crisis phrases and show help contacts.
+2. Calculate the average mood of the last two weeks.
+3. Find words on better and harder days.
+4. Suggest 3 small activities that fit the mood.
+
+YOU ARE DONE WHEN
+[ ] Your friend can explain the numbers without your help
+[ ] Every page, also this one, shows the help numbers
+
+EXTRA CHALLENGE (OPTIONAL)
+Ask a counsellor at your college which phrases are missing in the list.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: patterns and safety"

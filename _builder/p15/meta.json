@@ -1,0 +1,10 @@
+{
+ "name": "Mental Wellness Journal",
+ "folder": "15-mental-wellness-journal",
+ "parts": 20,
+ "tagline": "A private journal that helps you notice patterns in your mood",
+ "app": "journal",
+ "seed_line": "10 activities, 8 sample entries",
+ "shell_code": "Activity.objects.create(title=\"Slow walk\")",
+ "vercel": "django-ai-15-wellness-journal"
+}

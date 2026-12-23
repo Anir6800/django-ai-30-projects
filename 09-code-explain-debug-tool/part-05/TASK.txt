@@ -1,0 +1,24 @@
+============================================================
+CODE EXPLANATION AND DEBUG TOOL
+DAY 5 OF 20: MODELS AND MIGRATIONS
+============================================================
+
+GOAL
+Create a database table that stores short Python programs, called snippets.
+
+YOUR TASK
+1. Create a Snippet model with title, goal, code and created date.
+2. Make the goal optional.
+3. Make and apply the migration.
+4. Add three snippets using the Django shell.
+
+YOU ARE DONE WHEN
+[ ] The migration file exists
+[ ] Snippet.objects.count() returns 3
+
+EXTRA CHALLENGE (OPTIONAL)
+In the shell, find all snippets that contain the word print using code__contains.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 5: Models and migrations"

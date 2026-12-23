@@ -1,0 +1,24 @@
+============================================================
+CODE EXPLANATION AND DEBUG TOOL
+DAY 15 OF 20: SAVE REPORTS AND SHOW HISTORY
+============================================================
+
+GOAL
+Save every check so students can open old reports and see how their code improves.
+
+YOUR TASK
+1. Create a Report model that stores the code, score and problems.
+2. Save every check automatically.
+3. Create a history page and a report page.
+4. Allow the owner to delete a report.
+
+YOU ARE DONE WHEN
+[ ] Two reports appear in the history
+[ ] Another user cannot open your report
+
+EXTRA CHALLENGE (OPTIONAL)
+Show the change in health compared with the previous report of the same snippet.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Save reports and show history"

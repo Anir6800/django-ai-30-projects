@@ -1,0 +1,10 @@
+<ul class="list-group list-group-flush">
+  {% for item in words %}
+  <li class="list-group-item d-flex justify-content-between">
+    <span><strong>{{ item.word }}</strong> <small class="text-secondary">in {{ item.times }} entries</small></span>
+    <span>average mood {{ item.average }}</span>
+  </li>
+  {% empty %}
+  <li class="list-group-item">No repeated words yet.</li>
+  {% endfor %}
+</ul>

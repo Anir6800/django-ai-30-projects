@@ -1,0 +1,24 @@
+============================================================
+MENTAL WELLNESS JOURNAL
+DAY 16 OF 20: SEARCH, FILTERS AND PAGINATION
+============================================================
+
+GOAL
+Find old entries by word, mood and date, and show five entries on each page.
+
+YOUR TASK
+1. Add a search box for a word.
+2. Add a filter for the mood.
+3. Add a date range with from and to.
+4. Show 5 entries on each page.
+
+YOU ARE DONE WHEN
+[ ] Word, mood and dates work together
+[ ] Search and page number work together
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a filter for one feeling, such as Calm.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 16: Search, filters and pagination"

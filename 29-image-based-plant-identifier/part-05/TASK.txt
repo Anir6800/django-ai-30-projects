@@ -1,0 +1,24 @@
+============================================================
+IMAGE-BASED PLANT IDENTIFIER
+DAY 5 OF 20: MODELS AND MIGRATIONS
+============================================================
+
+GOAL
+Create database tables for plants and plant types using Python classes.
+
+YOUR TASK
+1. Create a PlantType model with a name.
+2. Create a Plant model with leaf shape, edge, size, smell, colour and care.
+3. Make and apply the migrations.
+4. Add three plant types using the Django shell.
+
+YOU ARE DONE WHEN
+[ ] The migration file exists
+[ ] PlantType.objects.count() returns 3
+
+EXTRA CHALLENGE (OPTIONAL)
+Go outside, look at one leaf and write its shape, edge and size on paper.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 5: Models and migrations"

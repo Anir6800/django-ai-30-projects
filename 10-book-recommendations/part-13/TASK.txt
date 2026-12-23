@@ -1,0 +1,24 @@
+============================================================
+AI BOOK RECOMMENDATION PLATFORM
+DAY 13 OF 20: MAIN LOGIC: RECOMMEND BOOKS
+============================================================
+
+GOAL
+Learn the user's taste from ratings, give every new book a score and explain the reasons.
+
+YOUR TASK
+1. Turn ratings into points for genres and moods.
+2. Give every unread book a score from 0 to 100.
+3. Write a reason for each suggestion.
+4. Sort by score and show the best six.
+
+YOU ARE DONE WHEN
+[ ] Two mystery books with 5 stars bring more mystery books to the top
+[ ] A new user gets suggestions after choosing only a mood
+
+EXTRA CHALLENGE (OPTIONAL)
+Give extra points to books by an author the user liked.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: recommend books"

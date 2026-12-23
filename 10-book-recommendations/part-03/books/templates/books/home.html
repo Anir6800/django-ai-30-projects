@@ -1,0 +1,11 @@
+{% extends "books/base.html" %}
+
+{% block content %}
+<h1>Find your next favourite book</h1>
+<p class="lead">Rate books and get suggestions with reasons.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

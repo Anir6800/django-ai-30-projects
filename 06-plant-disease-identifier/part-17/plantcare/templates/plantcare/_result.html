@@ -1,0 +1,44 @@
+<div class="row g-3">
+  <div class="col-md-5">
+    <img class="leaf-photo large rounded" src="{% url 'leaf_photo' leaf.pk %}" alt="Photo of a {{ leaf.crop }} leaf">
+  </div>
+  <div class="col-md-7">
+    <div class="card card-body h-100">
+      <div class="d-flex justify-content-between">
+        <h2 class="h5 result-sign">
+          {% if result.sign == "brown" %}Brown areas found
+          {% elif result.sign == "yellow" %}Yellow areas found
+          {% elif result.sign == "white" %}White areas found
+          {% elif result.sign == "none" %}No clear colour sign found
+          {% else %}The leaf is not clear in this photo{% endif %}
+        </h2>
+        {% if result.sign != "unclear" %}
+        <span class="badge text-bg-light border align-self-start">Confidence: {{ result.confidence }}</span>
+        {% endif %}
+      </div>
+      {% for name, share in result.shares.items %}
+      <div class="small">{{ name|capfirst }}: {{ share }}%</div>
+      <div class="progress mb-2" style="height: 10px" role="progressbar" aria-label="{{ name }}"
+           aria-valuenow="{{ share }}" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar colour-{{ name }}" style="width: {{ share }}%"></div>
+      </div>
+      {% empty %}
+      <p>Please take a new photo. One leaf should fill most of it, on a grey or dark surface.</p>
+      {% endfor %}
+      {% if result.sign == "none" %}
+      <p class="small mb-0">This does not prove that the plant is healthy. Some diseases do not change the leaf colour.</p>
+      {% elif result.sign == "yellow" %}
+      <p class="small mb-0">Yellow leaves can also come from too much water, too little water or missing nutrients.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+<div class="card card-body mt-3">
+  <h2 class="h6">
+    What to do next
+    <span class="badge text-bg-light border">
+      {% if result.advice_source == "gemini" %}Written by Gemini AI{% else %}Demo mode{% endif %}
+    </span>
+  </h2>
+  {{ result.advice|linebreaks }}
+</div>

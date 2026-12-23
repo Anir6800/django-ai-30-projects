@@ -1,0 +1,25 @@
+============================================================
+MENTAL WELLNESS JOURNAL
+DAY 14 OF 20: GEMINI AI, ONLY WITH PERMISSION
+============================================================
+
+GOAL
+Offer a kind AI reflection, but send an entry to Gemini only after the user says yes for that entry.
+
+YOUR TASK
+1. Create a page that shows exactly what would be sent.
+2. Send the entry only when the user ticks the box.
+3. Never call the AI for an entry with crisis words.
+4. Write a demo reflection for when there is no key or no permission.
+
+YOU ARE DONE WHEN
+[ ] The box is empty every time the page opens
+[ ] Without a tick nothing is sent
+[ ] The page works without a key
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the user hide some words of the entry before it is sent.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Gemini AI, only with permission"

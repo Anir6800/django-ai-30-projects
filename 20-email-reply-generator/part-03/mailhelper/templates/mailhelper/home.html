@@ -1,0 +1,11 @@
+{% extends "mailhelper/base.html" %}
+
+{% block content %}
+<h1>Write a polite reply in one minute</h1>
+<p class="lead">Paste an email and get a polite reply.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

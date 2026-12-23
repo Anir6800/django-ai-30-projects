@@ -1,0 +1,25 @@
+{% extends "plantcare/base.html" %}
+
+{% block title %}{{ leaf }} | Plant Doctor{% endblock %}
+
+{% block content %}
+<a href="{% url 'leaf_list' %}">Back to my leaf photos</a>
+<div class="card mt-3 overflow-hidden">
+  <div class="row g-0">
+    <div class="col-md-6">
+      <img class="leaf-photo large" src="{% url 'leaf_photo' leaf.pk %}" alt="Photo of a {{ leaf.crop }} leaf">
+    </div>
+    <div class="col-md-6 card-body">
+      <h1 class="h3">{{ leaf.crop }} leaf</h1>
+      <p>{{ leaf.note|default:"No note" }}</p>
+      <p class="text-secondary">Uploaded {{ leaf.uploaded_at|date:"d M Y" }}</p>
+      <form method="post" action="{% url 'leaf_check' leaf.pk %}" class="mb-3">
+        {% csrf_token %}
+        <button class="btn btn-brand" type="submit">Check this leaf</button>
+        <div class="form-text">With a Gemini key, this sends the photo to Google. Demo mode sends nothing.</div>
+      </form>
+      <a class="btn btn-outline-danger btn-sm" href="{% url 'leaf_delete' leaf.pk %}">Delete</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

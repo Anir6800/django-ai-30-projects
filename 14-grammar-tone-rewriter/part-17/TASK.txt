@@ -1,0 +1,24 @@
+============================================================
+AI GRAMMAR AND TONE REWRITER
+DAY 17 OF 20: DASHBOARD AND CHARTS
+============================================================
+
+GOAL
+Show the student's most common mistakes with three numbers and two charts.
+
+YOUR TASK
+1. Show total rewrites, total changes and the average.
+2. Draw a line chart of the last 10 rewrites.
+3. Draw a bar chart of the most common rules.
+4. Show a friendly message when there is no data.
+
+YOU ARE DONE WHEN
+[ ] Both charts are visible after 3 rewrites
+[ ] A new user sees a message, not an error
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a chart that shows how often each tone was used.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 17: Dashboard and charts"

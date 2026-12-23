@@ -1,0 +1,33 @@
+{% extends "captions/base.html" %}
+
+{% block title %}Captions | Caption Maker{% endblock %}
+
+{% block content %}
+<a href="{% url 'post_detail' post.pk %}">Back to the post</a>
+<h1 class="h3 mt-3">Captions for "{{ post.title }}"
+  <span class="badge text-bg-light border fs-6">
+    {% if result.source == "gemini" %}Written by Gemini AI{% else %}Demo mode{% endif %}
+  </span>
+</h1>
+<p class="text-secondary">
+  {% if result.source == "gemini" %}AI can make mistakes. Read the caption before you use it.
+  {% else %}These are ready sentences, filled with your title and the light and colour of the photo.{% endif %}
+</p>
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="rounded overflow-hidden">{% include "captions/_photo.html" %}</div>
+    {% include "captions/_facts.html" %}
+  </div>
+  <div class="col-md-7">
+    {% for caption in result.captions %}
+    <div class="card card-body mb-3">
+      <p class="lead mb-0 caption">{{ caption }}</p>
+    </div>
+    {% endfor %}
+    <div class="card card-body">
+      <h2 class="h6">Hashtags</h2>
+      <p class="hashtags mb-0">{{ result.hashtags|join:" " }}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

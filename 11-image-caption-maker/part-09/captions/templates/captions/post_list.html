@@ -1,0 +1,29 @@
+{% extends "captions/base.html" %}
+
+{% block title %}Posts | Caption Maker{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Posts</h1>
+  <a class="btn btn-brand" href="{% url 'post_create' %}">New post</a>
+</div>
+
+<div class="row g-3">
+  {% for post in posts %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge text-bg-light border">{{ post.topic }}</span>
+        <span class="badge text-bg-light border">{{ post.get_mood_display }}</span>
+        <h2 class="h5 mt-2 mb-1">{{ post.title }}</h2>
+        <p class="mb-1">{{ post.caption|default:"No caption yet"|truncatewords:14 }}</p>
+        <p class="small hashtags">{{ post.hashtags }}</p>
+        <a href="{% url 'post_detail' post.pk %}">Open</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No posts found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

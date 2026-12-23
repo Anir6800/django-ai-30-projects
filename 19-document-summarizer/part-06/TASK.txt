@@ -1,0 +1,24 @@
+============================================================
+SMART DOCUMENT SUMMARIZER
+DAY 6 OF 20: ADMIN PANEL AND SAMPLE DATA
+============================================================
+
+GOAL
+Manage your data in Django's admin panel and fill the database with one command.
+
+YOUR TASK
+1. Register Category and Document in the admin.
+2. Create a superuser and log in.
+3. Write a seed_demo command that adds categories and documents.
+4. Add one more document from the admin panel.
+
+YOU ARE DONE WHEN
+[ ] You can filter documents by category in the admin
+[ ] Running seed_demo twice does not create duplicates
+
+EXTRA CHALLENGE (OPTIONAL)
+Write one short document about your favourite topic and add it to the sample data.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 6: Admin panel and sample data"

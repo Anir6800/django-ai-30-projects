@@ -1,0 +1,49 @@
+:root {
+  --brand: #1d6f8a;
+  --brand-dark: #134e63;
+  --soft: #eff8fb;
+}
+
+body { background: #f8fafc; }
+
+.navbar { background: var(--brand-dark); }
+
+.btn-brand { background: var(--brand); color: white; }
+.btn-brand:hover { background: var(--brand-dark); color: white; }
+
+.hero {
+  background: var(--soft);
+  border: 1px solid #b9dfe9;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+}
+
+.step-number {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.card { border-color: #e2e8f0; border-radius: .75rem; }
+
+/* Calm colours for the moods. No red: a low mood is not a mistake. */
+.mood { margin-bottom: 0.5rem; color: #1e293b; border: 1px solid #cbd5e1; }
+.mood-1 { background: #ddd6fe; }
+.mood-2 { background: #e0e7ff; }
+.mood-3 { background: #f1f5f9; }
+.mood-4 { background: #d9f2e6; }
+.mood-5 { background: #b8e8d0; }
+
+/* A group of checkboxes or radio buttons in one flexible row */
+div.choice-list { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+div.choice-list label { cursor: pointer; }
+input.choice-list { accent-color: var(--brand); margin-right: .35rem; }
+
+.help-box { background: var(--soft); border: 2px solid var(--brand); }
+
+.chart-box { position: relative; height: 260px; }

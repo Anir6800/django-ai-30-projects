@@ -1,0 +1,11 @@
+{% extends "writer/base.html" %}
+
+{% block content %}
+<h1>Write clear English in the right tone</h1>
+<p class="lead">Fix common mistakes and choose the right tone.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

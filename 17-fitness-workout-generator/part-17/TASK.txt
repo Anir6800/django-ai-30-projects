@@ -1,0 +1,24 @@
+============================================================
+AI FITNESS WORKOUT GENERATOR
+DAY 17 OF 20: DASHBOARD AND CHARTS
+============================================================
+
+GOAL
+Show the last four weeks in three numbers and two charts, without targets or pressure.
+
+YOUR TASK
+1. Show the number of workouts, the minutes and the usual effort.
+2. Draw a chart of minutes for each week.
+3. Draw a chart of minutes for each area.
+4. Show a friendly message when there is no data.
+
+YOU ARE DONE WHEN
+[ ] Both charts are visible after one workout
+[ ] Nothing on the page says the user must do more
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a small table with the effort of the last five workouts.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 17: Dashboard and charts"

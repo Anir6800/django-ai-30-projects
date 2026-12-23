@@ -1,0 +1,24 @@
+============================================================
+PERSONAL EXPENSE INSIGHT TOOL
+DAY 3 OF 20: TEMPLATES AND BOOTSTRAP LAYOUT
+============================================================
+
+GOAL
+Move the HTML out of Python into templates and add a Bootstrap menu shared by all pages.
+
+YOUR TASK
+1. Create a base template with a Bootstrap menu.
+2. Create home and about templates that extend it.
+3. Send a list of three steps from the home view.
+4. Show the list using a for loop.
+
+YOU ARE DONE WHEN
+[ ] Both pages share the same menu
+[ ] The three steps come from Python, not from HTML
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a footer with the current year using {% now "Y" %}.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 3: Templates and Bootstrap layout"

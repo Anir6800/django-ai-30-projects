@@ -1,0 +1,20 @@
+TEXT = {
+    "name": "Plant Disease Identifier", "brand": "Plant Doctor", "app": "plantcare",
+    "headline": "Check a leaf for signs of disease",
+    "subline": "Upload a leaf photo, see its colour signs and read about possible diseases.",
+    "subline_short": "Upload a leaf photo and see possible diseases.",
+    "about_short": "Look for signs of disease on a leaf.",
+    "about_long": "This app measures the colours in a leaf photo and lists diseases with similar signs.\n   It shows what is possible, not what is certain. Always ask an agriculture expert.",
+    "step1": "Upload a leaf photo", "step1_text": "One clear leaf, close to the camera.",
+    "step2": "Check the colours", "step2_text": "It looks for yellow, brown and white.",
+    "step3_long": "Read about possible diseases", "step3": "See what is possible", "step3_text": "Read the signs and care tips.",
+    "entity": "disease", "form": "DiseaseForm", "jobs_word": "diseases",
+    "color": "#15803d", "color_dark": "#14532d", "color_soft": "#f0fdf4", "color_border": "#bbf7d0",
+    "tests": "16 tests",
+    "demo_steps": "sign up, upload a sample leaf, check it, open the history and dashboard, open the API",
+    "private_note": "The app gives hints only. Tell your audience to ask an agriculture expert before treating a crop.",
+    "uploads_note": "SQLite data and uploaded photos",
+    "more": {"dark teal": "dark green", "light teal": "light green"},
+}
+P = {"APP": "plantcare", "BRAND": "Plant Doctor", "MODEL": "Disease", "FORM": "DiseaseForm", "ENTITY": "disease",
+     "NOUN": "a disease", "NOUNS": "diseases", "URL": "diseases"}

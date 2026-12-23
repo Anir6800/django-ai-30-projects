@@ -1,0 +1,25 @@
+============================================================
+PERSONAL EXPENSE INSIGHT TOOL
+DAY 14 OF 20: SAVING TIPS WITH GEMINI
+============================================================
+
+GOAL
+Ask Gemini for saving tips, send only totals, and use our own rules when there is no key or internet.
+
+YOUR TASK
+1. Create a .env file and read it in settings.
+2. Write rules that give 2 or 3 saving tips.
+3. Write a function that asks Gemini and sends only totals.
+4. Show on the page which one was used.
+
+YOU ARE DONE WHEN
+[ ] The page works without a key
+[ ] .env is listed in .gitignore
+[ ] The prompt has no expense notes in it
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a rule that praises the user when the total is lower than last month.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Saving tips with Gemini"

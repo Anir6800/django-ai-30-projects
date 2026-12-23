@@ -1,0 +1,20 @@
+{% extends "codehelper/base.html" %}
+
+{% block title %}Snippet | Code Helper{% endblock %}
+
+{% block content %}
+<a href="{% url 'snippet_list' %}">Back to snippets</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ snippet.title }}</h1>
+    <p class="text-secondary">
+      {{ snippet.goal|default:"No goal given" }} | Added {{ snippet.created_at|date:"d M Y" }}
+    </p>
+    <pre class="bg-light border rounded p-3">{{ snippet.code }}</pre>
+    {% if user.is_authenticated %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'snippet_update' snippet.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'snippet_delete' snippet.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

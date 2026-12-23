@@ -1,0 +1,38 @@
+{% extends "mailhelper/base.html" %}
+
+{% block title %}History | Reply Helper{% endblock %}
+
+{% block content %}
+<h1 class="h3">My history</h1>
+<form class="d-flex gap-2 mb-3" method="get">
+  <select class="form-select w-auto" name="intent" aria-label="Kind of email">
+    <option value="">All</option>
+    <option value="complaint" {% if intent == "complaint" %}selected{% endif %}>Complaint</option>
+    <option value="meeting" {% if intent == "meeting" %}selected{% endif %}>Meeting</option>
+    <option value="leave" {% if intent == "leave" %}selected{% endif %}>Leave request</option>
+    <option value="question" {% if intent == "question" %}selected{% endif %}>Question</option>
+    <option value="thanks" {% if intent == "thanks" %}selected{% endif %}>Thank you note</option>
+    <option value="other" {% if intent == "other" %}selected{% endif %}>Other</option>
+  </select>
+  <button class="btn btn-brand" type="submit">Filter</button>
+</form>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>To</th><th>Subject</th><th>Kind</th><th></th></tr></thead>
+    <tbody>
+      {% for reply in page %}
+      <tr>
+        <td class="text-nowrap">{{ reply.created_at|date:"d M Y" }}</td>
+        <td>{{ reply.email.sender_name }}</td>
+        <td>{{ reply.subject }}</td>
+        <td>{{ reply.get_intent_display }}</td>
+        <td><a href="{% url 'reply_detail' reply.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No results found. <a href="{% url 'write_reply' %}">Write a reply</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "mailhelper/_pagination.html" %}
+{% endblock %}

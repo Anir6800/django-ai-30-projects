@@ -1,0 +1,39 @@
+:root {
+  --brand: #334155;
+  --brand-dark: #1e293b;
+  --soft: #f1f5f9;
+}
+
+body { background: #f8fafc; }
+
+.navbar { background: var(--brand-dark); }
+
+.btn-brand { background: var(--brand); color: white; }
+.btn-brand:hover { background: var(--brand-dark); color: white; }
+
+.hero {
+  background: var(--soft);
+  border: 1px solid #cbd5e1;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+}
+
+.step-number {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.card { border-color: #e2e8f0; border-radius: .75rem; }
+
+.story { white-space: pre-line; line-height: 1.9; }
+.sign { padding: 0.1rem 0.3rem; border-radius: 0.25rem; border-bottom: 2px solid; }
+.sign.emotional { background: #fee2e2; border-color: #b91c1c; }
+.sign.absolute { background: #fef3c7; border-color: #b45309; }
+.sign.one-sided { background: #e0e7ff; border-color: #4338ca; }
+.sign.unnamed { background: #e2e8f0; border-color: #475569; }

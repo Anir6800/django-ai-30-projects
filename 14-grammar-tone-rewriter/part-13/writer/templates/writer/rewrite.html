@@ -1,0 +1,25 @@
+{% extends "writer/base.html" %}
+
+{% block title %}Rewrite | Tone Rewriter{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <h1 class="h3">Rewrite</h1>
+    <form method="post" class="card card-body">
+      {% csrf_token %}
+      {% include "writer/_fields.html" %}
+      <button class="btn btn-brand" type="submit">Improve my text</button>
+    </form>
+    <p class="mt-3">New text? <a href="{% url 'draft_create' %}">Add a draft</a></p>
+  </div>
+  <div class="col-lg-8">
+    {% if result %}
+      <h2 class="h4">{{ result.draft.title }}: {{ result.draft.get_tone_display }}</h2>
+      {% include "writer/_result.html" %}
+    {% else %}
+      <p class="text-secondary mt-lg-5">Choose a draft. The new text will appear here.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

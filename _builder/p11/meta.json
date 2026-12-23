@@ -1,0 +1,10 @@
+{
+ "name": "Image Caption and Hashtag Maker",
+ "folder": "11-image-caption-maker",
+ "parts": 20,
+ "tagline": "Read a photo's colours and light, and get captions and hashtags for it",
+ "app": "captions",
+ "seed_line": "8 topics, 7 posts",
+ "shell_code": "Topic.objects.create(name=\"Travel\", hashtags=\"#travel #trip\")",
+ "vercel": "django-ai-11-image-caption"
+}

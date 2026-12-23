@@ -1,0 +1,28 @@
+{% extends "plantcare/base.html" %}
+
+{% block title %}Diseases | Plant Doctor{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Plant diseases</h1>
+  <a class="btn btn-brand" href="{% url 'disease_create' %}">Add disease</a>
+</div>
+
+<div class="row g-3">
+  {% for disease in diseases %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        {% include "plantcare/_sign.html" with sign=disease.main_sign label=disease.get_main_sign_display %}
+        <h2 class="h5 mt-2 mb-1">{{ disease.name }}</h2>
+        <p class="text-secondary mb-2">{{ disease.crop }}{% if disease.crop.local_name %} ({{ disease.crop.local_name }}){% endif %}</p>
+        <p>{{ disease.signs|truncatewords:12 }}</p>
+        <a href="{% url 'disease_detail' disease.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No diseases found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

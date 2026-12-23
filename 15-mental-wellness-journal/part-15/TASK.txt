@@ -1,0 +1,24 @@
+============================================================
+MENTAL WELLNESS JOURNAL
+DAY 15 OF 20: SAVE, EXPORT AND DELETE
+============================================================
+
+GOAL
+Save reflections with their entry, and give users full control: download everything or delete everything.
+
+YOUR TASK
+1. Create a Reflection model linked to an entry.
+2. Show saved reflections on the entry page.
+3. Create a download with all data of the user.
+4. Create a page that deletes everything after a password check.
+
+YOU ARE DONE WHEN
+[ ] The downloaded file has only your own entries
+[ ] After deleting, the journal is empty
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a second download as a plain text file that is easy to print.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Save, export and delete"

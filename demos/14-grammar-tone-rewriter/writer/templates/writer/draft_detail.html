@@ -1,0 +1,23 @@
+{% extends "writer/base.html" %}
+
+{% block title %}Draft | Tone Rewriter{% endblock %}
+
+{% block content %}
+<a href="{% url 'draft_list' %}">Back to drafts</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ draft.title }}</h1>
+    <p class="text-secondary">Tone: {{ draft.get_tone_display }} | Added {{ draft.created_at|date:"d M Y" }}</p>
+    {{ draft.text|linebreaks }}
+    <p class="bg-light rounded p-3">
+      {{ count.words }} words | {{ count.sentences }} sentence{{ count.sentences|pluralize }} | about {{ count.seconds }} seconds to read
+      {% if count.long_sentences %}<br>Tip: your sentences are long. Try to stay under 20 words.{% endif %}
+    </p>
+    <a class="btn btn-brand btn-sm" href="{% url 'rewrite_draft' %}?draft={{ draft.pk }}">Rewrite this text</a>
+    {% if draft.owner == user %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'draft_update' draft.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'draft_delete' draft.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

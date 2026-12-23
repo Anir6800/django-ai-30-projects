@@ -1,0 +1,23 @@
+{% extends "outfits/base.html" %}
+
+{% block title %}What to wear | Weather Wardrobe{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <h1 class="h3">What to wear</h1>
+    <form method="post" class="card card-body">
+      {% csrf_token %}
+      {% include "outfits/_fields.html" %}
+      <button class="btn btn-brand" type="submit">Show outfits</button>
+    </form>
+  </div>
+  <div class="col-lg-8">
+    {% if weather %}
+      {% include "outfits/_result.html" %}
+    {% else %}
+      <p class="text-secondary mt-lg-5">Choose a city and an occasion. Your outfits will appear here.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

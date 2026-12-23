@@ -179,7 +179,7 @@ LESSON = dict(
               ("JSONField", "One column that can keep a Python list, such as free days."),
               ("Consent", "The person agrees first. Here the profile is hidden until the box is ticked.")],
     code=[(K.F, "class ProfileForm", 10, "Checkbox lists", ["`MultipleChoiceField` returns a list of ticked keys.", "Wrong keys are refused automatically."]),
-          (K.V, "def profile_edit", 11, "One page for new and old profiles", ["`first()` returns None when there is no profile yet.", "The user always comes from the login."]),
+          (K.V, "def profile_edit", 10, "One page for new and old profiles", ["`first()` returns None when there is no profile yet.", "The user always comes from the login."]),
           (K.M, "contact = models", 6, "Private by default", ["`default=False` hides new profiles.", "The contact is shown only to teammates later."])],
     run=RUN, open=f"{HOST}/profile/edit/",
     build=["Create the `Profile` model and migrate.", "Write `ProfileForm` with three checkbox lists.", "Add the `profile_edit` and `profile` views and URLs.", "Create `profile.html` and `_person.html`.", "Add 8 invented students to `seed_demo`."],

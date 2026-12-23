@@ -1,0 +1,24 @@
+============================================================
+AI FITNESS WORKOUT GENERATOR
+DAY 13 OF 20: MAIN LOGIC: BUILD A WEEK
+============================================================
+
+GOAL
+Write Python rules that build a weekly plan with rest days and leave out exercises that do not fit.
+
+YOUR TASK
+1. Leave out exercises that do not fit level, equipment or sore areas.
+2. Fill each workout until the minutes are used.
+3. Add a warm-up, a cool-down and rest days.
+4. Show how many exercises fit.
+
+YOU ARE DONE WHEN
+[ ] No day is longer than the chosen minutes
+[ ] Choosing 6 days still gives one rest day
+
+EXTRA CHALLENGE (OPTIONAL)
+Show the total minutes of the week above the cards.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: build a week"

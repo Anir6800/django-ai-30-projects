@@ -1,0 +1,24 @@
+============================================================
+AI BOOK RECOMMENDATION PLATFORM
+DAY 12 OF 20: READING HISTORY AND RATINGS
+============================================================
+
+GOAL
+Let users keep a reading list and rate the books they finished.
+
+YOUR TASK
+1. Create a Reading model with user, book, status and rating.
+2. Allow only one row for each user and book.
+3. Accept a rating only for finished books.
+4. Show the user's own reading list.
+
+YOU ARE DONE WHEN
+[ ] Saving the same book twice changes the old row
+[ ] Another user sees only their own list
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a short private note to each book on the list.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Reading history and ratings"

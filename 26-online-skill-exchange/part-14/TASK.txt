@@ -1,0 +1,25 @@
+============================================================
+ONLINE SKILL EXCHANGE
+DAY 14 OF 20: CONNECT THE GEMINI AI
+============================================================
+
+GOAL
+Ask Gemini for a friendly first message, and use a ready sentence pattern when there is no key.
+
+YOUR TASK
+1. Create a .env file and read it in settings.
+2. Write a function that asks Gemini for a first message.
+3. Write a demo message for when there is no key.
+4. Show on the page which one was used.
+
+YOU ARE DONE WHEN
+[ ] The page works without a key
+[ ] .env is listed in .gitignore
+[ ] Turning off the internet does not crash the page
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a dropdown to choose the language of the message.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Connect the Gemini AI"

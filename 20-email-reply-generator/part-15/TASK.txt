@@ -1,0 +1,24 @@
+============================================================
+AI EMAIL REPLY GENERATOR
+DAY 15 OF 20: SAVE, CHANGE AND COPY REPLIES
+============================================================
+
+GOAL
+Save every reply so users can change it, copy it into their mail app and find it again later.
+
+YOUR TASK
+1. Create a Reply model that stores the subject and the text.
+2. Save every reply automatically.
+3. Add a page where the user can change the reply.
+4. Add a button that copies the reply.
+
+YOU ARE DONE WHEN
+[ ] A changed reply stays changed after a refresh
+[ ] Another user cannot open your reply
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a Mark as sent button, so the user knows which replies are finished.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Save, change and copy replies"

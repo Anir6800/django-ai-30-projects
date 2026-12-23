@@ -1,0 +1,38 @@
+{% extends "mailhelper/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Reply Helper{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Replies</span><strong class="fs-2">{{ stats.count }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Emails without a reply</span><strong class="fs-2">{{ stats.waiting }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Words in a reply (average)</span><strong class="fs-2">{{ stats.average }}</strong></div></div>
+</div>
+
+{% if stats.count %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Kinds of email</h2>
+    <div class="chart-box"><canvas id="intent-chart" role="img" aria-label="Bar chart of the kinds of email"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Tone of your replies</h2>
+    <div class="chart-box"><canvas id="tone-chart" role="img" aria-label="Bar chart of tones"></canvas></div>
+  </div></div>
+</div>
+{{ stats.intent_chart|json_script:"intent-data" }}
+{{ stats.tone_chart|json_script:"tone-data" }}
+{% else %}
+<p>No results yet. <a href="{% url 'write_reply' %}">Write your first reply</a>.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'mailhelper/dashboard.js' %}"></script>
+{% endblock %}

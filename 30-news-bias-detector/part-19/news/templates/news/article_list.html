@@ -1,0 +1,49 @@
+{% extends "news/base.html" %}
+
+{% block title %}Articles | Fair Reader{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Articles</h1>
+  <a class="btn btn-brand" href="{% url 'article_create' %}">Add article</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-6">
+    <input class="form-control" type="search" name="q" value="{{ query }}"
+           placeholder="Search in titles and text" aria-label="Search articles">
+  </div>
+  <div class="col-8 col-md-4">
+    <select class="form-select" name="category" aria-label="Category">
+      <option value="">All categories</option>
+      {% for item in categories %}
+      <option value="{{ item.pk }}" {% if category == item.pk|stringformat:"s" %}selected{% endif %}>{{ item }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-4 col-md-2"><button class="btn btn-brand w-100" type="submit">Search</button></div>
+</form>
+
+<div class="row g-3">
+  {% for article in page %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge {% if article.owner %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end ms-2">
+          {% if article.owner %}My article{% else %}Sample{% endif %}
+        </span>
+        <h2 class="h5 mb-1">{{ article.title }}</h2>
+        <p class="text-secondary mb-2">
+          {{ article.source_name }} | {{ article.category }}
+        </p>
+        <p>{{ article.text|truncatewords:18 }}</p>
+        <a href="{% url 'article_detail' article.pk %}">Read article</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No articles found.</p>
+  {% endfor %}
+</div>
+{% include "news/_pagination.html" %}
+{% endblock %}

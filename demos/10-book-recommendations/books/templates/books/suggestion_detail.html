@@ -1,0 +1,15 @@
+{% extends "books/base.html" %}
+
+{% block title %}Suggestions | Book Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'suggestion_list' %}">Back to history</a>
+<h1 class="h3 mt-3">Books for you</h1>
+<p class="text-secondary">
+  {{ result.created_at|date:"d M Y, h:i A" }} | Mood: {{ result.moods|join:", "|default:"not chosen" }} |
+  Genre: {{ result.get_genre_display|default:"all" }}
+</p>
+{% include "books/_result.html" %}
+<a class="btn btn-brand btn-sm mt-3" href="{% url 'suggest' %}">Suggest again</a>
+<a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'suggestion_delete' result.pk %}">Delete</a>
+{% endblock %}

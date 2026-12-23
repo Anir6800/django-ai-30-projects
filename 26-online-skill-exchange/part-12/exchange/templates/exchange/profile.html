@@ -1,0 +1,19 @@
+{% extends "exchange/base.html" %}
+
+{% block title %}My profile | Skill Exchange{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">My profile</h1>
+  <a class="btn btn-brand" href="{% url 'profile_edit' %}">Edit profile</a>
+</div>
+<div class="card card-body">
+  {% include "exchange/_person.html" with person=profile %}
+  <hr>
+  <p class="mb-0"><strong>Search:</strong>
+    {% if profile.is_open %}Other students can find you{% else %}Your profile is hidden{% endif %}</p>
+</div>
+<div class="alert alert-info mt-3 mb-0">
+  Stay safe: meet in a public place at your college, and do not share your address or passwords.
+</div>
+{% endblock %}

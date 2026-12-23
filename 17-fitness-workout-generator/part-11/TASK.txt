@@ -1,0 +1,24 @@
+============================================================
+AI FITNESS WORKOUT GENERATOR
+DAY 11 OF 20: PRIVATE DATA FOR EACH USER
+============================================================
+
+GOAL
+Connect every exercise to its owner, so users can change only their own data.
+
+YOUR TASK
+1. Add an owner to each exercise.
+2. Show users the samples and their own exercises.
+3. Allow only the owner to edit or delete.
+4. Test with two accounts.
+
+YOU ARE DONE WHEN
+[ ] User B gets a 404 when opening user A's exercise
+[ ] Samples are visible to everyone
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a page that shows only the exercises you added.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 11: Private data for each user"

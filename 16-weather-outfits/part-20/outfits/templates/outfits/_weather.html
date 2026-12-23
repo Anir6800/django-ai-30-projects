@@ -1,0 +1,16 @@
+<div class="card card-body mb-3">
+  <div class="d-flex flex-wrap gap-4 align-items-center">
+    <div><small class="text-secondary d-block">{{ weather.city }}</small>
+      <strong class="fs-2">{{ weather.temperature }}&deg;C</strong></div>
+    <div><small class="text-secondary d-block">Feels like</small>
+      <strong class="fs-5">{{ weather.feels }}&deg;C</strong></div>
+    <div><small class="text-secondary d-block">Chance of rain</small>
+      <strong class="fs-5">{{ weather.rain }}%</strong></div>
+    {% if weather.source == "live" %}
+    <a class="badge text-bg-light border ms-auto" href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
+    {% else %}
+    <span class="badge text-bg-light border ms-auto">Sample weather, not real</span>
+    {% endif %}
+  </div>
+  {% if weather.note %}<p class="text-danger small mb-0 mt-2">{{ weather.note }} You see sample weather.</p>{% endif %}
+</div>

@@ -1,0 +1,25 @@
+============================================================
+IMAGE CAPTION AND HASHTAG MAKER
+DAY 12 OF 20: UPLOAD AND CHECK PHOTOS
+============================================================
+
+GOAL
+Add a photo to each post, check it safely and show it only to the right people.
+
+YOUR TASK
+1. Add a photo field to Post.
+2. Accept only JPG, PNG and WEBP photos up to 4 MB.
+3. Save a smaller copy without hidden data.
+4. Show the photo only to users who may see the post.
+5. Delete the file when the post is deleted.
+
+YOU ARE DONE WHEN
+[ ] The sunset photo is visible on the post page
+[ ] A fake .jpg file is refused with a clear message
+
+EXTRA CHALLENGE (OPTIONAL)
+Show a preview of the chosen photo before the form is sent.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Upload and check photos"

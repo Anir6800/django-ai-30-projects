@@ -1,0 +1,24 @@
+============================================================
+MENTAL WELLNESS JOURNAL
+DAY 18 OF 20: BUILD A REST API
+============================================================
+
+GOAL
+Offer the same features as JSON, so a mobile app or another website can use them.
+
+YOUR TASK
+1. Install Django REST Framework.
+2. Create a read-only API for activities.
+3. Create an API for the user's own entries.
+4. Protect the API with login and the PIN.
+
+YOU ARE DONE WHEN
+[ ] /api/entries/ shows JSON after login
+[ ] A locked journal is also locked in the API
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a mood filter to the API, for example /api/entries/?mood=4.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 18: Build a REST API"

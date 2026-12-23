@@ -1,0 +1,24 @@
+============================================================
+DIGITAL RECIPE NOTEBOOK
+DAY 10 OF 20: SIGNUP, LOGIN AND LOGOUT
+============================================================
+
+GOAL
+Give every student an account and allow only logged-in users to change data.
+
+YOUR TASK
+1. Create a signup page.
+2. Create a login page and a logout button.
+3. Allow only logged-in users to add, edit or delete recipes.
+4. Show the username in the menu.
+
+YOU ARE DONE WHEN
+[ ] You can sign up, log out and log in again
+[ ] A guest cannot open /recipes/add/
+
+EXTRA CHALLENGE (OPTIONAL)
+Add an email field to the signup form.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 10: Signup, login and logout"

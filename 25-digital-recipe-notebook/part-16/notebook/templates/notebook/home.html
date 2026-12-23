@@ -1,0 +1,23 @@
+{% extends "notebook/base.html" %}
+
+{% block content %}
+<section class="hero mb-4">
+  <h1 class="display-6 fw-bold">Your recipes and shopping list in one place</h1>
+  <p class="lead">Write recipes, plan meals for the week and get one shopping list with the right amounts.</p>
+  <a class="btn btn-brand btn-lg" href="{% url 'plan' %}">Plan my week</a>
+</section>
+
+<div class="row g-3">
+  {% for step in steps %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="step-number mb-3">{{ forloop.counter }}</div>
+        <h2 class="h5">{{ step.title }}</h2>
+        <p class="mb-0 text-secondary">{{ step.text }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

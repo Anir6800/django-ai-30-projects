@@ -1,0 +1,24 @@
+============================================================
+MENTAL WELLNESS JOURNAL
+DAY 11 OF 20: ONLY YOU CAN READ YOUR JOURNAL
+============================================================
+
+GOAL
+Connect every entry to its owner, so nobody else can read it, not even staff in the admin.
+
+YOUR TASK
+1. Add an owner to each entry.
+2. Show users only their own entries.
+3. Allow only the owner to edit or delete.
+4. Test with two accounts and the admin panel.
+
+YOU ARE DONE WHEN
+[ ] User B gets a 404 when opening user A's entry
+[ ] The admin shows only sample entries
+
+EXTRA CHALLENGE (OPTIONAL)
+Read about encryption: how could the text be stored so that even the database owner cannot read it?
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 11: Only you can read your journal"

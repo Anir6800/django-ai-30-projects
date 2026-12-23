@@ -1,0 +1,22 @@
+{% extends "notebook/base.html" %}
+
+{% block title %}Shopping list | Recipe Notebook{% endblock %}
+
+{% block content %}
+<a href="{% url 'shopping_list' %}">Back to my lists</a>
+<h1 class="h3 mt-3">{{ shopping }}</h1>
+<div class="row"><div class="col-lg-7">
+  <form method="post" class="card card-body">
+    {% csrf_token %}
+    {% for item in shopping.items.all %}
+    <label class="d-flex gap-2 border-bottom py-1">
+      <input class="form-check-input" type="checkbox" name="done" value="{{ item.pk }}" {% if item.done %}checked{% endif %}>
+      <span class="{% if item.done %}text-decoration-line-through text-secondary{% endif %}">{{ item.name }}</span>
+      <strong class="ms-auto">{{ item.amount }}</strong>
+    </label>
+    {% endfor %}
+    <button class="btn btn-brand mt-3" type="submit">Save ticks</button>
+  </form>
+  <a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'shopping_delete' shopping.pk %}">Delete</a>
+</div></div>
+{% endblock %}

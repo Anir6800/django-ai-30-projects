@@ -1,0 +1,30 @@
+{% extends "captions/base.html" %}
+
+{% block title %}{{ post.title }} | Caption Maker{% endblock %}
+
+{% block content %}
+<a href="{% url 'post_list' %}">Back to posts</a>
+<div class="card mt-3 overflow-hidden">
+  <div class="row g-0">
+  <div class="col-md-6">{% include "captions/_photo.html" %}</div>
+  <div class="card-body col-md-6">
+    <h1 class="h3">{{ post.title }}</h1>
+    <p class="text-secondary">
+      {{ post.topic }} | {{ post.get_mood_display }} | {{ post.created_at|date:"d M Y" }}
+    </p>
+    <p class="lead">{{ post.caption|default:"No caption yet" }}</p>
+    <p class="hashtags">{{ post.hashtags }}</p>
+    {% if post.owner == user %}
+    {% if post.photo %}
+    <form method="post" action="{% url 'post_suggest' post.pk %}" class="mb-3">
+      {% csrf_token %}
+      <button class="btn btn-brand" type="submit">Suggest captions</button>
+    </form>
+    {% endif %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'post_update' post.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'post_delete' post.pk %}">Delete</a>
+    {% endif %}
+  </div>
+  </div>
+</div>
+{% endblock %}

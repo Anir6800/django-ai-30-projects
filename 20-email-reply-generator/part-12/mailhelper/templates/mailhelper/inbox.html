@@ -1,0 +1,21 @@
+{% extends "mailhelper/base.html" %}
+
+{% block title %}Inbox | Reply Helper{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Emails I want to answer</h1>
+  <a class="btn btn-brand" href="{% url 'received_email_create' %}">Paste an email</a>
+</div>
+<div class="list-group">
+  {% for email in emails %}
+  <a class="list-group-item list-group-item-action" href="{% url 'received_email_detail' email.pk %}">
+    <strong>{{ email.subject }}</strong>
+    <span class="float-end text-secondary small">{{ email.created_at|date:"d M Y" }}</span>
+    <br><span class="text-secondary">{{ email.sender_name }}: {{ email.body|truncatewords:14 }}</span>
+  </a>
+  {% empty %}
+  <p>No emails yet. Paste your first email.</p>
+  {% endfor %}
+</div>
+{% endblock %}

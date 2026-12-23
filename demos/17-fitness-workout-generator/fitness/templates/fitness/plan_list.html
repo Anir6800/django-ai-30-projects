@@ -1,0 +1,18 @@
+{% extends "fitness/base.html" %}
+
+{% block title %}My plans | Workout Planner{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">My plans</h1>
+  <a class="btn btn-brand" href="{% url 'planner' %}">Make a week</a>
+</div>
+{% for plan in plans %}
+<div class="card card-body mb-3">
+  <h2 class="h5"><a href="{% url 'plan_detail' plan.pk %}">{{ plan }}</a></h2>
+  <p class="mb-0">{{ plan.get_goal_display }}. Workouts done: {{ plan.logs.all|length }}</p>
+</div>
+{% empty %}
+<p>No saved plans yet.</p>
+{% endfor %}
+{% endblock %}

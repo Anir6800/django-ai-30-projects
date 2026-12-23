@@ -1,0 +1,25 @@
+{% extends "movies/base.html" %}
+
+{% block title %}Watchlist | Movie Mood{% endblock %}
+
+{% block content %}
+<h1 class="h3">My watchlist</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Film</th><th>Status</th><th>Rating</th><th></th></tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td><a href="{% url 'movie_detail' item.movie.pk %}">{{ item.movie.title }}</a><br>
+          <small class="text-secondary">{{ item.movie.get_language_display }} | {{ item.movie.minutes }} min</small></td>
+        <td>{{ item.get_status_display }}</td>
+        <td>{{ item.get_rating_display|default:"Not rated" }}</td>
+        <td><a class="text-danger" href="{% url 'watch_delete' item.pk %}">Remove</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">Your list is empty. <a href="{% url 'movie_list' %}">Choose a film</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

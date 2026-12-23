@@ -1,0 +1,13 @@
+{% extends "codehelper/base.html" %}
+
+{% block title %}Result | Code Helper{% endblock %}
+
+{% block content %}
+<a href="{% url 'report_list' %}">Back to history</a>
+<h1 class="h3 mt-3">{{ result.snippet.title }}</h1>
+<p class="text-secondary">Checked on {{ result.created_at|date:"d M Y, h:i A" }}</p>
+{% include "codehelper/_result.html" %}
+<a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'report_delete' result.pk %}">Delete</a>
+{% endblock %}
+
+{% block scripts %}{% include "codehelper/_codemirror.html" %}{% endblock %}

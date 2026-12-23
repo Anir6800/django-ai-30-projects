@@ -1,0 +1,27 @@
+{% if result.note %}
+<div class="card card-body mb-3 border-2">
+  <h2 class="h6">
+    Why you may like the first book
+    <span class="badge text-bg-light border">
+      {% if result.note_source == "gemini" %}Written by Gemini AI{% else %}Demo mode{% endif %}
+    </span>
+  </h2>
+  {{ result.note|linebreaks }}
+</div>
+{% endif %}
+{% for item in result.items %}
+<div class="card card-body mb-2 py-2">
+  <div class="d-flex justify-content-between align-items-center">
+    <span><a class="fw-semibold" href="{% url 'book_detail' item.id %}">{{ item.title }}</a>
+      <small class="text-secondary d-block">{{ item.author }} | {{ item.genre }}</small></span>
+    <strong class="score fs-5">{{ item.score }}%</strong>
+  </div>
+  <div class="progress my-1" style="height: 6px" role="progressbar" aria-label="Score"
+       aria-valuenow="{{ item.score }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: {{ item.score }}%; background: var(--brand)"></div>
+  </div>
+  <ul class="small mb-0">{% for reason in item.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+</div>
+{% empty %}
+<div class="alert alert-info">No new book fits. Choose another mood or genre, or rate more books.</div>
+{% endfor %}

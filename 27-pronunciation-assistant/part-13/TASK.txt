@@ -1,0 +1,24 @@
+============================================================
+AI LANGUAGE PRONUNCIATION ASSISTANT
+DAY 13 OF 20: MAIN LOGIC: COMPARE THE WORDS
+============================================================
+
+GOAL
+Compare the phrase with the heard text, mark every word and calculate a score.
+
+YOUR TASK
+1. Clean both texts and split them into words.
+2. Mark each word as correct, close, missed or extra.
+3. Calculate a score out of 100.
+4. Show the words with colours and labels.
+
+YOU ARE DONE WHEN
+[ ] The same sentence gives 100%
+[ ] Small spelling differences are shown as close
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the user click a missed word to hear only that word.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: compare the words"

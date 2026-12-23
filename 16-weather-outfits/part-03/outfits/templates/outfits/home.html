@@ -1,0 +1,11 @@
+{% extends "outfits/base.html" %}
+
+{% block content %}
+<h1>What should I wear today?</h1>
+<p class="lead">Get outfits that fit the weather.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "plantid/base.html" %}
+
+{% block title %}History | Leaf Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">My history</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Leaf</th><th>Closest plant</th><th>Confidence</th><th>Your choice</th><th></th></tr></thead>
+    <tbody>
+      {% for result in results %}
+      <tr>
+        <td>{{ result.created_at|date:"d M Y" }}</td>
+        <td>{{ result.leaf }}</td>
+        <td>{% with best=result.matches.all.0 %}{% if best %}{{ best.plant.name }}, {{ best.score }} of 100{% else %}-{% endif %}{% endwith %}</td>
+        <td>{{ result.get_confidence_display }}</td>
+        <td>{{ result.chosen_plant.name|default:"Not chosen" }}</td>
+        <td><a href="{% url 'result_detail' result.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">No results yet. <a href="{% url 'leaf_upload' %}">Upload a leaf photo</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

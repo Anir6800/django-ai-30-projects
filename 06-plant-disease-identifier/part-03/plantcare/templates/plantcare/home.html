@@ -1,0 +1,11 @@
+{% extends "plantcare/base.html" %}
+
+{% block content %}
+<h1>Check a leaf for signs of disease</h1>
+<p class="lead">Upload a leaf photo and see possible diseases.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

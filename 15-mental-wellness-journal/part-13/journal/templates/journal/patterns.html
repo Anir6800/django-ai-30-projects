@@ -1,0 +1,31 @@
+{% extends "journal/base.html" %}
+
+{% block title %}Patterns | Wellness Journal{% endblock %}
+
+{% block content %}
+<h1 class="h3">Patterns</h1>
+{% if count < 3 %}
+<p>There is not enough to compare yet. Patterns appear after 3 entries, whenever you like to write them.</p>
+{% else %}
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Average mood (1 to 5)</span><strong class="fs-2">{{ average }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Last 7 days</span><strong class="fs-2">{{ weeks.this_week|default_if_none:"no entries" }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">7 days before</span><strong class="fs-2">{{ weeks.last_week|default_if_none:"no entries" }}</strong></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body h-100">
+    <h2 class="h5">Words on your better days</h2>
+    {% include "journal/_words.html" with words=better %}
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body h-100">
+    <h2 class="h5">Words on your harder days</h2>
+    {% include "journal/_words.html" with words=harder %}
+  </div></div>
+</div>
+<p class="text-secondary mt-3">These numbers show what appears together. They do not show the reason,
+  and they are not a medical result.</p>
+{% endif %}
+{% endblock %}

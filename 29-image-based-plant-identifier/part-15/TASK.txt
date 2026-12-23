@@ -1,0 +1,25 @@
+============================================================
+IMAGE-BASED PLANT IDENTIFIER
+DAY 15 OF 20: SAVE RESULTS AND CHOOSE YOUR PLANT
+============================================================
+
+GOAL
+Save every search with its three plants, show a history and let the user confirm the right plant.
+
+YOUR TASK
+1. Create models for a result and its matches.
+2. Save every search automatically.
+3. Create a history page and a result page.
+4. Let the user choose the right plant.
+5. Allow the owner to delete a result.
+
+YOU ARE DONE WHEN
+[ ] Your choice is still there after you log in again
+[ ] Another user cannot open your result
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a button None of these, so the user can say that all three are wrong.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Save results and choose your plant"

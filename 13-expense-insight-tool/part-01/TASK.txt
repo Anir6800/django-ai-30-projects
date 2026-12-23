@@ -1,0 +1,25 @@
+============================================================
+PERSONAL EXPENSE INSIGHT TOOL
+DAY 1 OF 20: SET UP PYTHON AND DJANGO
+============================================================
+
+GOAL
+Install Django in a virtual environment, create the project and see it running in the browser.
+
+YOUR TASK
+1. Install Python 3.10 or newer and VS Code.
+2. Create a virtual environment and install Django.
+3. Create a Django project named config.
+4. Set the time zone to Asia/Kolkata.
+5. Run the server and open it in your browser.
+
+YOU ARE DONE WHEN
+[ ] The rocket page opens at http://127.0.0.1:8000/
+[ ] You can stop the server with Ctrl+C and start it again
+
+EXTRA CHALLENGE (OPTIONAL)
+Open /admin/ in the browser. Which page do you see, and why can you not log in yet?
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 1: Set up Python and Django"

@@ -1,0 +1,38 @@
+{% extends "plantcare/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Plant Doctor{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Leaf photos</span><strong class="fs-2">{{ stats.photos }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Checks</span><strong class="fs-2">{{ stats.checkups }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">With a colour sign</span><strong class="fs-2">{{ stats.with_sign }}</strong></div></div>
+</div>
+
+{% if stats.checkups %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Results of all your checks</h2>
+    <div class="chart-box"><canvas id="sign-chart" role="img" aria-label="Bar chart of results"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Green part of the leaf in recent checks</h2>
+    <div class="chart-box"><canvas id="green-chart" role="img" aria-label="Line chart of green share"></canvas></div>
+  </div></div>
+</div>
+{{ stats.sign_chart|json_script:"sign-data" }}
+{{ stats.green_chart|json_script:"green-data" }}
+{% else %}
+<p>No checks yet. <a href="{% url 'leaf_upload' %}">Upload your first leaf photo</a>.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'plantcare/dashboard.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "notebook/base.html" %}
+
+{% block title %}Shopping lists | Recipe Notebook{% endblock %}
+
+{% block content %}
+<h1 class="h3">My shopping lists</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Week of</th><th>Items</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for shopping in lists %}
+      <tr>
+        <td>{{ shopping.week|date:"d M Y" }}</td>
+        <td>{{ shopping.items.all|length }}</td>
+        <td><span class="badge {% if shopping.finished %}text-bg-success{% else %}text-bg-warning{% endif %}">
+          {% if shopping.finished %}Finished{% else %}Open{% endif %}</span></td>
+        <td><a href="{% url 'shopping_detail' shopping.pk %}">Open list</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">No lists yet. <a href="{% url 'plan' %}">Plan your week</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

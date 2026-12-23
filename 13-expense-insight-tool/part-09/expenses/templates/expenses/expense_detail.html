@@ -1,0 +1,16 @@
+{% extends "expenses/base.html" %}
+
+{% block title %}Expense | Expense Insight{% endblock %}
+
+{% block content %}
+<a href="{% url 'expense_list' %}">Back to expenses</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ expense.note }}</h1>
+    <p class="fs-4">Rs. {{ expense.amount|floatformat:"2g" }}</p>
+    <p class="text-secondary">{{ expense.get_category_display }} | {{ expense.date|date:"d M Y" }}</p>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'expense_update' expense.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'expense_delete' expense.pk %}">Delete</a>
+  </div>
+</div>
+{% endblock %}

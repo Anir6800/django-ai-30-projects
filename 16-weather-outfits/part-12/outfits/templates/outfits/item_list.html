@@ -1,0 +1,31 @@
+{% extends "outfits/base.html" %}
+
+{% block title %}Wardrobe | Weather Wardrobe{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Wardrobe</h1>
+  <a class="btn btn-brand" href="{% url 'item_create' %}">Add item</a>
+</div>
+
+<div class="row g-3">
+  {% for item in items %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge {% if item.owner %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end">
+          {% if item.owner %}My item{% else %}Sample{% endif %}
+        </span>
+        <h2 class="h5 mb-1"><span class="dot dot-{{ item.colour }}"></span> {{ item.name }}</h2>
+        <p class="text-secondary mb-2">
+          {{ item.get_kind_display }} | {{ item.get_colour_display }} | Warmth {{ item.warmth }} of 5
+        </p>
+        <a href="{% url 'item_detail' item.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No items found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

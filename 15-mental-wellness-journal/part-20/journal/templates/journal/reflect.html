@@ -1,0 +1,26 @@
+{% extends "journal/base.html" %}
+
+{% block title %}Reflection | Wellness Journal{% endblock %}
+
+{% block content %}
+<a href="{% url 'entry_detail' entry.pk %}">Back to the entry</a>
+<h1 class="h3 mt-3">A kind reflection</h1>
+<form method="post" class="card card-body">
+  {% csrf_token %}
+  {% if ai_ready %}
+  <p>Without your permission the app uses its own ready sentences and nothing is sent anywhere.</p>
+  <div class="form-check mb-2">
+    <input class="form-check-input" type="checkbox" name="allow_ai" id="id_allow_ai">
+    <label class="form-check-label" for="id_allow_ai">
+      Send <strong>this one entry</strong> to Google Gemini for an answer written by AI</label>
+  </div>
+  <p class="small text-secondary">This is what would be sent. On free plans Google may use it to improve
+    its products, so do not send names or private details.</p>
+  <div class="bg-light rounded p-3 mb-3">Mood: {{ entry.get_mood_display }}<br>{{ entry.text|slice:":2000"|linebreaksbr }}</div>
+  {% else %}
+  <p>This site has no AI key. The app uses its own ready sentences and nothing is sent anywhere.</p>
+  {% endif %}
+  <button class="btn btn-brand" type="submit">Show a reflection</button>
+</form>
+<p class="small text-secondary mt-3">A reflection is not advice from a doctor or counsellor.</p>
+{% endblock %}

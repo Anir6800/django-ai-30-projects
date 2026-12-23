@@ -1,0 +1,24 @@
+============================================================
+PERSONAL EXPENSE INSIGHT TOOL
+DAY 5 OF 20: MODELS AND MIGRATIONS
+============================================================
+
+GOAL
+Create a database table that stores every expense.
+
+YOUR TASK
+1. Create an Expense model with note, category, amount and date.
+2. Use DecimalField for the amount.
+3. Make and apply the migration.
+4. Add three expenses using the Django shell.
+
+YOU ARE DONE WHEN
+[ ] The migration file exists
+[ ] Expense.objects.count() returns 3
+
+EXTRA CHALLENGE (OPTIONAL)
+In the shell, type 0.1 + 0.2 and look at the answer. This is why we do not use float for money.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 5: Models and migrations"

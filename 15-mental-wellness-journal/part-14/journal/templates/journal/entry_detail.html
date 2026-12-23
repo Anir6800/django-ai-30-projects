@@ -1,0 +1,35 @@
+{% extends "journal/base.html" %}
+
+{% block title %}Entry | Wellness Journal{% endblock %}
+
+{% block content %}
+<a href="{% url 'entry_list' %}">Back to the journal</a>
+{% if needs_help %}{% include "journal/_help_box.html" %}{% endif %}
+<div class="card mt-3">
+  <div class="card-body">
+    <span class="badge mood mood-{{ entry.mood }}">{{ entry.get_mood_display }}</span>
+    <h1 class="h3">{{ entry.date|date:"l, d M Y" }}</h1>
+    <p class="text-secondary">{{ entry.feeling_names|join:", " }}</p>
+    {{ entry.text|linebreaks }}
+    {% if entry.owner == user %}
+    {% if not needs_help %}
+    <a class="btn btn-brand btn-sm" href="{% url 'reflect' entry.pk %}">Kind reflection</a>
+    {% endif %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'entry_update' entry.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'entry_delete' entry.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% if activities %}
+<h2 class="h5 mt-4">Something small you could do, if you like</h2>
+<div class="row g-3">
+  {% for activity in activities %}
+  <div class="col-md-4"><div class="card card-body h-100">
+    <strong>{{ activity.title }}</strong>
+    <span class="small text-secondary">about {{ activity.minutes }} min</span>
+    <p class="small mb-0 mt-2">{{ activity.steps }}</p>
+  </div></div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

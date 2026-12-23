@@ -1,0 +1,24 @@
+============================================================
+PERSONAL EXPENSE INSIGHT TOOL
+DAY 16 OF 20: SEARCH, FILTERS AND PAGINATION
+============================================================
+
+GOAL
+Help users find expenses and results quickly, even when there are hundreds.
+
+YOUR TASK
+1. Add a search box to the expenses page.
+2. Search in note and category.
+3. Show 10 expenses on each page.
+4. Add a filter to the history page.
+
+YOU ARE DONE WHEN
+[ ] ?q=bus shows only matching expenses
+[ ] Search and page number work together
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a dropdown that shows only one category.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 16: Search, filters and pagination"

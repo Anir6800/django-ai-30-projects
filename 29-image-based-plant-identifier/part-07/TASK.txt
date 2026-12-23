@@ -1,0 +1,24 @@
+============================================================
+IMAGE-BASED PLANT IDENTIFIER
+DAY 7 OF 20: LIST AND DETAIL PAGES
+============================================================
+
+GOAL
+Read plants from the database and show them on a list page and a detail page.
+
+YOUR TASK
+1. Create a page that lists all plants from the database.
+2. Create a detail page with the leaf facts and care tips.
+3. Add a clear safety note.
+4. Show a 404 when the plant does not exist.
+
+YOU ARE DONE WHEN
+[ ] All sample plants are visible
+[ ] /plants/999/ shows a 404 page
+
+EXTRA CHALLENGE (OPTIONAL)
+Group the list by plant type with the {% regroup %} tag.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 7: List and detail pages"

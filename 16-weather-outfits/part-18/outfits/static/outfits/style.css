@@ -1,0 +1,43 @@
+:root {
+  --brand: #0369a1;
+  --brand-dark: #0c4a6e;
+  --soft: #f0f9ff;
+}
+
+body { background: #f8fafc; }
+
+.navbar { background: var(--brand-dark); }
+
+.btn-brand { background: var(--brand); color: white; }
+.btn-brand:hover { background: var(--brand-dark); color: white; }
+
+.hero {
+  background: var(--soft);
+  border: 1px solid #bae6fd;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+}
+
+.step-number {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.card { border-color: #e2e8f0; border-radius: .75rem; }
+
+/* A small circle in the colour of the item */
+.dot { display: inline-block; width: .9rem; height: .9rem; border-radius: 50%; border: 1px solid #94a3b8; }
+.dot-black { background: #111827; } .dot-white { background: #ffffff; } .dot-grey { background: #9ca3af; }
+.dot-brown { background: #92400e; } .dot-cream { background: #fef3c7; } .dot-blue { background: #2563eb; }
+.dot-green { background: #16a34a; } .dot-red { background: #dc2626; } .dot-pink { background: #f472b6; }
+.dot-yellow { background: #facc15; }
+
+div.choice-list { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+
+.chart-box { position: relative; height: 260px; }

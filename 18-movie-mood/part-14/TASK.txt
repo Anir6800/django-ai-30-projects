@@ -1,0 +1,25 @@
+============================================================
+MOVIE MOOD RECOMMENDATION APP
+DAY 14 OF 20: CONNECT REAL FILMS FROM TMDB
+============================================================
+
+GOAL
+Get real films from the free TMDB API, and use our sample films when there is no token.
+
+YOUR TASK
+1. Create a .env file and read it in settings.
+2. Ask TMDB for films with the user's wishes.
+3. Use the sample films when TMDB does not answer.
+4. Show on the page where the films come from.
+
+YOU ARE DONE WHEN
+[ ] The page works without a token
+[ ] .env is listed in .gitignore
+[ ] Turning off the internet does not crash the page
+
+EXTRA CHALLENGE (OPTIONAL)
+Show the first line of the TMDB `overview` text under each real film.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Connect real films from TMDB"

@@ -1,0 +1,20 @@
+{% extends "fitness/base.html" %}
+
+{% block title %}{{ exercise.name }} | Workout Planner{% endblock %}
+
+{% block content %}
+<a href="{% url 'exercise_list' %}">Back to exercises</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ exercise.name }}</h1>
+    <p class="text-secondary">{{ exercise.get_muscle_display }}</p>
+    {% include "fitness/_badges.html" %}
+    {{ exercise.how_to|linebreaks }}
+    {% if exercise.avoid_for %}
+    <p><strong>Leave it out if this is sore or injured:</strong> {{ exercise.limit_names|join:", " }}</p>
+    {% endif %}
+    <p class="text-secondary">Move slowly, keep breathing, and stop if you feel pain.</p>
+    <!-- buttons -->
+  </div>
+</div>
+{% endblock %}

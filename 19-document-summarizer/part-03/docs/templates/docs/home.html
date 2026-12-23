@@ -1,0 +1,11 @@
+{% extends "docs/base.html" %}
+
+{% block content %}
+<h1>Read a long document in one minute</h1>
+<p class="lead">Get a summary, keywords and questions from any document.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

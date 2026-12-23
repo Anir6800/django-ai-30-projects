@@ -1,0 +1,25 @@
+{% extends "movies/base.html" %}
+
+{% block title %}History | Movie Mood{% endblock %}
+
+{% block content %}
+<h1 class="h3">My results</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Mood</th><th>Best film</th><th>Score</th><th></th></tr></thead>
+    <tbody>
+      {% for pick in picks %}
+      <tr>
+        <td>{{ pick.created_at|date:"d M Y" }}</td>
+        <td>{{ pick.moods|join:", "|default:"Any" }}</td>
+        <td>{{ pick.items.0.title|default:"No match" }}</td>
+        <td><strong>{{ pick.items.0.score|default:0 }}%</strong></td>
+        <td><a href="{% url 'pick_detail' pick.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No results yet. <a href="{% url 'pick' %}">Pick your first film</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

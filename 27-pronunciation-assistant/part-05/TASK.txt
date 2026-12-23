@@ -1,0 +1,24 @@
+============================================================
+AI LANGUAGE PRONUNCIATION ASSISTANT
+DAY 5 OF 20: MODELS AND MIGRATIONS
+============================================================
+
+GOAL
+Create database tables for languages and phrases using Python classes.
+
+YOUR TASK
+1. Create a Language model with a unique name and a code.
+2. Create a Phrase model with language, level, text, meaning and created date.
+3. Make and apply the migrations.
+4. Add three languages using the Django shell.
+
+YOU ARE DONE WHEN
+[ ] The migration file exists
+[ ] Language.objects.count() returns 3
+
+EXTRA CHALLENGE (OPTIONAL)
+In the shell, change the code of French to fr-FR and save it.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 5: Models and migrations"

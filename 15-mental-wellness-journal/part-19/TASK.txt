@@ -1,0 +1,24 @@
+============================================================
+MENTAL WELLNESS JOURNAL
+DAY 19 OF 20: TESTING AND ERROR PAGES
+============================================================
+
+GOAL
+Write automatic tests for safety, privacy and the main features, and add friendly error pages.
+
+YOUR TASK
+1. Test 4 heavy sentences and 4 normal sentences.
+2. Test that the AI is never called without permission.
+3. Test that users cannot open each other's entries.
+4. Create your own 404 and 500 pages.
+
+YOU ARE DONE WHEN
+[ ] python manage.py test ends with OK
+[ ] If you remove the safety check, a test fails
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a test for the automatic lock after 10 minutes. Use patch to change the time.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 19: Testing and error pages"

@@ -5,35 +5,35 @@ Each project is taught in 20 parts, one for each working day, from setup to the 
 | No. | Project | Status | Live demo |
 |---|---|---|---|
 | 1 | [AI Resume Skill-Gap Analyzer](01-resume-skill-gap-analyzer/README.md) | Ready | [Open demo](https://django-ai-01-resume-skill-gap.vercel.app) |
-| 2 | [Smart Lost-and-Found Matcher](02-smart-lost-and-found/README.md) | Ready |  |
-| 3 | [AI Mock Interview Room](03-mock-interview-room/README.md) | Ready |  |
-| 4 | Voice Lecture-to-Notes Converter | Coming soon | |
-| 5 | [AI Food Recipe Finder](05-food-recipe-finder/README.md) | Ready |  |
-| 6 | Plant Disease Identifier | Coming soon | |
-| 7 | [Fake Product Review Detector](07-fake-review-detector/README.md) | Ready |  |
-| 8 | [AI Travel Day Planner](08-travel-day-planner/README.md) | Ready |  |
-| 9 | Code Explanation and Debug Tool | Coming soon | |
-| 10 | AI Book Recommendation Platform | Coming soon | |
-| 11 | Image Caption and Hashtag Maker | Coming soon | |
-| 12 | [Skill-Based Team Finder](12-skill-based-team-finder/README.md) | Ready |  |
-| 13 | Personal Expense Insight Tool | Coming soon | |
-| 14 | AI Grammar and Tone Rewriter | Coming soon | |
-| 15 | Mental Wellness Journal | Coming soon | |
-| 16 | Weather-Based Outfit Recommender | Coming soon | |
-| 17 | AI Fitness Workout Generator | Coming soon | |
-| 18 | Movie Mood Recommendation App | Coming soon | |
-| 19 | Smart Document Summarizer | Coming soon | |
-| 20 | AI Email Reply Generator | Coming soon | |
+| 2 | [Smart Lost-and-Found Matcher](02-smart-lost-and-found/README.md) | Ready | [Open demo](https://django-ai-02-lost-and-found.vercel.app) |
+| 3 | [AI Mock Interview Room](03-mock-interview-room/README.md) | Ready | [Open demo](https://django-ai-03-mock-interview-room.vercel.app) |
+| 4 | [Voice Lecture-to-Notes Converter](04-lecture-to-notes/README.md) | Ready |  |
+| 5 | [AI Food Recipe Finder](05-food-recipe-finder/README.md) | Ready | [Open demo](https://django-ai-05-food-recipe-finder.vercel.app) |
+| 6 | [Plant Disease Identifier](06-plant-disease-identifier/README.md) | Ready |  |
+| 7 | [Fake Product Review Detector](07-fake-review-detector/README.md) | Ready | [Open demo](https://django-ai-07-fake-review-detector.vercel.app) |
+| 8 | [AI Travel Day Planner](08-travel-day-planner/README.md) | Ready | [Open demo](https://django-ai-08-travel-day-planner.vercel.app) |
+| 9 | [Code Explanation and Debug Tool](09-code-explain-debug-tool/README.md) | Ready |  |
+| 10 | [AI Book Recommendation Platform](10-book-recommendations/README.md) | Ready |  |
+| 11 | [Image Caption and Hashtag Maker](11-image-caption-maker/README.md) | Ready |  |
+| 12 | [Skill-Based Team Finder](12-skill-based-team-finder/README.md) | Ready | [Open demo](https://django-ai-12-team-finder.vercel.app) |
+| 13 | [Personal Expense Insight Tool](13-expense-insight-tool/README.md) | Ready |  |
+| 14 | [AI Grammar and Tone Rewriter](14-grammar-tone-rewriter/README.md) | Ready |  |
+| 15 | [Mental Wellness Journal](15-mental-wellness-journal/README.md) | Ready |  |
+| 16 | [Weather-Based Outfit Recommender](16-weather-outfits/README.md) | Ready |  |
+| 17 | [AI Fitness Workout Generator](17-fitness-workout-generator/README.md) | Ready |  |
+| 18 | [Movie Mood Recommendation App](18-movie-mood/README.md) | Ready |  |
+| 19 | [Smart Document Summarizer](19-document-summarizer/README.md) | Ready |  |
+| 20 | [AI Email Reply Generator](20-email-reply-generator/README.md) | Ready |  |
 | 21 | Blood Donor Finder | Coming soon | |
 | 22 | Second-Hand Product Marketplace | Coming soon | |
 | 23 | Local Service Finder | Coming soon | |
 | 24 | Pet Care Assistant | Coming soon | |
-| 25 | Digital Recipe Notebook | Coming soon | |
-| 26 | Online Skill Exchange | Coming soon | |
-| 27 | AI Language Pronunciation Assistant | Coming soon | |
+| 25 | [Digital Recipe Notebook](25-digital-recipe-notebook/README.md) | Ready |  |
+| 26 | [Online Skill Exchange](26-online-skill-exchange/README.md) | Ready |  |
+| 27 | [AI Language Pronunciation Assistant](27-pronunciation-assistant/README.md) | Ready |  |
 | 28 | Smart Parking Slot Finder | Coming soon | |
-| 29 | Image-Based Plant Identifier | Coming soon | |
-| 30 | AI News Summary and Bias Detector | Coming soon | |
+| 29 | [Image-Based Plant Identifier](29-image-based-plant-identifier/README.md) | Ready |  |
+| 30 | [AI News Summary and Bias Detector](30-news-bias-detector/README.md) | Ready |  |
 
 ## How to use
 

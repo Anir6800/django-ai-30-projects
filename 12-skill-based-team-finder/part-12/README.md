@@ -111,7 +111,6 @@ def profile_edit(request):
         form.save_m2m()
         messages.success(request, "Profile saved.")
         return redirect("profile")
-    context = {"form": form, "heading": "My profile",
 ```
 
 - `first()` returns None when there is no profile yet.

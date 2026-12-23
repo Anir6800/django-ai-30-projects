@@ -1,0 +1,14 @@
+{% extends "speaking/base.html" %}
+
+{% block title %}Phrase | Speak Better{% endblock %}
+
+{% block content %}
+<a href="{% url 'phrase_list' %}">Back to phrases</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <p class="text-secondary">{{ phrase.language }} | {{ phrase.get_level_display }}</p>
+    <h1 class="h3" lang="{{ phrase.language.code }}">{{ phrase.text }}</h1>
+    <p>{{ phrase.meaning }}</p>
+  </div>
+</div>
+{% endblock %}

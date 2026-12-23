@@ -1,0 +1,11 @@
+{% extends "notebook/base.html" %}
+
+{% block content %}
+<h1>Your recipes and shopping list in one place</h1>
+<p class="lead">Write recipes, plan meals and get one shopping list.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

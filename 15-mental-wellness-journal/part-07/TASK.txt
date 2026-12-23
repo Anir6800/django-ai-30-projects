@@ -1,0 +1,24 @@
+============================================================
+MENTAL WELLNESS JOURNAL
+DAY 7 OF 20: LIST AND DETAIL PAGES
+============================================================
+
+GOAL
+Read entries from the database and show them on a journal page and a page for one entry.
+
+YOUR TASK
+1. Create a page that lists all entries from the database.
+2. Create a detail page for one entry.
+3. Show a 404 when the entry does not exist.
+4. Add a Journal link to the menu.
+
+YOU ARE DONE WHEN
+[ ] All sample entries are visible
+[ ] /entries/999/ shows a 404 page
+
+EXTRA CHALLENGE (OPTIONAL)
+Show the total number of entries beside the heading.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 7: List and detail pages"

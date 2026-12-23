@@ -1,0 +1,25 @@
+============================================================
+AI BOOK RECOMMENDATION PLATFORM
+DAY 14 OF 20: CONNECT THE GEMINI AI
+============================================================
+
+GOAL
+Ask Gemini to explain the best suggestion in friendly words, and use our own reasons when there is no key.
+
+YOUR TASK
+1. Create a .env file and read it in settings.
+2. Ask Gemini why the reader may like the book.
+3. Write a demo note from your own reasons.
+4. Show on the page which one was used.
+
+YOU ARE DONE WHEN
+[ ] The page works without a key
+[ ] .env is listed in .gitignore
+[ ] Turning off the internet does not crash the page
+
+EXTRA CHALLENGE (OPTIONAL)
+Change the prompt so the note also asks the reader one question about the book.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Connect the Gemini AI"

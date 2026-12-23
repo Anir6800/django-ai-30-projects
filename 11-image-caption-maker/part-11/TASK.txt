@@ -1,0 +1,24 @@
+============================================================
+IMAGE CAPTION AND HASHTAG MAKER
+DAY 11 OF 20: PRIVATE POSTS FOR EACH USER
+============================================================
+
+GOAL
+Connect every post to its owner, so users can see and change only their own posts.
+
+YOUR TASK
+1. Add an owner to each post.
+2. Show users only sample posts and their own posts.
+3. Allow only the owner to edit or delete.
+4. Test with two different accounts.
+
+YOU ARE DONE WHEN
+[ ] User B gets a 404 when opening user A's post
+[ ] Sample posts cannot be edited by normal users
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a My posts page that shows only the user's own posts.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 11: Private posts for each user"

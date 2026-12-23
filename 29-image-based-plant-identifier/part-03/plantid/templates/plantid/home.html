@@ -1,0 +1,11 @@
+{% extends "plantid/base.html" %}
+
+{% block content %}
+<h1>Which plant is this?</h1>
+<p class="lead">Upload a leaf photo and see the three closest plants.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

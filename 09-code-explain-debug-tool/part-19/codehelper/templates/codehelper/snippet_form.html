@@ -1,0 +1,13 @@
+{% extends "codehelper/form.html" %}
+
+{% block content %}
+{{ block.super }}
+<div class="row justify-content-center mt-3">
+  <div class="col-lg-8">
+    <label class="form-label" for="py-file">Or open a .py file from your computer</label>
+    <input class="form-control" type="file" id="py-file" accept=".py">
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}{% include "codehelper/_codemirror.html" %}{% endblock %}

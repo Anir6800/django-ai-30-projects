@@ -1,0 +1,32 @@
+{% extends "expenses/base.html" %}
+
+{% block title %}Insights | Expense Insight{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <h1 class="h3">Insights</h1>
+    <form method="get" class="card card-body">
+      {% include "expenses/_fields.html" %}
+      <button class="btn btn-brand" type="submit">Show insights</button>
+    </form>
+    <p class="mt-3"><a href="{% url 'budgets' %}">Change my budgets</a></p>
+  </div>
+  <div class="col-lg-8">
+    {% if result %}
+      <h2 class="h4">{{ result.data.label }}</h2>
+      {% include "expenses/_result.html" %}
+      {% if not result.tips %}
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="month" value="{{ result.data.month }}">
+        <button class="btn btn-brand" type="submit">Get saving tips</button>
+      </form>
+      {% endif %}
+    {% else %}
+      <p class="text-secondary mt-lg-5">Choose a month. If the list is empty,
+        <a href="{% url 'import_csv' %}">import your expenses</a> first.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+============================================================
+MENTAL WELLNESS JOURNAL
+DAY 8 OF 20: FORMS: WRITE AN ENTRY
+============================================================
+
+GOAL
+Add a check-in form for mood, feelings and text, and a help page that is easy to find.
+
+YOUR TASK
+1. Create a ModelForm for Entry.
+2. Show the moods as radio buttons and the feelings as checkboxes.
+3. Redirect to the new entry after saving.
+4. Create a help page and link it on every page.
+
+YOU ARE DONE WHEN
+[ ] The new entry appears in the list
+[ ] Refreshing the page does not add it twice
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a gentle placeholder, for example: You can write one line or a full page.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 8: Forms: write an entry"

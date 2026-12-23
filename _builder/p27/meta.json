@@ -1,0 +1,10 @@
+{
+ "name": "AI Language Pronunciation Assistant",
+ "folder": "27-pronunciation-assistant",
+ "parts": 20,
+ "tagline": "Listen to a phrase, say it, and see which words need practice",
+ "app": "speaking",
+ "seed_line": "4 languages, 24 phrases",
+ "shell_code": "Language.objects.create(name=\"French\")",
+ "vercel": "django-ai-27-pronunciation-assistant"
+}

@@ -1,0 +1,24 @@
+============================================================
+WEATHER-BASED OUTFIT RECOMMENDER
+DAY 17 OF 20: DASHBOARD AND CHARTS
+============================================================
+
+GOAL
+Show the user's plans with three numbers and two charts.
+
+YOUR TASK
+1. Show the number of own items, plans and the average score.
+2. Draw a bar chart of the best scores.
+3. Draw a bar chart of the clothes suggested most.
+4. Show a friendly message when there is no data.
+
+YOU ARE DONE WHEN
+[ ] Both charts are visible after 3 plans
+[ ] A new user sees a message, not an error
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a chart that shows how many plans you made for each occasion.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 17: Dashboard and charts"

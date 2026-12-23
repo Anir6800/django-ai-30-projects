@@ -1,0 +1,24 @@
+============================================================
+AI NEWS SUMMARY AND BIAS DETECTOR
+DAY 12 OF 20: IMPORT STORIES FROM RSS TEXT
+============================================================
+
+GOAL
+Read many stories at once from pasted RSS text, and handle strange or dangerous XML safely.
+
+YOUR TASK
+1. Read title and description of every item.
+2. Refuse XML with a DOCTYPE.
+3. Save the stories for the logged-in user only.
+4. Skip very short and repeated stories.
+
+YOU ARE DONE WHEN
+[ ] The sample feed adds 3 stories
+[ ] Wrong text shows an error beside the field
+
+EXTRA CHALLENGE (OPTIONAL)
+Also support Atom feeds, which use entry and summary tags.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Import stories from RSS text"

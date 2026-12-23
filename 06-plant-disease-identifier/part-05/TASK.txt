@@ -1,0 +1,24 @@
+============================================================
+PLANT DISEASE IDENTIFIER
+DAY 5 OF 20: MODELS AND MIGRATIONS
+============================================================
+
+GOAL
+Create database tables for crops and their diseases using Python classes.
+
+YOUR TASK
+1. Create a Crop model with name and local name.
+2. Create a Disease model with crop, name, main sign, signs and care.
+3. Make and apply the migrations.
+4. Add three crops using the Django shell.
+
+YOU ARE DONE WHEN
+[ ] The migration file exists
+[ ] Crop.objects.count() returns 3
+
+EXTRA CHALLENGE (OPTIONAL)
+In the shell, add one disease to a crop and read it back with crop.diseases.all().
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 5: Models and migrations"

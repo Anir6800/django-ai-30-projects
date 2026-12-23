@@ -1,0 +1,24 @@
+============================================================
+CODE EXPLANATION AND DEBUG TOOL
+DAY 9 OF 20: EDIT, DELETE AND VALIDATION
+============================================================
+
+GOAL
+Complete the CRUD features and refuse code under 5 characters.
+
+YOUR TASK
+1. Add an edit page for snippets.
+2. Add a delete page that asks for confirmation.
+3. Refuse code under 5 characters.
+4. Show a success message after each action.
+
+YOU ARE DONE WHEN
+[ ] You can add, edit and delete a snippet
+[ ] Wrong data is refused with a clear message
+
+EXTRA CHALLENGE (OPTIONAL)
+Do not allow a title that has only numbers.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 9: Edit, delete and validation"

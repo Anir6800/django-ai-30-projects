@@ -1,0 +1,25 @@
+{% extends "codehelper/base.html" %}
+
+{% block title %}Snippet | Code Helper{% endblock %}
+
+{% block content %}
+<a href="{% url 'snippet_list' %}">Back to snippets</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ snippet.title }}</h1>
+    <p class="text-secondary">
+      {{ snippet.goal|default:"No goal given" }} | Added {{ snippet.created_at|date:"d M Y" }}
+    </p>
+    <textarea class="code-view" aria-label="Python code">{{ snippet.code }}</textarea>
+    <div class="mt-3">
+    <a class="btn btn-brand btn-sm" href="{% url 'check_snippet' %}?snippet={{ snippet.pk }}">Check this code</a>
+    {% if snippet.owner == user %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'snippet_update' snippet.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'snippet_delete' snippet.pk %}">Delete</a>
+    {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}{% include "codehelper/_codemirror.html" %}{% endblock %}

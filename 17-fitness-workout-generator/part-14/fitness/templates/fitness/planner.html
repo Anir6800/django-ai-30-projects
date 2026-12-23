@@ -1,0 +1,23 @@
+{% extends "fitness/base.html" %}
+
+{% block title %}My week | Workout Planner{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Your week</h1>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'profile_edit' %}">Change my answers</a>
+</div>
+<p>{{ fitting }} of {{ total }} exercises fit your level, equipment{% if profile.limits %}, sore areas{% endif %}{% if profile.low_impact %} and low-impact choice{% endif %}.
+  {% if fitting < 5 %}Your week is short because few exercises fit. A physiotherapist can suggest more.{% endif %}</p>
+<form method="post" class="mb-3">
+  {% csrf_token %}
+  <button class="btn btn-brand" type="submit">Get tips for my week</button>
+</form>
+{% if tips %}{% include "fitness/_tips.html" %}{% endif %}
+<div class="row g-3">
+  {% for day in week %}
+  <div class="col-md-6 col-lg-4">{% include "fitness/_day.html" %}</div>
+  {% endfor %}
+</div>
+<p class="text-secondary mt-3">You may skip any exercise. Doing less is always allowed.</p>
+{% endblock %}

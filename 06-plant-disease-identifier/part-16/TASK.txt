@@ -1,0 +1,24 @@
+============================================================
+PLANT DISEASE IDENTIFIER
+DAY 16 OF 20: SEARCH, FILTERS AND PAGINATION
+============================================================
+
+GOAL
+Help users find a disease or an old result quickly, even when there are hundreds.
+
+YOUR TASK
+1. Add a search box to the diseases page.
+2. Search in the disease name, crop name and local name.
+3. Show 6 diseases on each page.
+4. Add a result filter to the history page.
+
+YOU ARE DONE WHEN
+[ ] ?q=mango shows only mango diseases
+[ ] Search, filter and page number work together
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a dropdown to filter by crop.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 16: Search, filters and pagination"

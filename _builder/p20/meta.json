@@ -1,0 +1,10 @@
+{
+ "name": "AI Email Reply Generator",
+ "folder": "20-email-reply-generator",
+ "parts": 20,
+ "tagline": "Paste an email, add your main points and get a polite reply to check and copy",
+ "app": "mailhelper",
+ "seed_line": "6 email templates",
+ "shell_code": "EmailTemplate.objects.create(name=\"Test\", body=\"Thank you. {points}\")",
+ "vercel": "django-ai-20-email-reply-generator"
+}

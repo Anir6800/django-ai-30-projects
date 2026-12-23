@@ -1,0 +1,30 @@
+{% extends "exchange/base.html" %}
+
+{% block title %}Matches | Skill Exchange{% endblock %}
+
+{% block content %}
+<h1 class="h3">People you can swap with</h1>
+<p class="text-secondary">
+  You want: {% for skill in me.learns.all %}<span class="badge text-bg-primary">{{ skill }}</span> {% endfor %}
+</p>
+<div class="row g-3">
+  {% for match in matches %}
+  <div class="col-lg-6">
+    <div class="card h-100"><div class="card-body">
+      <span class="badge badge-score float-end">{{ match.score }}% match</span>
+      <h2 class="h5 mb-1">{{ match.person.name }}</h2>
+      <p class="mb-2">{% if match.both_ways %}<span class="badge text-bg-success">Two-way swap</span>
+        {% else %}<span class="badge text-bg-secondary">One way only</span>{% endif %}</p>
+      <ul class="small mb-0">
+        <li>They can teach you: <strong>{{ match.they_teach|join:", "|default:"nothing on your list" }}</strong></li>
+        <li>You can teach them: <strong>{{ match.i_teach|join:", "|default:"nothing on their list" }}</strong></li>
+        <li>Both free: {{ match.times|join:", "|default:"no common time yet" }}</li>
+      </ul>
+      <!-- request -->
+    </div></div>
+  </div>
+  {% empty %}
+  <p>No partners yet. Add more skills to <a href="{% url 'profile_edit' %}">your profile</a>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

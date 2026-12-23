@@ -1,0 +1,16 @@
+{% extends "mailhelper/base.html" %}
+{% load static %}
+
+{% block title %}Result | Reply Helper{% endblock %}
+
+{% block content %}
+<a href="{% url 'reply_list' %}">Back to history</a>
+<h1 class="h3 mt-3">Reply to {{ result.email.sender_name }}</h1>
+<p class="text-secondary">
+  {{ result.email.get_tone_display }}, {{ result.email.get_length_display|lower }} | {{ result.created_at|date:"d M Y, h:i A" }}
+</p>
+{% include "mailhelper/_result.html" %}
+<a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'reply_delete' result.pk %}">Delete</a>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'mailhelper/copy.js' %}"></script>{% endblock %}

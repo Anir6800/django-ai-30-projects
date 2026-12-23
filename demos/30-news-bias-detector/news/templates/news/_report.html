@@ -1,0 +1,43 @@
+<p class="alert alert-light border">
+  <strong>This shows language signs, not truth.</strong>
+  A calm story can be wrong, and an emotional story can be right.
+</p>
+<div class="card card-body mb-3">
+  <h2 class="h5">
+    Summary
+    <span class="badge text-bg-light border">
+      {% if report.source == "gemini" %}Written by Gemini AI{% else %}Demo mode{% endif %}
+    </span>
+  </h2>
+  <ul class="mb-0">
+    {% for sentence in report.points %}<li>{{ sentence }}</li>{% endfor %}
+  </ul>
+  <p class="form-text mb-0">
+    {% if report.source == "gemini" %}AI can make mistakes and can also be one-sided. Compare it with the story.
+    {% else %}These sentences were chosen from the story by counting words. Calm sentences are preferred, but some marked words can remain.{% endif %}
+  </p>
+</div>
+<div class="card card-body mb-3">
+  <h2 class="h5">{{ report.level }}
+    <span class="text-secondary fs-6">{{ report.sign_count }} found, {{ report.rate }} in every 100 words</span>
+  </h2>
+  <p class="story mb-0">{% for piece in report.pieces %}{% if piece.kind %}<mark class="sign {{ piece.kind }}">{{ piece.text }}</mark>{% else %}{{ piece.text }}{% endif %}{% endfor %}</p>
+</div>
+{% if report.rows %}
+<div class="card card-body mb-3">
+  <h2 class="h5">Why are these words marked?</h2>
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead><tr><th>Word</th><th>Sign</th><th>Reason</th><th>Times</th></tr></thead>
+      <tbody>
+        {% for row in report.rows %}
+        <tr>
+          <td><mark class="sign {{ row.kind }}">{{ row.word }}</mark></td>
+          <td>{{ row.label }}</td><td>{{ row.reason }}</td><td>{{ row.count }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}

@@ -1,0 +1,24 @@
+{% extends "plantid/base.html" %}
+
+{% block title %}{{ plant.name }} | Leaf Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'plant_list' %}">Back to plants</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <span class="badge text-bg-light border">{{ plant.plant_type }}</span>
+    <h1 class="h3 mt-2">{{ plant }}</h1>
+    <h2 class="h6">The leaf</h2>
+    <ul>
+      <li>Shape: {{ plant.get_leaf_shape_display }}</li>
+      <li>Edge: {{ plant.get_leaf_edge_display }}</li>
+      <li>Size: {{ plant.get_leaf_size_display }}</li>
+      <li>Smell: {{ plant.get_leaf_smell_display }}</li>
+      <li>Colour: {{ plant.get_leaf_colour_display }}</li>
+    </ul>
+    <h2 class="h6">Care</h2>
+    {{ plant.care|linebreaks }}
+  </div>
+</div>
+{% include "plantid/_safety_note.html" %}
+{% endblock %}

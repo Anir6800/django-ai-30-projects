@@ -1,0 +1,16 @@
+{% if diseases %}
+<h2 class="h5 mt-4">Possible for {{ leaf.crop }}, not certain</h2>
+<div class="row g-3">
+  {% for disease in diseases %}
+  <div class="col-md-6">
+    <div class="card card-body h-100">
+      <h3 class="h6">{{ disease.name }}</h3>
+      <p class="mb-1">{{ disease.signs }}</p>
+      <a href="{% url 'disease_detail' disease.pk %}">Signs and first steps</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% elif result.sign != "none" and result.sign != "unclear" %}
+<p class="mt-3">Our list has no {{ leaf.crop }} disease with this main sign.</p>
+{% endif %}

@@ -1,0 +1,24 @@
+============================================================
+SMART DOCUMENT SUMMARIZER
+DAY 2 OF 20: CREATE AN APP, URLS AND VIEWS
+============================================================
+
+GOAL
+Create the docs app and show your own text on two web pages.
+
+YOUR TASK
+1. Create an app named docs and register it.
+2. Write a home view and an about view.
+3. Give each view its own URL.
+4. Test both pages in the browser.
+
+YOU ARE DONE WHEN
+[ ] / shows your heading
+[ ] /about/ shows your description
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a /contact/ page that shows your name and college.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 2: Create an app, URLs and views"

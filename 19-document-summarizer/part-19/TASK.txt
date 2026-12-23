@@ -1,0 +1,24 @@
+============================================================
+SMART DOCUMENT SUMMARIZER
+DAY 19 OF 20: TESTING AND ERROR PAGES
+============================================================
+
+GOAL
+Write automatic tests for the main features and add friendly error pages.
+
+YOUR TASK
+1. Write 3 tests for the summary logic.
+2. Test that damaged files are refused.
+3. Test that users cannot open each other's files.
+4. Create your own 404 and 500 pages.
+
+YOU ARE DONE WHEN
+[ ] python manage.py test ends with OK
+[ ] If you break the summary logic, a test fails
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a test for deleting a document and its file.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 19: Testing and error pages"

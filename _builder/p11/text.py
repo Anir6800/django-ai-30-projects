@@ -1,0 +1,20 @@
+TEXT = {
+    "name": "Image Caption and Hashtag Maker", "brand": "Caption Maker", "app": "captions",
+    "headline": "Get a caption for your photo",
+    "subline": "Upload a photo, choose a mood and get three captions with matching hashtags.",
+    "subline_short": "Upload a photo and get captions with hashtags.",
+    "about_short": "Find the right words for a photo.",
+    "about_long": "This app reads the colours, light and shape of a photo and suggests captions\n   and hashtags. You choose one, change it and copy it.",
+    "step1": "Upload your photo", "step1_text": "JPG, PNG or WEBP.",
+    "step2": "Choose a topic and mood", "step2_text": "Happy, calm, funny or proud.",
+    "step3_long": "Copy your caption", "step3": "Copy your caption", "step3_text": "Three captions and hashtags.",
+    "entity": "post", "form": "PostForm", "jobs_word": "posts",
+    "color": "#a21caf", "color_dark": "#701a75", "color_soft": "#fdf4ff", "color_border": "#f5d0fe",
+    "tests": "16 tests",
+    "demo_steps": "sign up, upload the sample photo, get captions, use one, open the dashboard, open the API",
+    "private_note": "Ask people before you post a photo of them. Use the sample photos for a college demo.",
+    "uploads_note": "SQLite data and uploaded photos",
+    "more": {"dark teal": "dark purple", "light teal": "light pink"},
+}
+P = {"APP": "captions", "BRAND": "Caption Maker", "MODEL": "Post", "FORM": "PostForm", "ENTITY": "post",
+     "NOUN": "a post", "NOUNS": "posts", "URL": "posts"}

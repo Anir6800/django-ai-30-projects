@@ -1,0 +1,24 @@
+============================================================
+AI GRAMMAR AND TONE REWRITER
+DAY 13 OF 20: MAIN LOGIC: FIX MISTAKES AND CHANGE THE TONE
+============================================================
+
+GOAL
+Fix common mistakes with rules, change the tone with word lists and show every change in colour.
+
+YOUR TASK
+1. Write rules for extra spaces, double words and capital letters.
+2. Make a list of 10 common mistakes and their corrections.
+3. Make one word list for each tone.
+4. Show the old and new words in different colours.
+
+YOU ARE DONE WHEN
+[ ] Every change is listed with its rule
+[ ] A correct text stays the same
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a rule that writes the names of months with a capital letter. Be careful with may and march.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: fix mistakes and change the tone"

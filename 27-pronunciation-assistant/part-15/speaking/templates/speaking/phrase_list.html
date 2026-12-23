@@ -1,0 +1,32 @@
+{% extends "speaking/base.html" %}
+
+{% block title %}Phrases | Speak Better{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Phrases</h1>
+  <a class="btn btn-brand" href="{% url 'phrase_create' %}">Add phrase</a>
+</div>
+
+<div class="row g-3">
+  {% for phrase in phrases %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge {% if phrase.owner %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end ms-2">
+          {% if phrase.owner %}My phrase{% else %}Sample{% endif %}
+        </span>
+        <h2 class="h5 mb-1" lang="{{ phrase.language.code }}">{{ phrase.text }}</h2>
+        <p class="mb-2">{{ phrase.meaning }}</p>
+        <p class="text-secondary mb-2">
+          {{ phrase.language }} | {{ phrase.get_level_display }}
+        </p>
+        <a href="{% url 'phrase_detail' phrase.pk %}">Open phrase</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No phrases found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

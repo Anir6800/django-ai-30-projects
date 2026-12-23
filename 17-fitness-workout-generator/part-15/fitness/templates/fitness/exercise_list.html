@@ -1,0 +1,29 @@
+{% extends "fitness/base.html" %}
+
+{% block title %}Exercises | Workout Planner{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Exercises</h1>
+  <a class="btn btn-brand" href="{% url 'exercise_create' %}">Add exercise</a>
+</div>
+
+<div class="row g-3">
+  {% for exercise in exercises %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        {% if exercise.owner %}<span class="badge text-bg-info float-end">Mine</span>{% endif %}
+        <h2 class="h5 mb-1">{{ exercise.name }}</h2>
+        <p class="text-secondary mb-2">{{ exercise.get_muscle_display }}</p>
+        {% include "fitness/_badges.html" %}
+        <p>{{ exercise.how_to|truncatewords:12 }}</p>
+        <a href="{% url 'exercise_detail' exercise.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No exercises found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "outfits/base.html" %}
+
+{% block title %}History | Weather Wardrobe{% endblock %}
+
+{% block content %}
+<h1 class="h3">My plans</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Plan</th><th>Weather</th><th>Best score</th><th></th></tr></thead>
+    <tbody>
+      {% for plan in page %}
+      <tr>
+        <td>{{ plan.created_at|date:"d M Y" }}</td>
+        <td>{{ plan }}</td>
+        <td>{{ plan.weather.temperature }}&deg;C, {{ plan.weather.rain }}% rain
+          <small class="text-secondary d-block">{{ plan.weather.source|title }}</small></td>
+        <td><strong>{{ plan.outfits.0.score|default:0 }}%</strong></td>
+        <td><a href="{% url 'plan_detail' plan.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No plans yet. <a href="{% url 'wear' %}">Make your first plan</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "outfits/_pagination.html" %}
+{% endblock %}

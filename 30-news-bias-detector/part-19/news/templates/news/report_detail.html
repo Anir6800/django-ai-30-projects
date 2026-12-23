@@ -1,0 +1,12 @@
+{% extends "news/base.html" %}
+
+{% block title %}Report | Fair Reader{% endblock %}
+
+{% block content %}
+<a href="{% url 'report_list' %}">Back to my reports</a>
+<h1 class="h3 mt-3">{{ report.article.title }}</h1>
+<p class="text-secondary">{{ report.article.source_name }} | Checked {{ report.created_at|date:"d M Y" }}</p>
+{% include "news/_report.html" %}
+<a class="btn btn-outline-secondary btn-sm" href="{% url 'article_detail' report.article_id %}">Open the article</a>
+<a class="btn btn-outline-danger btn-sm" href="{% url 'report_delete' report.pk %}">Delete</a>
+{% endblock %}

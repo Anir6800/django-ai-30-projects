@@ -1,0 +1,11 @@
+{% if page.paginator.num_pages > 1 %}
+<nav class="mt-4" aria-label="Pages">
+  <ul class="pagination">
+    {% for number in page.paginator.page_range %}
+    <li class="page-item {% if number == page.number %}active{% endif %}">
+      <a class="page-link" href="{% querystring page=number %}">{{ number }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}

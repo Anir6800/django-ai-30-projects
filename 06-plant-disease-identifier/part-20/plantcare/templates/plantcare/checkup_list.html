@@ -1,0 +1,33 @@
+{% extends "plantcare/base.html" %}
+
+{% block title %}History | Plant Doctor{% endblock %}
+
+{% block content %}
+<h1 class="h3">My history</h1>
+<form class="d-flex gap-2 mb-3" method="get">
+  <select class="form-select w-auto" name="sign" aria-label="Result filter">
+    <option value="">All results</option>
+    {% for key, label in signs %}<option value="{{ key }}" {% if key == sign %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-brand" type="submit">Filter</button>
+</form>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Leaf</th><th>Result</th><th>Green</th><th></th></tr></thead>
+    <tbody>
+      {% for checkup in page %}
+      <tr>
+        <td>{{ checkup.created_at|date:"d M Y" }}</td>
+        <td>{{ checkup.leaf }}</td>
+        <td>{% include "plantcare/_sign.html" with sign=checkup.sign label=checkup.get_sign_display %}</td>
+        <td>{% if checkup.shares %}<strong>{{ checkup.shares.green }}%</strong>{% else %}-{% endif %}</td>
+        <td><a href="{% url 'checkup_detail' checkup.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No results found. <a href="{% url 'leaf_upload' %}">Upload a leaf photo</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "plantcare/_pagination.html" %}
+{% endblock %}

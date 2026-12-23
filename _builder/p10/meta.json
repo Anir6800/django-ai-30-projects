@@ -1,0 +1,10 @@
+{
+ "name": "AI Book Recommendation Platform",
+ "folder": "10-book-recommendations",
+ "parts": 20,
+ "tagline": "Rate the books you read and get new suggestions with clear reasons",
+ "app": "books",
+ "seed_line": "24 books, 9 genres",
+ "shell_code": "Book.objects.create(title=\"The Jungle Book\")",
+ "vercel": "django-ai-10-book-recommendations"
+}

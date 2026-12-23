@@ -1,0 +1,53 @@
+{% extends "plantid/base.html" %}
+
+{% block title %}Result | Leaf Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'leaf_detail' leaf.pk %}">Back to the leaf</a>
+<h1 class="h3 mt-3">Closest plants for "{{ leaf }}"</h1>
+<div class="row g-4">
+  <div class="col-md-5">
+    <img class="leaf-photo large rounded" src="{% url 'leaf_photo' leaf.pk %}" alt="{{ leaf }}">
+    <p class="small text-secondary mt-2 mb-0">
+      Leaf colour in the photo:
+      {% if result.leaf_colour == "dark" %}dark green{% elif result.leaf_colour == "light" %}light green{% elif result.leaf_colour == "other" %}not green{% else %}not clear{% endif %}
+    </p>
+  </div>
+  <div class="col-md-7">
+    <p>
+      <span class="badge {% if result.confidence == 'good' %}text-bg-success{% elif result.confidence == 'fair' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">Confidence: {{ result.confidence }}</span>
+      {% if result.confidence == "good" %}One plant is clearly ahead, but check the whole plant too.
+      {% elif result.confidence == "fair" %}More than one plant is close. Read the differences.
+      {% else %}Too few points. Answer more questions.{% endif %}
+    </p>
+    {% for match in matches %}
+    <div class="card card-body mb-3">
+      <div class="d-flex justify-content-between">
+        <h2 class="h5 mb-1">{{ forloop.counter }}. {{ match.plant }}</h2>
+        <strong class="text-nowrap">{{ match.score }} of 100</strong>
+      </div>
+      <div class="progress mb-2" style="height: 8px" role="progressbar" aria-label="Points"
+           aria-valuenow="{{ match.score }}" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar bar-brand" style="width: {{ match.score }}%"></div>
+      </div>
+      <div class="small text-secondary">Same: {{ match.reasons }}</div>
+      <div class="mt-2">
+        <a href="{% url 'plant_detail' match.plant.pk %}">Leaf and care tips</a>
+      </div>
+    </div>
+    {% empty %}
+    <p>No plant in our list is close. Please answer at least the question about the shape.</p>
+    {% endfor %}
+  </div>
+</div>
+<div class="card card-body mt-3">
+  <h2 class="h6">
+    Second opinion
+    <span class="badge text-bg-light border">
+      {% if result.opinion_source == "gemini" %}Written by Gemini AI{% else %}Demo mode{% endif %}
+    </span>
+  </h2>
+  {{ result.opinion|linebreaks }}
+</div>
+{% include "plantid/_safety_note.html" %}
+{% endblock %}

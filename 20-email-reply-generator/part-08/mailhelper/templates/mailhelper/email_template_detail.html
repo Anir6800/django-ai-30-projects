@@ -1,0 +1,14 @@
+{% extends "mailhelper/base.html" %}
+
+{% block title %}Email template | Reply Helper{% endblock %}
+
+{% block content %}
+<a href="{% url 'email_template_list' %}">Back to email templates</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ template.name }}</h1>
+    <p class="text-secondary">For: {{ template.get_intent_display }}</p>
+    {{ template.body|linebreaks }}
+  </div>
+</div>
+{% endblock %}

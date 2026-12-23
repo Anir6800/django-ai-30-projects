@@ -1,0 +1,25 @@
+{% extends "mailhelper/base.html" %}
+
+{% block title %}History | Reply Helper{% endblock %}
+
+{% block content %}
+<h1 class="h3">My history</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>To</th><th>Subject</th><th>Kind</th><th></th></tr></thead>
+    <tbody>
+      {% for reply in replies %}
+      <tr>
+        <td class="text-nowrap">{{ reply.created_at|date:"d M Y" }}</td>
+        <td>{{ reply.email.sender_name }}</td>
+        <td>{{ reply.subject }}</td>
+        <td>{{ reply.get_intent_display }}</td>
+        <td><a href="{% url 'reply_detail' reply.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No results yet. <a href="{% url 'write_reply' %}">Write a reply</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "exchange/base.html" %}
+
+{% block content %}
+<h1>Teach one skill, learn another</h1>
+<p class="lead">Find a student to swap skills with.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

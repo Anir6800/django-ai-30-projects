@@ -1,0 +1,24 @@
+============================================================
+AI EMAIL REPLY GENERATOR
+DAY 6 OF 20: ADMIN PANEL AND SAMPLE DATA
+============================================================
+
+GOAL
+Manage email templates in Django's admin panel and fill the database with one command.
+
+YOUR TASK
+1. Register EmailTemplate in the admin.
+2. Create a superuser and log in.
+3. Write a seed_demo command that adds 6 email templates.
+4. Add one more template from the admin panel.
+
+YOU ARE DONE WHEN
+[ ] You can filter templates by kind in the admin
+[ ] Running seed_demo twice does not create duplicates
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a second template for questions, for example a very short one.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 6: Admin panel and sample data"

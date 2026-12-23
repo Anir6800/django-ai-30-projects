@@ -1,0 +1,7 @@
+<div class="card card-body mb-3">
+  <h2 class="h6">Tips for your week
+    <span class="badge text-bg-light border">
+      {% if source == "gemini" %}Written by Gemini AI{% else %}Demo mode{% endif %}
+    </span></h2>
+  {{ tips|linebreaks }}
+</div>

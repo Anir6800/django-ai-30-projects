@@ -1,0 +1,25 @@
+{% extends "plantid/base.html" %}
+
+{% block title %}My leaves | Leaf Finder{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">My leaf photos</h1>
+  <a class="btn btn-brand" href="{% url 'leaf_upload' %}">Upload photo</a>
+</div>
+<div class="row g-3">
+  {% for leaf in leaves %}
+  <div class="col-6 col-lg-3">
+    <a class="card h-100 overflow-hidden text-decoration-none" href="{% url 'leaf_detail' leaf.pk %}">
+      <img class="leaf-photo" src="{% url 'leaf_photo' leaf.pk %}" alt="{{ leaf }}">
+      <div class="card-body">
+        <strong>{{ leaf }}</strong>
+        <div class="small text-secondary">{{ leaf.uploaded_at|date:"d M Y" }}</div>
+      </div>
+    </a>
+  </div>
+  {% empty %}
+  <p>You have not uploaded a leaf photo yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

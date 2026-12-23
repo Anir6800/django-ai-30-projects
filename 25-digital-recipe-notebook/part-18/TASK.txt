@@ -1,0 +1,24 @@
+============================================================
+DIGITAL RECIPE NOTEBOOK
+DAY 18 OF 20: BUILD A REST API
+============================================================
+
+GOAL
+Offer the same features as JSON, so a mobile app or another website can use them.
+
+YOUR TASK
+1. Install Django REST Framework.
+2. Create a read-only API for recipes with ingredients.
+3. Create an API to add, change and delete planned meals.
+4. Allow only logged-in users.
+
+YOU ARE DONE WHEN
+[ ] /api/recipes/ shows JSON after login
+[ ] A POST to /api/plan/ adds a meal to your week
+
+EXTRA CHALLENGE (OPTIONAL)
+Add token login, so the API can be tested from Postman.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 18: Build a REST API"

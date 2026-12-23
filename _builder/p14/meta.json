@@ -1,0 +1,10 @@
+{
+ "name": "AI Grammar and Tone Rewriter",
+ "folder": "14-grammar-tone-rewriter",
+ "parts": 20,
+ "tagline": "Fix common English mistakes and change the tone, with every change shown",
+ "app": "writer",
+ "seed_line": "6 drafts",
+ "shell_code": "Draft.objects.create(title=\"First draft\", text=\"i am learning django\")",
+ "vercel": "django-ai-14-grammar-tone-rewriter"
+}

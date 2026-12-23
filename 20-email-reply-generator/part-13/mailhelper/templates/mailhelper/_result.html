@@ -1,0 +1,14 @@
+<div class="card card-body mb-3">
+  <h2 class="h6">Your reply</h2>
+  <p class="border-bottom pb-2"><strong>Subject:</strong> <span id="reply-subject">{{ result.subject }}</span></p>
+  <p class="keep-lines" id="reply-text">{{ result.text }}</p>
+  <p class="text-secondary small mb-0">Read it before you use it. This app never sends an email.</p>
+</div>
+<div class="card card-body">
+  <h2 class="h6">How was it written?</h2>
+  <p class="mb-1">Kind of email: <strong>{{ result.get_intent_display }}</strong></p>
+  <p class="mb-1">Words found:
+    {% for word in result.words %}<span class="badge text-bg-light border">{{ word }}</span> {% empty %}none, so we used a general reply{% endfor %}
+  </p>
+  <p class="mb-0">Email template: {{ result.template_name }}</p>
+</div>

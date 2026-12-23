@@ -1,0 +1,35 @@
+{% extends "codehelper/base.html" %}
+
+{% block title %}History | Code Helper{% endblock %}
+
+{% block content %}
+<h1 class="h3">My history</h1>
+<form class="d-flex gap-2 mb-3" method="get">
+  <select class="form-select w-auto" name="level" aria-label="Health filter">
+    <option value="">All</option>
+    <option value="low" {% if level == "low" %}selected{% endif %}>Below 60</option>
+    <option value="medium" {% if level == "medium" %}selected{% endif %}>60 to 99</option>
+    <option value="high" {% if level == "high" %}selected{% endif %}>100 (no problems)</option>
+  </select>
+  <button class="btn btn-brand" type="submit">Filter</button>
+</form>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Snippet</th><th>Problems</th><th>Health</th><th></th></tr></thead>
+    <tbody>
+      {% for report in page %}
+      <tr>
+        <td class="text-nowrap">{{ report.created_at|date:"d M Y" }}</td>
+        <td>{{ report.snippet.title }}</td>
+        <td>{{ report.problems|length }}</td>
+        <td><strong>{{ report.score }}</strong></td>
+        <td><a href="{% url 'report_detail' report.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No results found. <a href="{% url 'check_snippet' %}">Check a snippet</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "codehelper/_pagination.html" %}
+{% endblock %}

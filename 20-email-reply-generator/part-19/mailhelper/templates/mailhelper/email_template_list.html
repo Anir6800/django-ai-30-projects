@@ -1,0 +1,37 @@
+{% extends "mailhelper/base.html" %}
+
+{% block title %}Templates | Reply Helper{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Templates</h1>
+  <a class="btn btn-brand" href="{% url 'email_template_create' %}">Add email template</a>
+</div>
+
+<form class="input-group mb-3" method="get">
+  <input class="form-control" type="search" name="q" value="{{ query }}"
+         placeholder="Search by name or text" aria-label="Search email templates">
+  <button class="btn btn-brand" type="submit">Search</button>
+</form>
+
+<div class="row g-3">
+  {% for template in page %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge {% if template.owner %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end">
+          {% if template.owner %}Mine{% else %}Sample{% endif %}
+        </span>
+        <h2 class="h5 mb-1">{{ template.name }}</h2>
+        <p class="text-secondary mb-2">For: {{ template.get_intent_display }}</p>
+        <p>{{ template.body|truncatewords:16 }}</p>
+        <a href="{% url 'email_template_detail' template.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No email templates found.</p>
+  {% endfor %}
+</div>
+{% include "mailhelper/_pagination.html" %}
+{% endblock %}

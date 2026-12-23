@@ -1,0 +1,24 @@
+============================================================
+SMART DOCUMENT SUMMARIZER
+DAY 13 OF 20: MAIN LOGIC: SUMMARY AND KEYWORDS
+============================================================
+
+GOAL
+Find the important sentences of a document with plain Python and show keywords and questions.
+
+YOUR TASK
+1. Split the document into sentences.
+2. Count the important words.
+3. Show 3, 5 or 8 of the best sentences.
+4. Show keywords and 4 questions with answers.
+
+YOU ARE DONE WHEN
+[ ] Every summary sentence is really in the document
+[ ] A wrong length in the address still shows a medium summary
+
+EXTRA CHALLENGE (OPTIONAL)
+Highlight the keywords inside the summary sentences.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: summary and keywords"

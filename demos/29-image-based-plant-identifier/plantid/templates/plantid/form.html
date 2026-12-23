@@ -1,0 +1,16 @@
+{% extends "plantid/base.html" %}
+
+{% block title %}{{ heading }} | Leaf Finder{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h1 class="h3">{{ heading }}</h1>
+    <form method="post" enctype="multipart/form-data" class="card card-body">
+      {% csrf_token %}
+      {% include "plantid/_fields.html" %}
+      <button class="btn btn-brand" type="submit">{{ button|default:"Save" }}</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

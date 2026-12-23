@@ -1,0 +1,17 @@
+{% extends "codehelper/base.html" %}
+
+{% block title %}Check | Code Helper{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <h1 class="h3">Check code</h1>
+    <form method="post" class="card card-body">
+      {% csrf_token %}
+      {% include "codehelper/_fields.html" %}
+      <button class="btn btn-brand" type="submit">Find mistakes</button>
+    </form>
+    <p class="mt-3">New code? <a href="{% url 'snippet_create' %}">Add a snippet</a></p>
+  </div>
+</div>
+{% endblock %}

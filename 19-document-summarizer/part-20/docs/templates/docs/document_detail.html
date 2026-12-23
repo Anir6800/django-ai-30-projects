@@ -1,0 +1,40 @@
+{% extends "docs/base.html" %}
+
+{% block title %}Document | Smart Summary{% endblock %}
+
+{% block content %}
+<a href="{% url 'document_list' %}">Back to documents</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ document.title }}</h1>
+    <p class="text-secondary">
+      {{ document.category }} | {{ document.text|wordcount }} words | Added {{ document.created_at|date:"d M Y" }}
+    </p>
+    {% if document.file %}
+      <p><a href="{% url 'document_file' document.pk %}">Download the original file</a></p>
+    {% endif %}
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'document_summary' document.pk %}" class="bg-light rounded p-3 mb-3">
+        {% csrf_token %}
+        <label class="form-label fw-semibold" for="length">Length of the summary</label>
+        <div class="d-flex gap-2">
+          <select class="form-select w-auto" name="length" id="length">
+            {% for name, count in lengths.items %}
+            <option value="{{ name }}" {% if name == "medium" %}selected{% endif %}>{{ name|title }} ({{ count }} sentences)</option>
+            {% endfor %}
+          </select>
+          <button class="btn btn-brand" type="submit">Summarize</button>
+        </div>
+        <label class="mt-2"><input type="checkbox" name="use_ai"> Use Gemini AI</label>
+        <div class="form-text">This sends the full text to Google. Do not use it for private documents.
+          Without this tick, or without a key, the summary is made in demo mode on this server.</div>
+      </form>
+    {% endif %}
+    {{ document.text|linebreaks }}
+    {% if document.owner == user %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'document_update' document.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'document_delete' document.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

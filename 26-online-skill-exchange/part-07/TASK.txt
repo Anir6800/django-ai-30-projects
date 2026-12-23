@@ -1,0 +1,24 @@
+============================================================
+ONLINE SKILL EXCHANGE
+DAY 7 OF 20: LIST AND DETAIL PAGES
+============================================================
+
+GOAL
+Read skills from the database and show them on a list page and a detail page.
+
+YOUR TASK
+1. Create a page that lists all skills from the database.
+2. Create a detail page for one skill.
+3. Show a 404 when the skill does not exist.
+4. Add a Skills link to the menu.
+
+YOU ARE DONE WHEN
+[ ] All sample skills are visible
+[ ] /skills/999/ shows a 404 page
+
+EXTRA CHALLENGE (OPTIONAL)
+Show the total number of skills beside the heading.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 7: List and detail pages"

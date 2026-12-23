@@ -1,0 +1,54 @@
+{% extends "exchange/base.html" %}
+{% load static %}
+
+{% block title %}Chat | Skill Exchange{% endblock %}
+
+{% block content %}
+<a href="{% url 'request_list' %}">Back to requests</a>
+<div class="d-flex justify-content-between align-items-center mt-3">
+  <h1 class="h3 mb-0">{{ exchange.sender.name }} and {{ exchange.receiver.name }}</h1>
+  {% include "exchange/_status.html" with item=exchange %}
+</div>
+<p class="text-secondary">
+  {{ exchange.sender.name }} teaches: {{ exchange.sender_teaches|join:", "|default:"nothing yet" }} |
+  {{ exchange.receiver.name }} teaches: {{ exchange.receiver_teaches|join:", "|default:"nothing yet" }}
+</p>
+
+{% with last=chat|last %}
+<div id="chat" class="chat" data-url="{% url 'new_messages' exchange.pk %}"
+     data-last="{{ last.pk|default:0|stringformat:"d" }}" data-status="{{ exchange.status }}">
+{% endwith %}
+  {% for message in chat %}
+  <div class="bubble {% if message.author.user == user %}mine{% endif %}">
+    <small>{{ message.author.name }}, {{ message.created_at|date:"d M, h:i A" }}</small>
+    <div class="chat-text">{{ message.text }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+{% if exchange.status == "pending" and exchange.receiver.user == user %}
+<form method="post" action="{% url 'request_status' exchange.pk %}" class="d-flex gap-2">
+  {% csrf_token %}
+  <button class="btn btn-brand" name="action" value="accept">Accept and chat</button>
+  <button class="btn btn-outline-secondary" name="action" value="decline">Decline</button>
+</form>
+{% elif exchange.status == "pending" %}
+<p>The chat opens when {{ exchange.receiver.name }} accepts your request.</p>
+{% elif exchange.status == "accepted" %}
+<form method="post" class="card card-body mb-3">
+  {% csrf_token %}
+  {% include "exchange/_fields.html" %}
+  <button class="btn btn-brand" type="submit">Send</button>
+</form>
+<form method="post" action="{% url 'request_status' exchange.pk %}">
+  {% csrf_token %}
+  <button class="btn btn-outline-danger btn-sm" name="action" value="close">Close this exchange</button>
+</form>
+{% else %}
+<p>This chat is closed. Nobody can send new messages here.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'exchange/chat.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "news/base.html" %}
+
+{% block title %}Article | Fair Reader{% endblock %}
+
+{% block content %}
+<a href="{% url 'article_list' %}">Back to articles</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ article.title }}</h1>
+    <p class="text-secondary">
+      {{ article.source_name }} | {{ article.category }} | Added {{ article.created_at|date:"d M Y" }}
+    </p>
+    {% if user.is_authenticated %}
+      <a class="btn btn-brand mb-3" href="{% url 'article_check' article.pk %}">Check this story</a>
+    {% endif %}
+    {{ article.text|linebreaks }}
+    {% if article.owner == user %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'article_update' article.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'article_delete' article.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

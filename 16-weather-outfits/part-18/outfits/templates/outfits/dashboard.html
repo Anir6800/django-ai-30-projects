@@ -1,0 +1,38 @@
+{% extends "outfits/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Weather Wardrobe{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">My own items</span><strong class="fs-2">{{ stats.my_items }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Plans made</span><strong class="fs-2">{{ stats.plans }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Average best score</span><strong class="fs-2">{{ stats.average }}%</strong></div></div>
+</div>
+
+{% if stats.plans %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Best score of your last plans</h2>
+    <div class="chart-box"><canvas id="score-chart" role="img" aria-label="Bar chart of scores by city"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Clothes suggested most</h2>
+    <div class="chart-box"><canvas id="item-chart" role="img" aria-label="Bar chart of clothes"></canvas></div>
+  </div></div>
+</div>
+{{ stats.score_chart|json_script:"score-data" }}
+{{ stats.item_chart|json_script:"item-data" }}
+{% else %}
+<p>No plans yet. <a href="{% url 'wear' %}">Make your first plan</a>.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'outfits/dashboard.js' %}"></script>
+{% endblock %}

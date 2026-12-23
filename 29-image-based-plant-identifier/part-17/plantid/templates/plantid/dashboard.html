@@ -1,0 +1,38 @@
+{% extends "plantid/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Leaf Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Leaf photos</span><strong class="fs-2">{{ stats.photos }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Searches</span><strong class="fs-2">{{ stats.results }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Different plants you confirmed</span><strong class="fs-2">{{ stats.plants }}</strong></div></div>
+</div>
+
+{% if stats.results %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Plants you confirmed</h2>
+    <div class="chart-box"><canvas id="plant-chart" role="img" aria-label="Bar chart of confirmed plants"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Points of the closest plant in recent searches</h2>
+    <div class="chart-box"><canvas id="score-chart" role="img" aria-label="Line chart of points"></canvas></div>
+  </div></div>
+</div>
+{{ stats.plant_chart|json_script:"plant-data" }}
+{{ stats.score_chart|json_script:"score-data" }}
+{% else %}
+<p>No searches yet. <a href="{% url 'leaf_upload' %}">Upload your first leaf photo</a>.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'plantid/dashboard.js' %}"></script>
+{% endblock %}

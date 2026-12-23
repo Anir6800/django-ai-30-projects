@@ -1,0 +1,25 @@
+{% extends "books/base.html" %}
+
+{% block title %}History | Book Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">My suggestions</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Mood</th><th>Best book</th><th>Score</th><th></th></tr></thead>
+    <tbody>
+      {% for suggestion in suggestions %}
+      <tr>
+        <td>{{ suggestion.created_at|date:"d M Y" }}</td>
+        <td>{{ suggestion.moods|join:", "|default:"Not chosen" }}</td>
+        <td>{{ suggestion.items.0.title|default:"No match" }}</td>
+        <td><strong>{{ suggestion.items.0.score|default:0 }}%</strong></td>
+        <td><a href="{% url 'suggestion_detail' suggestion.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No suggestions yet. <a href="{% url 'suggest' %}">Get your first one</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

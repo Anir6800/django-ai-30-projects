@@ -1,0 +1,24 @@
+============================================================
+IMAGE CAPTION AND HASHTAG MAKER
+DAY 6 OF 20: ADMIN PANEL AND SAMPLE DATA
+============================================================
+
+GOAL
+Manage your data in Django's admin panel and fill the database with one command.
+
+YOUR TASK
+1. Register Topic and Post in the admin.
+2. Create a superuser and log in.
+3. Write a seed_demo command that adds topics and posts.
+4. Add one more topic from the admin panel.
+
+YOU ARE DONE WHEN
+[ ] You can filter posts by mood in the admin
+[ ] Running seed_demo twice does not create duplicates
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a topic for your own hobby with four hashtags.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 6: Admin panel and sample data"

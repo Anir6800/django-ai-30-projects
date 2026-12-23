@@ -1,0 +1,10 @@
+{
+ "name": "Personal Expense Insight Tool",
+ "folder": "13-expense-insight-tool",
+ "parts": 20,
+ "tagline": "Add or import your expenses, compare months, set budgets and get saving tips",
+ "app": "expenses",
+ "seed_line": "8 expenses",
+ "shell_code": "Expense.objects.create(note=\"Tea\", amount=20, date=\"2026-11-01\")",
+ "vercel": "django-ai-13-expense-insight-tool"
+}

@@ -1,0 +1,11 @@
+{% extends "codehelper/base.html" %}
+
+{% block title %}Page not found{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+  <h1>Page not found</h1>
+  <p>This page does not exist, or you do not have permission to see it.</p>
+  <a class="btn btn-brand" href="{% url 'home' %}">Go to home page</a>
+</div>
+{% endblock %}

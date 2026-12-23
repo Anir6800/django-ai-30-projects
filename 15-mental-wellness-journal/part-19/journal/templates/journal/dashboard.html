@@ -1,0 +1,41 @@
+{% extends "journal/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Wellness Journal{% endblock %}
+
+{% block content %}
+<h1 class="h3">Last 30 days</h1>
+{% if stats.count %}
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Entries</span><strong class="fs-2">{{ stats.count }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Average mood (1 to 5)</span><strong class="fs-2">{{ stats.average }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Most common feeling</span><strong class="fs-2">{{ stats.feeling }}</strong></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Mood on the days you wrote</h2>
+    <div class="chart-box"><canvas id="day-chart" role="img" aria-label="Line chart of mood by day"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Average mood by weekday</h2>
+    <div class="chart-box"><canvas id="weekday-chart" role="img" aria-label="Bar chart of average mood by weekday"></canvas></div>
+  </div></div>
+</div>
+{{ stats.day_chart|json_script:"day-data" }}
+{{ stats.weekday_chart|json_script:"weekday-data" }}
+<p class="text-secondary mt-3">There is no target here. Moods go up and down for everyone,
+  and days without an entry are completely fine.</p>
+{% else %}
+<p>No entries in the last 30 days, and that is fine.
+  <a href="{% url 'entry_create' %}">Write one</a> when you feel like it.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'journal/dashboard.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,24 @@
+============================================================
+SMART DOCUMENT SUMMARIZER
+DAY 16 OF 20: SEARCH, FILTERS AND PAGINATION
+============================================================
+
+GOAL
+Help users find a document by any word in it, even when there are hundreds.
+
+YOUR TASK
+1. Add a search box to the documents page.
+2. Add a dropdown for the category.
+3. Show 4 documents on each page.
+4. Add search and pages to My summaries.
+
+YOU ARE DONE WHEN
+[ ] ?q=inverter shows only the document about solar panels
+[ ] Search, category and page number work together
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a dropdown to sort documents by newest or by title.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 16: Search, filters and pagination"

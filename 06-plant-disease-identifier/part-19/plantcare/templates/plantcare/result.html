@@ -1,0 +1,15 @@
+{% extends "plantcare/base.html" %}
+
+{% block title %}Result | Plant Doctor{% endblock %}
+
+{% block content %}
+<a href="{% url 'checkup_list' %}">Back to history</a>
+<h1 class="h3 mt-3">Result for {{ leaf }}</h1>
+<p class="text-secondary">
+  {{ result.created_at|date:"d M Y, h:i A" }} | <a href="{% url 'leaf_detail' leaf.pk %}">Open the photo</a>
+</p>
+{% include "plantcare/_result.html" %}
+{% include "plantcare/_diseases.html" %}
+{% include "plantcare/_expert_note.html" %}
+<a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'checkup_delete' result.pk %}">Delete</a>
+{% endblock %}

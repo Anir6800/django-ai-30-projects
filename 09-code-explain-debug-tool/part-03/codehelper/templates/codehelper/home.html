@@ -1,0 +1,11 @@
+{% extends "codehelper/base.html" %}
+
+{% block content %}
+<h1>Understand your Python code and fix mistakes</h1>
+<p class="lead">Paste Python code and see mistakes with line numbers.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

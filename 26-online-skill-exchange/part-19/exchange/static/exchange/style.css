@@ -1,0 +1,50 @@
+:root {
+  --brand: #a21caf;
+  --brand-dark: #701a75;
+  --soft: #fdf4ff;
+}
+
+body { background: #f8fafc; }
+
+.navbar { background: var(--brand-dark); }
+
+.btn-brand { background: var(--brand); color: white; }
+.btn-brand:hover { background: var(--brand-dark); color: white; }
+
+.hero {
+  background: var(--soft);
+  border: 1px solid #f0abfc;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+}
+
+.step-number {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.card { border-color: #e2e8f0; border-radius: .75rem; }
+
+/* A group of checkboxes or radio buttons in one flexible row */
+div.choice-list { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+div.choice-list label { cursor: pointer; }
+input.choice-list { accent-color: var(--brand); margin-right: .35rem; }
+
+.badge-score { background: var(--brand); font-size: .9rem; }
+
+.chat { max-height: 420px; overflow-y: auto; margin-bottom: 1rem; }
+.bubble {
+  background: white; border: 1px solid #e2e8f0; border-radius: .75rem;
+  padding: .5rem .9rem; margin-bottom: .5rem; width: fit-content; max-width: 80%;
+}
+.bubble.mine { background: var(--soft); margin-left: auto; }
+.bubble small { color: #64748b; }
+.chat-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.chart-box { position: relative; height: 260px; }

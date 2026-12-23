@@ -1,0 +1,11 @@
+{% extends "plantcare/base.html" %}
+
+{% block title %}Result | Plant Doctor{% endblock %}
+
+{% block content %}
+<a href="{% url 'leaf_detail' leaf.pk %}">Back to the photo</a>
+<h1 class="h3 mt-3">Result for {{ leaf }}</h1>
+{% include "plantcare/_result.html" %}
+{% include "plantcare/_diseases.html" %}
+{% include "plantcare/_expert_note.html" %}
+{% endblock %}

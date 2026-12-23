@@ -1,0 +1,41 @@
+{% extends "speaking/base.html" %}
+{% load static %}
+
+{% block title %}Practise | Speak Better{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <a href="{% url 'phrase_list' %}">Back to phrases</a>
+    <div class="card card-body my-3 text-center">
+      <p class="text-secondary mb-1">{{ phrase.language }} | {{ phrase.get_level_display }}</p>
+      <h1 class="h3" lang="{{ phrase.language.code }}">{{ phrase.text }}</h1>
+      <p>{{ phrase.meaning }}</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <button class="btn btn-outline-secondary" type="button" id="listen">1. Listen</button>
+        <button class="btn btn-outline-secondary" type="button" id="mic">2. Speak</button>
+      </div>
+      <p class="small mt-2 mb-0" id="message" aria-live="polite"></p>
+    </div>
+    <form method="post" class="card card-body" id="practice"
+          data-lang="{{ phrase.language.code }}" data-text="{{ phrase.text }}">
+      {% csrf_token %}
+      {{ form.by_voice }}
+      <label class="form-label fw-semibold" for="id_said">What you said (speak, or type it)</label>
+      {{ form.said }}
+      {{ form.said.errors }}
+      <button class="btn btn-brand mt-3" type="submit">3. Check</button>
+    </form>
+    {% if result %}
+      <div class="mt-3">{% include "speaking/_result.html" %}</div>
+    {% endif %}
+    <p class="small text-secondary mt-3">
+      Speak uses your browser's speech recognition. It does not work in every browser, and the
+      browser may send your voice to its maker's servers. We save only the text. You can always type.
+      If this site has a Gemini key, the words are sent to Google for a tip.
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'speaking/speech.js' %}"></script>{% endblock %}

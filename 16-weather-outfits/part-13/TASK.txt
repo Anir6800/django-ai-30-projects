@@ -1,0 +1,24 @@
+============================================================
+WEATHER-BASED OUTFIT RECOMMENDER
+DAY 13 OF 20: MAIN LOGIC: BUILD AND SCORE OUTFITS
+============================================================
+
+GOAL
+Try every combination of clothes, give each outfit a score and show the best three.
+
+YOUR TASK
+1. Make all possible outfits from the clothes.
+2. Give points for warmth, rain, occasion and colour.
+3. Write one reason for each part.
+4. Show the best three outfits.
+
+YOU ARE DONE WHEN
+[ ] Jaipur never gives a winter coat as the first outfit
+[ ] Using only your own clothes without shoes shows a message
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a scarf when it feels colder than 8 degrees.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: build and score outfits"

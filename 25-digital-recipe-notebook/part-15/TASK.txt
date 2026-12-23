@@ -1,0 +1,24 @@
+============================================================
+DIGITAL RECIPE NOTEBOOK
+DAY 15 OF 20: SAVE THE SHOPPING LIST AND TICK ITEMS
+============================================================
+
+GOAL
+Save the week's list, tick what you bought and keep old lists.
+
+YOUR TASK
+1. Create models for a shopping list and its items.
+2. Save the list of the week with one button.
+3. Let the user tick and untick items.
+4. Show all old lists with their status.
+
+YOU ARE DONE WHEN
+[ ] Ticks are still there after a refresh
+[ ] Another user cannot open your list
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the user add an extra item, such as soap, to a saved list.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Save the shopping list and tick items"

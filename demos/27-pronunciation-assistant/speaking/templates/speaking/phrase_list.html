@@ -1,0 +1,57 @@
+{% extends "speaking/base.html" %}
+
+{% block title %}Phrases | Speak Better{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Phrases</h1>
+  <a class="btn btn-brand" href="{% url 'phrase_create' %}">Add phrase</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-5">
+    <input class="form-control" type="search" name="q" value="{{ query }}"
+           placeholder="Search in phrases and meanings" aria-label="Search phrases">
+  </div>
+  <div class="col-6 col-md-3">
+    <select class="form-select" name="language" aria-label="Language">
+      <option value="">All languages</option>
+      {% for item in languages %}
+      <option value="{{ item.pk }}" {% if language == item.pk|stringformat:"s" %}selected{% endif %}>{{ item }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-md-2">
+    <select class="form-select" name="level" aria-label="Level">
+      <option value="">All levels</option>
+      {% for value, label in levels %}
+      <option value="{{ value }}" {% if level == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-brand w-100" type="submit">Search</button></div>
+</form>
+
+<div class="row g-3">
+  {% for phrase in page %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge {% if phrase.owner %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end ms-2">
+          {% if phrase.owner %}My phrase{% else %}Sample{% endif %}
+        </span>
+        <h2 class="h5 mb-1" lang="{{ phrase.language.code }}">{{ phrase.text }}</h2>
+        <p class="mb-2">{{ phrase.meaning }}</p>
+        <p class="text-secondary mb-2">
+          {{ phrase.language }} | {{ phrase.get_level_display }}
+        </p>
+        <a href="{% url 'phrase_detail' phrase.pk %}">Open phrase</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No phrases found.</p>
+  {% endfor %}
+</div>
+{% include "speaking/_pagination.html" %}
+{% endblock %}

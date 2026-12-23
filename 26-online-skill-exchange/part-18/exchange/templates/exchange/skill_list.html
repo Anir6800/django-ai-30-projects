@@ -1,0 +1,43 @@
+{% extends "exchange/base.html" %}
+
+{% block title %}Skills | Skill Exchange{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Skills to teach and learn</h1>
+  <a class="btn btn-brand" href="{% url 'skill_create' %}">Add skill</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-6"><input class="form-control" type="search" name="q" value="{{ query }}"
+       placeholder="Search a skill" aria-label="Search skills"></div>
+  <div class="col-8 col-md-4"><select class="form-select" name="category" aria-label="Category">
+    <option value="">All categories</option>
+    {% for key, label in categories %}
+    <option value="{{ key }}" {% if key == category %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select></div>
+  <div class="col-4 col-md-2"><button class="btn btn-brand w-100" type="submit">Search</button></div>
+</form>
+
+<div class="row g-3">
+  {% for skill in page %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        {% if not skill.is_approved %}
+        <span class="badge text-bg-warning float-end">Waiting for approval</span>
+        {% endif %}
+        <h2 class="h5 mb-1">{{ skill.name }}</h2>
+        <p class="text-secondary mb-2">{{ skill.get_category_display }}</p>
+        <p>{{ skill.description|truncatewords:14 }}</p>
+        <a href="{% url 'skill_detail' skill.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No skills found.</p>
+  {% endfor %}
+</div>
+{% include "exchange/_pagination.html" %}
+{% endblock %}

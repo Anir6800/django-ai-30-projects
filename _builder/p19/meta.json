@@ -1,0 +1,10 @@
+{
+ "name": "Smart Document Summarizer",
+ "folder": "19-document-summarizer",
+ "parts": 20,
+ "tagline": "Upload a PDF, Word or text file and get a summary, keywords and questions",
+ "app": "docs",
+ "seed_line": "3 categories, 5 documents",
+ "shell_code": "Category.objects.create(name=\"Reports\")",
+ "vercel": "django-ai-19-document-summarizer"
+}

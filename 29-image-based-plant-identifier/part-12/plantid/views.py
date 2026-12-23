@@ -1,0 +1,134 @@
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.http import FileResponse, Http404
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .forms import AnswerForm, LeafForm, PlantForm, SignUpForm
+from .models import LeafPhoto, Plant
+
+
+def home(request):
+    steps = [
+        {"title": "Upload a photo", "text": "One clear leaf, close to the camera."},
+        {"title": "Answer four questions", "text": "Shape, edge, size and smell."},
+        {"title": "See three matches", "text": "With points and reasons."},
+    ]
+    return render(request, "plantid/home.html", {"steps": steps})
+
+
+def about(request):
+    return render(request, "plantid/about.html")
+
+
+def signup(request):
+    form = SignUpForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        user = form.save()
+        login(request, user)
+        messages.success(request, f"Welcome, {user.username}!")
+        return redirect("plant_list")
+    context = {"form": form, "heading": "Create your account", "button": "Sign up"}
+    return render(request, "plantid/form.html", context)
+
+
+def plant_list(request):
+    plants = Plant.objects.visible_to(request.user).select_related("plant_type")
+    return render(request, "plantid/plant_list.html", {"plants": plants})
+
+
+def plant_detail(request, pk):
+    plant = get_object_or_404(Plant.objects.visible_to(request.user), pk=pk)
+    return render(request, "plantid/plant_detail.html", {"plant": plant})
+
+
+@login_required
+def plant_create(request):
+    form = PlantForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        plant = form.save(commit=False)
+        plant.owner = request.user
+        plant.save()
+        messages.success(request, "Plant added.")
+        return redirect("plant_detail", pk=plant.pk)
+    context = {"form": form, "heading": "Add a plant"}
+    return render(request, "plantid/form.html", context)
+
+
+@login_required
+def plant_update(request, pk):
+    plant = get_object_or_404(Plant, pk=pk, owner=request.user)
+    form = PlantForm(request.POST or None, instance=plant)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Plant updated.")
+        return redirect("plant_detail", pk=plant.pk)
+    context = {"form": form, "heading": "Edit plant"}
+    return render(request, "plantid/form.html", context)
+
+
+@login_required
+def plant_delete(request, pk):
+    plant = get_object_or_404(Plant, pk=pk, owner=request.user)
+    if request.method == "POST":
+        plant.delete()
+        messages.success(request, "Plant deleted.")
+        return redirect("plant_list")
+    return render(request, "plantid/confirm_delete.html", {"object": plant})
+
+
+def send_photo(photo):
+    """Sends a saved photo to the browser."""
+    try:
+        return FileResponse(photo.open("rb"), content_type="image/jpeg")
+    except (FileNotFoundError, ValueError):  # the file is missing or was never added
+        raise Http404
+
+
+@login_required
+def leaf_list(request):
+    return render(request, "plantid/leaf_list.html", {"leaves": request.user.leaves.all()})
+
+
+@login_required
+def leaf_upload(request):
+    form = LeafForm(request.POST or None, request.FILES or None)
+    if request.method == "POST" and form.is_valid():
+        leaf = form.save(commit=False)
+        leaf.owner = request.user
+        leaf.save()
+        messages.success(request, "Photo uploaded.")
+        return redirect("leaf_detail", pk=leaf.pk)
+    return render(request, "plantid/leaf_upload.html", {"form": form})
+
+
+@login_required
+def leaf_detail(request, pk):
+    leaf = get_object_or_404(LeafPhoto, pk=pk, owner=request.user)
+    return render(request, "plantid/leaf_detail.html", {"leaf": leaf})
+
+
+@login_required
+def leaf_update(request, pk):
+    leaf = get_object_or_404(LeafPhoto, pk=pk, owner=request.user)
+    form = AnswerForm(request.POST or None, instance=leaf)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        return redirect("leaf_detail", pk=leaf.pk)
+    return render(request, "plantid/form.html", {"form": form, "heading": "Change your answers"})
+
+
+@login_required
+def leaf_photo(request, pk):
+    return send_photo(get_object_or_404(LeafPhoto, pk=pk, owner=request.user).photo)
+
+
+@login_required
+def leaf_delete(request, pk):
+    leaf = get_object_or_404(LeafPhoto, pk=pk, owner=request.user)
+    if request.method == "POST":
+        leaf.photo.delete(save=False)  # remove the file from the disk too
+        leaf.delete()
+        messages.success(request, "Photo deleted.")
+        return redirect("leaf_list")
+    return render(request, "plantid/confirm_delete.html", {"object": leaf})

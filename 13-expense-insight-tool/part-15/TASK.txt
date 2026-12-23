@@ -1,0 +1,24 @@
+============================================================
+PERSONAL EXPENSE INSIGHT TOOL
+DAY 15 OF 20: SAVE MONTHLY REPORTS
+============================================================
+
+GOAL
+Save a report with its tips, so users can look back at old months.
+
+YOUR TASK
+1. Create a Report model with month, data and tips.
+2. Save a report with one click.
+3. Create a history page and a report page.
+4. Allow the owner to delete a report.
+
+YOU ARE DONE WHEN
+[ ] Two reports appear in the history
+[ ] Another user cannot open your report
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a print button to the report page. JavaScript has window.print().
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Save monthly reports"

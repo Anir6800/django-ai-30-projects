@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Sample Campus Feed (made-up)</title>
+    <link>https://example.com/</link>
+    <description>Made-up stories for testing. No real people or events.</description>
+    <item>
+      <title>College library stays open until midnight in exam week</title>
+      <description>&lt;p&gt;The college library will stay open until midnight during exam week. The library normally closes at 8 in the evening. The head librarian said that two security guards will work the extra hours. Students must show an identity card after 8. The reading hall has 220 seats. A student group asked for this change in October, and 480 students signed the request. The library will count the visitors and decide in January if the longer hours should continue.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Disastrous canteen prices will ruin every student</title>
+      <description>&lt;p&gt;Students are &lt;b&gt;furious&lt;/b&gt; about the shocking new canteen prices. A plate of rice now costs 45 rupees, up from 40 rupees. Everyone knows that the canteen never listens. Clearly, the greedy managers only want money. Sources say that prices will always go up from now on. The canteen manager said that the price of vegetables rose by 15 percent this year. The student council will meet the manager on Friday.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Coding club collects old laptops</title>
+      <description>The coding club collected 32 old laptops in two weeks. Members repaired 21 of them and installed a free operating system. The other laptops were used for spare parts. The club gave the repaired laptops to a school near the campus. Club president Imran Sample said that the most common problem was an old battery. The club will collect again in June.</description>
+    </item>
+    <item>
+      <title>Holiday notice</title>
+      <description>The office is closed on Friday.</description>
+    </item>
+  </channel>
+</rss>

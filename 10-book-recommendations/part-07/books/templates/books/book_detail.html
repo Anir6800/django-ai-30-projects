@@ -1,0 +1,18 @@
+{% extends "books/base.html" %}
+
+{% block title %}{{ book }} | Book Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'book_list' %}">Back to books</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ book.title }}</h1>
+    <p class="text-secondary">
+      {{ book.author|default:"Unknown author" }} | {{ book.get_genre_display }}
+      {% if book.year %}| First published {{ book.year }}{% endif %}
+    </p>
+    <p>{% for mood in book.mood_list %}<span class="badge text-bg-light border me-1">{{ mood }}</span>{% endfor %}</p>
+    {{ book.description|linebreaks }}
+  </div>
+</div>
+{% endblock %}

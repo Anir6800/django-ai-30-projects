@@ -1,0 +1,14 @@
+{% extends "writer/base.html" %}
+
+{% block title %}Draft | Tone Rewriter{% endblock %}
+
+{% block content %}
+<a href="{% url 'draft_list' %}">Back to drafts</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ draft.title }}</h1>
+    <p class="text-secondary">Added {{ draft.created_at|date:"d M Y" }}</p>
+    {{ draft.text|linebreaks }}
+  </div>
+</div>
+{% endblock %}

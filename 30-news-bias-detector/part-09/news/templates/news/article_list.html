@@ -1,0 +1,29 @@
+{% extends "news/base.html" %}
+
+{% block title %}Articles | Fair Reader{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Articles</h1>
+  <a class="btn btn-brand" href="{% url 'article_create' %}">Add article</a>
+</div>
+
+<div class="row g-3">
+  {% for article in articles %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5 mb-1">{{ article.title }}</h2>
+        <p class="text-secondary mb-2">
+          {{ article.source_name }} | {{ article.category }}
+        </p>
+        <p>{{ article.text|truncatewords:18 }}</p>
+        <a href="{% url 'article_detail' article.pk %}">Read article</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No articles found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

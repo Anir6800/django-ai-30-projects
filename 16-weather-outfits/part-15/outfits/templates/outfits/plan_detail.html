@@ -1,0 +1,14 @@
+{% extends "outfits/base.html" %}
+
+{% block title %}{{ plan }} | Weather Wardrobe{% endblock %}
+
+{% block content %}
+<a href="{% url 'plan_list' %}">Back to history</a>
+<h1 class="h3 mt-3">{{ plan }}</h1>
+<p class="text-secondary">
+  {{ plan.created_at|date:"d M Y, h:i A" }}{% if plan.only_mine %} | Only my own clothes{% endif %}
+</p>
+{% include "outfits/_result.html" %}
+<a class="btn btn-brand btn-sm mt-3" href="{% url 'wear' %}">New plan</a>
+<a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'plan_delete' plan.pk %}">Delete</a>
+{% endblock %}

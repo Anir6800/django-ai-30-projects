@@ -1,0 +1,24 @@
+============================================================
+CODE EXPLANATION AND DEBUG TOOL
+DAY 13 OF 20: MAIN LOGIC: FIND MISTAKES WITH AST
+============================================================
+
+GOAL
+Read Python code as a tree and find common mistakes without ever running it.
+
+YOUR TASK
+1. Parse the code with ast and show syntax errors with the line.
+2. Find unused imports and unknown names.
+3. Find loops that never end and empty except blocks.
+4. Show a fix for every problem.
+
+YOU ARE DONE WHEN
+[ ] Broken code never crashes the page
+[ ] Nothing in the project runs the user's code
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a check for functions with more than 5 inputs.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: find mistakes with ast"

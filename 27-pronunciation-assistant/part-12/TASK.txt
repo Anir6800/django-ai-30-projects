@@ -1,0 +1,24 @@
+============================================================
+AI LANGUAGE PRONUNCIATION ASSISTANT
+DAY 12 OF 20: LISTEN AND SPEAK IN THE BROWSER
+============================================================
+
+GOAL
+Play a phrase with a computer voice and turn the student's speech into text.
+
+YOUR TASK
+1. Add a Listen button that reads the phrase.
+2. Add a Speak button that fills the text box.
+3. Let the user type when speech does not work.
+4. Show the received text on the page.
+
+YOU ARE DONE WHEN
+[ ] The page works by typing only
+[ ] The page tells users where their voice may go
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a Slow button that reads the phrase with rate 0.5.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Listen and speak in the browser"

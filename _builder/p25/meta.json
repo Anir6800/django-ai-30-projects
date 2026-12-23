@@ -1,0 +1,10 @@
+{
+ "name": "Digital Recipe Notebook",
+ "folder": "25-digital-recipe-notebook",
+ "parts": 20,
+ "tagline": "Keep your recipes, plan the week and get one shopping list",
+ "app": "notebook",
+ "seed_line": "10 recipes, 66 ingredient rows",
+ "shell_code": "Recipe.objects.create(title=\"Dal Rice\")",
+ "vercel": "django-ai-25-digital-recipe-notebook"
+}

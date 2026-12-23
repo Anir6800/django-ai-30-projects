@@ -1,0 +1,24 @@
+============================================================
+PERSONAL EXPENSE INSIGHT TOOL
+DAY 18 OF 20: BUILD A REST API
+============================================================
+
+GOAL
+Offer the same features as JSON, so a mobile app or another website can use them.
+
+YOUR TASK
+1. Install Django REST Framework.
+2. Create a read-only API for expenses.
+3. Create an API that makes a monthly report.
+4. Allow only logged-in users.
+
+YOU ARE DONE WHEN
+[ ] /api/expenses/ shows JSON after login
+[ ] A POST to /api/reports/ creates a new result
+
+EXTRA CHALLENGE (OPTIONAL)
+Add token login, so the API can be tested from Postman.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 18: Build a REST API"

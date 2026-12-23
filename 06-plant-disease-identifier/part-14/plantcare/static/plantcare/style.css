@@ -1,0 +1,42 @@
+:root {
+  --brand: #15803d;
+  --brand-dark: #14532d;
+  --soft: #f0fdf4;
+}
+
+body { background: #f8fafc; }
+
+.navbar { background: var(--brand-dark); }
+
+.btn-brand { background: var(--brand); color: white; }
+.btn-brand:hover { background: var(--brand-dark); color: white; }
+
+.hero {
+  background: var(--soft);
+  border: 1px solid #bbf7d0;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+}
+
+.step-number {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.card { border-color: #e2e8f0; border-radius: .75rem; }
+
+.sign-brown { background: #78350f; color: white; }
+
+.leaf-photo { width: 100%; height: 170px; object-fit: cover; }
+.leaf-photo.large { height: 340px; }
+
+.colour-green { background: #15803d; }
+.colour-yellow { background: #eab308; }
+.colour-brown { background: #78350f; }
+.colour-white { background: #94a3b8; }

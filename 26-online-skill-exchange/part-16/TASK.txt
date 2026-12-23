@@ -1,0 +1,24 @@
+============================================================
+ONLINE SKILL EXCHANGE
+DAY 16 OF 20: SEARCH, PAGES AND LIVE CHAT
+============================================================
+
+GOAL
+Find skills quickly, split long lists into pages, and show new chat messages without a refresh.
+
+YOUR TASK
+1. Add a search box and a category filter to the skills page.
+2. Show 6 skills on each page.
+3. Create an address that returns new messages as JSON.
+4. Update the chat every 4 seconds with JavaScript.
+
+YOU ARE DONE WHEN
+[ ] Search and page number work together
+[ ] Two browsers can chat without a refresh
+
+EXTRA CHALLENGE (OPTIONAL)
+Learn about WebSockets and Django Channels, which send new messages at once. They need more server setup than polling.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 16: Search, pages and live chat"

@@ -1,0 +1,34 @@
+{% extends "expenses/base.html" %}
+
+{% block title %}History | Expense Insight{% endblock %}
+
+{% block content %}
+<h1 class="h3">My history</h1>
+<form class="d-flex gap-2 mb-3" method="get">
+  <select class="form-select w-auto" name="budget" aria-label="Budget filter">
+    <option value="">All</option>
+    <option value="over" {% if budget == "over" %}selected{% endif %}>Over budget</option>
+    <option value="ok" {% if budget == "ok" %}selected{% endif %}>No limit crossed</option>
+  </select>
+  <button class="btn btn-brand" type="submit">Filter</button>
+</form>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Month</th><th>Spent</th><th>Budget</th><th></th></tr></thead>
+    <tbody>
+      {% for report in page %}
+      <tr>
+        <td class="text-nowrap">{{ report.created_at|date:"d M Y" }}</td>
+        <td>{{ report.data.label }}</td>
+        <td>Rs. {{ report.data.total|floatformat:"0g" }}</td>
+        <td>{% if report.data.over_budget %}<span class="badge text-bg-danger">Over budget</span>{% else %}No limit crossed{% endif %}</td>
+        <td><a href="{% url 'report_detail' report.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No results found. <a href="{% url 'insights' %}">Make a report</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "expenses/_pagination.html" %}
+{% endblock %}

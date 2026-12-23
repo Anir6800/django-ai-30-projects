@@ -1,0 +1,28 @@
+{% extends "notebook/base.html" %}
+
+{% block title %}Ingredients | Recipe Notebook{% endblock %}
+
+{% block content %}
+<a href="{% url 'recipe_detail' recipe.pk %}">Back to {{ recipe.title }}</a>
+<h1 class="h3 mt-3">Ingredients of {{ recipe.title }}</h1>
+<p class="text-secondary">Write the amounts for {{ recipe.servings }} people. Empty rows are ignored.</p>
+<form method="post" class="card card-body">
+  {% csrf_token %}
+  {{ formset.management_form }}
+  {{ formset.non_form_errors }}
+  {% for form in formset %}
+  {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+  <div class="row g-2 mb-2">
+    {% for field in form.visible_fields %}
+    <div class="{% if field.name == 'name' %}col-md-6{% elif field.name == 'DELETE' %}col-md-2 pt-2{% else %}col-6 col-md-2{% endif %}">
+      <label class="{% if field.name == 'DELETE' %}me-1{% else %}visually-hidden{% endif %}"
+             for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <button class="btn btn-brand mt-2" type="submit">Save ingredients</button>
+</form>
+{% endblock %}

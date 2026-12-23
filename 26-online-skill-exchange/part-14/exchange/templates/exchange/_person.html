@@ -1,0 +1,7 @@
+<h2 class="h5 mb-1">{{ person.name }}</h2>
+{% if person.about %}<p class="text-secondary">{{ person.about }}</p>{% endif %}
+<p class="mb-2"><strong class="small">Teaches:</strong>
+  {% for skill in person.teaches.all %}<span class="badge text-bg-success">{{ skill }}</span> {% endfor %}</p>
+<p class="mb-2"><strong class="small">Wants to learn:</strong>
+  {% for skill in person.learns.all %}<span class="badge text-bg-primary">{{ skill }}</span> {% endfor %}</p>
+<p class="small mb-0"><strong>Free:</strong> {{ person.time_names|join:", " }}</p>

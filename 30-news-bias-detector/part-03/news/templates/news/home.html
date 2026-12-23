@@ -1,0 +1,11 @@
+{% extends "news/base.html" %}
+
+{% block content %}
+<h1>See how a news story is written</h1>
+<p class="lead">Get a short summary and see emotional or one-sided words.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

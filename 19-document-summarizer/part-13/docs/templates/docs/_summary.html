@@ -1,0 +1,25 @@
+<p class="text-secondary">
+  {{ summary.length|title }} summary | {{ summary.words_before }} words became {{ summary.words_after }}
+  | <strong>{{ summary.shorter }}% shorter</strong>
+</p>
+<div class="card card-body mb-3">
+  <h2 class="h5">Summary</h2>
+  <ul class="mb-0">
+    {% for sentence in summary.points %}<li>{{ sentence }}</li>{% endfor %}
+  </ul>
+</div>
+<div class="card card-body mb-3">
+  <h2 class="h5">Keywords</h2>
+  <div class="d-flex flex-wrap gap-2">
+    {% for word in summary.keywords %}<span class="keyword">{{ word }}</span>{% endfor %}
+  </div>
+</div>
+<div class="card card-body mb-3">
+  <h2 class="h5">Questions to check yourself</h2>
+  {% for item in summary.questions %}
+  <details class="mb-2"><summary>{{ item.question }}</summary>
+    <p class="ms-3 mt-1 mb-0 text-secondary">{{ item.answer }}</p></details>
+  {% empty %}
+  <p class="mb-0">This text is too short for questions.</p>
+  {% endfor %}
+</div>

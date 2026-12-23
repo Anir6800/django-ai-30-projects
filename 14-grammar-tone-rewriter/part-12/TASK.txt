@@ -1,0 +1,24 @@
+============================================================
+AI GRAMMAR AND TONE REWRITER
+DAY 12 OF 20: A WRITING EDITOR WITH LIVE COUNTS
+============================================================
+
+GOAL
+Let the user choose a tone and show a live count of words, sentences and characters left.
+
+YOUR TASK
+1. Add a tone field with three choices.
+2. Show the number of words and sentences while typing.
+3. Refuse texts above 3000 characters on the server.
+4. Show the reading time on the detail page.
+
+YOU ARE DONE WHEN
+[ ] The live count and the detail page show the same number of words
+[ ] A very long text is refused with a clear message
+
+EXTRA CHALLENGE (OPTIONAL)
+Turn the live count red when fewer than 100 characters are left.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: A writing editor with live counts"

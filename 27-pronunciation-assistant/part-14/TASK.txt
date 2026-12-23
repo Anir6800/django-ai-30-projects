@@ -1,0 +1,25 @@
+============================================================
+AI LANGUAGE PRONUNCIATION ASSISTANT
+DAY 14 OF 20: PRACTICE TIPS FROM GEMINI AI
+============================================================
+
+GOAL
+Ask Gemini how to say the missed words, and use general steps when there is no key or internet.
+
+YOUR TASK
+1. Create a .env file and read it in settings.
+2. Write a function that asks Gemini for a tip.
+3. Write a demo tip that uses the missed words.
+4. Show on the page which one was used.
+
+YOU ARE DONE WHEN
+[ ] The page works without a key
+[ ] .env is listed in .gitignore
+[ ] Turning off the internet does not crash the page
+
+EXTRA CHALLENGE (OPTIONAL)
+Change the prompt so Gemini also gives one new example sentence.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Practice tips from Gemini AI"

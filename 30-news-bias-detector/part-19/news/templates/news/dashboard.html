@@ -1,0 +1,38 @@
+{% extends "news/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Fair Reader{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Reports</span><strong class="fs-2">{{ stats.count }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Average signs in 100 words</span><strong class="fs-2">{{ stats.average }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Stories with few signs</span><strong class="fs-2">{{ stats.calm }}</strong></div></div>
+</div>
+
+{% if stats.count %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Signs in 100 words: your last 10 reports</h2>
+    <div class="chart-box"><canvas id="line-chart" role="img" aria-label="Line chart: Signs in 100 words: your last 10 reports"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Kinds of signs you have found</h2>
+    <div class="chart-box"><canvas id="bar-chart" role="img" aria-label="Bar chart: Kinds of signs you have found"></canvas></div>
+  </div></div>
+</div>
+{{ stats.line_chart|json_script:"line-data" }}
+{{ stats.bar_chart|json_script:"bar-data" }}
+{% else %}
+<p>No reports yet. <a href="{% url 'article_list' %}">Choose an article and check it</a>.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'news/dashboard.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,24 @@
+============================================================
+DIGITAL RECIPE NOTEBOOK
+DAY 12 OF 20: MANY INGREDIENTS IN ONE FORM
+============================================================
+
+GOAL
+Add, change and remove many ingredient rows on one page using a formset.
+
+YOUR TASK
+1. Create a formset for ingredients.
+2. Show amount, unit and name in one row.
+3. Save, change and delete rows on one page.
+4. Allow only the owner of the recipe.
+
+YOU ARE DONE WHEN
+[ ] You can add five ingredients with one click on Save
+[ ] A negative amount is refused with a message
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a Copy button that copies a sample recipe into the user's own notebook.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Many ingredients in one form"

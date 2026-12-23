@@ -1,0 +1,27 @@
+{% extends "plantcare/base.html" %}
+
+{% block title %}Upload a leaf | Plant Doctor{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <h1 class="h3">{{ heading }}</h1>
+    <form method="post" enctype="multipart/form-data" class="card card-body">
+      {% csrf_token %}
+      {% include "plantcare/_fields.html" %}
+      <button class="btn btn-brand" type="submit">{{ button }}</button>
+    </form>
+  </div>
+  <div class="col-lg-5">
+    <div class="card card-body mt-lg-5">
+      <h2 class="h5">For a good photo</h2>
+      <ul class="mb-0">
+        <li>Take one leaf only and fill the photo with it.</li>
+        <li>Use daylight, but not direct sun. Shine looks like white powder.</li>
+        <li>Put the leaf on a grey or dark surface, not on white paper.</li>
+        <li>Do not include people or house numbers in the photo.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

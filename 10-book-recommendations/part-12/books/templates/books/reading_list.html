@@ -1,0 +1,25 @@
+{% extends "books/base.html" %}
+
+{% block title %}My reading | Book Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">My reading list</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Book</th><th>Status</th><th>Rating</th><th></th></tr></thead>
+    <tbody>
+      {% for reading in readings %}
+      <tr>
+        <td><a href="{% url 'book_detail' reading.book.pk %}">{{ reading.book.title }}</a><br>
+          <small class="text-secondary">{{ reading.book.author }}</small></td>
+        <td>{{ reading.get_status_display }}</td>
+        <td>{{ reading.get_rating_display|default:"Not rated" }}</td>
+        <td><a class="text-danger" href="{% url 'reading_delete' reading.pk %}">Remove</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">Your list is empty. <a href="{% url 'book_list' %}">Choose a book</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

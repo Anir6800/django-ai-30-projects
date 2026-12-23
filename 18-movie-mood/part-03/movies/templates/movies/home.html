@@ -1,0 +1,11 @@
+{% extends "movies/base.html" %}
+
+{% block content %}
+<h1>The right film for your mood</h1>
+<p class="lead">Find a film for your mood and time.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "fitness/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Workout Planner{% endblock %}
+
+{% block content %}
+<h1 class="h3">Last 4 weeks</h1>
+{% if stats.count %}
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Workouts</span><strong class="fs-2">{{ stats.count }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Minutes</span><strong class="fs-2">{{ stats.minutes }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Mostly felt</span><strong class="fs-2">{{ stats.effort }}</strong></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Minutes in each week</h2>
+    <div class="chart-box"><canvas id="week-chart" role="img" aria-label="Bar chart of minutes in each week"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Minutes for each area</h2>
+    <div class="chart-box"><canvas id="area-chart" role="img" aria-label="Bar chart of minutes for each area"></canvas></div>
+  </div></div>
+</div>
+{{ stats.week_chart|json_script:"week-data" }}
+{{ stats.area_chart|json_script:"area-data" }}
+<p class="text-secondary mt-3">There is no target here. Weeks with exams, travel or illness look
+  different, and that is fine. If it mostly feels too hard, choose fewer minutes.</p>
+{% else %}
+<p>No workouts in the last 4 weeks. <a href="{% url 'planner' %}">Make a week</a>
+  and mark a workout when you do one.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'fitness/dashboard.js' %}"></script>
+{% endblock %}

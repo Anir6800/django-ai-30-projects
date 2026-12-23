@@ -1,0 +1,24 @@
+============================================================
+AI GRAMMAR AND TONE REWRITER
+DAY 8 OF 20: FORMS: ADD A DRAFT
+============================================================
+
+GOAL
+Let visitors add a draft with a safe, checked form.
+
+YOUR TASK
+1. Create a ModelForm for Draft.
+2. Write a view that shows the form and saves it.
+3. Redirect to the new draft after saving.
+4. Show errors beside each field.
+
+YOU ARE DONE WHEN
+[ ] A new draft appears in the list
+[ ] Refreshing the page does not add the draft twice
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a placeholder text to the title field.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 8: Forms: add a draft"

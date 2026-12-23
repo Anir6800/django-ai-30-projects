@@ -1,0 +1,40 @@
+{% extends "exchange/base.html" %}
+
+{% block title %}Requests | Skill Exchange{% endblock %}
+
+{% block content %}
+<h1 class="h3">Requests and chats</h1>
+<form class="d-flex gap-2 mb-3" method="get">
+  <select class="form-select w-auto" name="status" aria-label="Status filter">
+    <option value="">All requests</option>
+    {% for key, label in statuses %}
+    <option value="{{ key }}" {% if key == status %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-brand" type="submit">Filter</button>
+</form>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Student</th><th>They teach</th><th>You teach</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for item in page %}
+      <tr>
+        <td>{{ item.created_at|date:"d M Y" }}</td>
+        {% if item.sender.user == user %}
+        <td>{{ item.receiver.name }}<br><small class="text-secondary">sent by you</small></td>
+        <td>{{ item.receiver_teaches|join:", " }}</td><td>{{ item.sender_teaches|join:", " }}</td>
+        {% else %}
+        <td>{{ item.sender.name }}<br><small class="text-secondary">sent to you</small></td>
+        <td>{{ item.sender_teaches|join:", " }}</td><td>{{ item.receiver_teaches|join:", " }}</td>
+        {% endif %}
+        <td>{% include "exchange/_status.html" %}</td>
+        <td><a href="{% url 'request_detail' item.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">No requests found. <a href="{% url 'match_list' %}">Find a partner</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "exchange/_pagination.html" %}
+{% endblock %}

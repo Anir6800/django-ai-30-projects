@@ -1,0 +1,36 @@
+{% extends "codehelper/base.html" %}
+
+{% block title %}Snippets | Code Helper{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Snippets</h1>
+  <a class="btn btn-brand" href="{% url 'snippet_create' %}">Add snippet</a>
+</div>
+
+<form class="input-group mb-3" method="get">
+  <input class="form-control" type="search" name="q" value="{{ query }}"
+         placeholder="Search by title, goal or code" aria-label="Search snippets">
+  <button class="btn btn-brand" type="submit">Search</button>
+</form>
+
+<div class="row g-3">
+  {% for snippet in page %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge {% if snippet.owner %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end">
+          {% if snippet.owner %}Mine{% else %}Sample{% endif %}
+        </span>
+        <h2 class="h5 mb-1">{{ snippet.title }}</h2>
+        <p class="text-secondary mb-2">{{ snippet.goal|default:"No goal given" }}</p>
+        <a href="{% url 'snippet_detail' snippet.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No snippets found.</p>
+  {% endfor %}
+</div>
+{% include "codehelper/_pagination.html" %}
+{% endblock %}

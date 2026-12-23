@@ -1,0 +1,31 @@
+const BRAND = "#a21caf";
+
+function readData(id) {
+  const element = document.getElementById(id);
+  return element ? JSON.parse(element.textContent) : null;
+}
+
+function drawChart(canvasId, dataId, type, options) {
+  const data = readData(dataId);
+  if (!data) return;
+  new Chart(document.getElementById(canvasId), {
+    type: type,
+    data: {
+      labels: data.labels,
+      datasets: [{ data: data.values, borderColor: BRAND, backgroundColor: BRAND }],
+    },
+    options: {
+      maintainAspectRatio: false,
+      datasets: { bar: { maxBarThickness: 42 } },
+      plugins: { legend: { display: false } },
+      ...options,
+    },
+  });
+}
+
+const people = {
+  indexAxis: "y",
+  scales: { x: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: "Students" } } },
+};
+drawChart("learner-chart", "learner-data", "bar", people);
+drawChart("teacher-chart", "teacher-data", "bar", people);

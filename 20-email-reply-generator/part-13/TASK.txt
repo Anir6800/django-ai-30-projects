@@ -1,0 +1,24 @@
+============================================================
+AI EMAIL REPLY GENERATOR
+DAY 13 OF 20: MAIN LOGIC: UNDERSTAND THE EMAIL AND FILL A TEMPLATE
+============================================================
+
+GOAL
+Guess the kind of email from keywords, choose a fitting template and fill in the user's points.
+
+YOUR TASK
+1. Make a list of keywords for four kinds of email.
+2. Write a function that returns the kind and the found words.
+3. Fill {name}, {topic} and {points} in a template.
+4. Use a different greeting for each tone.
+
+YOU ARE DONE WHEN
+[ ] A meeting email gets the meeting template
+[ ] Your own template is used before the sample
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the user correct the kind of email with a dropdown before the reply is written.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: understand the email and fill a template"

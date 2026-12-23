@@ -1,0 +1,11 @@
+{% extends "lectures/base.html" %}
+
+{% block content %}
+<h1>Turn a long lecture into short notes</h1>
+<p class="lead">Get a summary, notes and a quiz from any lecture.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

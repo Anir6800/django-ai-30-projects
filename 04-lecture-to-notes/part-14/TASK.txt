@@ -1,0 +1,25 @@
+============================================================
+VOICE LECTURE-TO-NOTES CONVERTER
+DAY 14 OF 20: TRANSCRIPT AND NOTES FROM GEMINI AI
+============================================================
+
+GOAL
+Send audio to Gemini for a transcript, ask for notes as JSON, and use demo mode when there is no key.
+
+YOUR TASK
+1. Create a .env file and read it in settings.
+2. Send the audio to Gemini and save the transcript.
+3. Ask for notes as JSON and check the answer.
+4. Show on the page where the text came from.
+
+YOU ARE DONE WHEN
+[ ] The page works without a key
+[ ] .env is listed in .gitignore
+[ ] Turning off the internet does not crash the page
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the user choose the language of the notes, for example Hindi.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Transcript and notes from Gemini AI"

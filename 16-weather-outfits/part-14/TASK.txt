@@ -1,0 +1,25 @@
+============================================================
+WEATHER-BASED OUTFIT RECOMMENDER
+DAY 14 OF 20: LIVE WEATHER AND A GEMINI STYLE TIP
+============================================================
+
+GOAL
+Read today's weather from Open-Meteo, ask Gemini for a style tip, and keep the app working without both.
+
+YOUR TASK
+1. Read the live weather for the chosen city.
+2. Use sample weather when the internet does not work.
+3. Ask Gemini for a short style tip.
+4. Show on the page where each answer comes from.
+
+YOU ARE DONE WHEN
+[ ] The page works without a key and without internet
+[ ] .env is listed in .gitignore
+[ ] The source of the weather is always visible
+
+EXTRA CHALLENGE (OPTIONAL)
+Read the wind speed too and warn when it is above 40 km/h.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Live weather and a Gemini style tip"

@@ -1,0 +1,19 @@
+{% extends "lectures/base.html" %}
+
+{% block title %}Notes | Lecture Notes{% endblock %}
+
+{% block content %}
+<a href="{% url 'lecture_detail' lecture.pk %}">Back to lecture</a>
+<h1 class="h3 mt-3">Notes: {{ lecture.title }}</h1>
+{% include "lectures/_notes.html" %}
+<div class="card card-body">
+  <h2 class="h5">Quiz</h2>
+  {% for question in notes.questions %}
+  <p class="mb-1">{{ forloop.counter }}. {{ question.text }}</p>
+  <p class="mb-1 text-secondary">{{ question.options|join:" | " }}</p>
+  <details class="mb-3"><summary>Show answer</summary>{{ question.answer }}</details>
+  {% empty %}
+  <p class="mb-0">This lecture is too short for a quiz.</p>
+  {% endfor %}
+</div>
+{% endblock %}

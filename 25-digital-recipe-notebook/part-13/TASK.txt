@@ -1,0 +1,24 @@
+============================================================
+DIGITAL RECIPE NOTEBOOK
+DAY 13 OF 20: MAIN LOGIC: WEEK PLAN AND SHOPPING LIST
+============================================================
+
+GOAL
+Plan meals for a week and add all ingredients into one shopping list with the right amounts.
+
+YOUR TASK
+1. Let the user plan a dish for a day and a number of people.
+2. Scale every ingredient to that number.
+3. Convert units and add equal foods together.
+4. Show one shopping list for the week.
+
+YOU ARE DONE WHEN
+[ ] Two dishes with onion give one onion line
+[ ] Changing the week changes the list
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a Copy last week button.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: week plan and shopping list"

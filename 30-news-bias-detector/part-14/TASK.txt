@@ -1,0 +1,25 @@
+============================================================
+AI NEWS SUMMARY AND BIAS DETECTOR
+DAY 14 OF 20: NEUTRAL SUMMARY WITH GEMINI AI
+============================================================
+
+GOAL
+Ask Gemini for a calm summary, only when the user agrees, and use demo mode in all other cases.
+
+YOUR TASK
+1. Create a .env file and read it in settings.
+2. Add a checkbox that asks for permission.
+3. Ask Gemini for a neutral summary as JSON.
+4. Show on the page who made the summary.
+
+YOU ARE DONE WHEN
+[ ] The page works without a key
+[ ] .env is listed in .gitignore
+[ ] Turning off the internet does not crash the page
+
+EXTRA CHALLENGE (OPTIONAL)
+Also ask Gemini for a neutral headline and show it under the old one.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Neutral summary with Gemini AI"

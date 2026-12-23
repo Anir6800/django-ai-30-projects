@@ -1,0 +1,19 @@
+{% include "outfits/_weather.html" %}
+{% for outfit in outfits %}
+<div class="card card-body mb-2 py-2">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2 class="h6 mb-0">Outfit {{ forloop.counter }}</h2>
+    <strong class="score fs-5">{{ outfit.score }}%</strong>
+  </div>
+  <div class="d-flex flex-wrap gap-2 my-2">
+    {% for item in outfit.items %}
+    <a class="badge text-bg-light border text-decoration-none fs-6 fw-normal text-wrap text-start"
+       href="{% url 'item_detail' item.id %}"><span class="dot dot-{{ item.colour }}"></span> {{ item.name }}</a>
+    {% endfor %}
+  </div>
+  <ul class="small mb-0">{% for reason in outfit.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+</div>
+{% empty %}
+<div class="alert alert-info">Not enough clothes. You need shoes and a top with a bottom, or a one-piece.
+  <a href="{% url 'item_create' %}">Add an item</a></div>
+{% endfor %}

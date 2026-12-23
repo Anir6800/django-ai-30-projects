@@ -1,0 +1,24 @@
+============================================================
+VOICE LECTURE-TO-NOTES CONVERTER
+DAY 20 OF 20: DEPLOYMENT AND FINAL DEMO
+============================================================
+
+GOAL
+Make the project safe to put online and prepare your final presentation.
+
+YOUR TASK
+1. Move secret settings to environment variables.
+2. Add WhiteNoise, Gunicorn and a Procfile.
+3. Run all tests one last time.
+4. Practise a 5-minute demo and present your project.
+
+YOU ARE DONE WHEN
+[ ] No secret key or API key is in your GitHub repository
+[ ] You can show the full flow in 5 minutes
+
+EXTRA CHALLENGE (OPTIONAL)
+Put the project online and add the link to your resume.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 20: Deployment and final demo"

@@ -1,0 +1,3 @@
+<span class="badge {% if item.status == 'accepted' %}text-bg-success{% elif item.status == 'pending' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">
+  {{ item.get_status_display }}
+</span>

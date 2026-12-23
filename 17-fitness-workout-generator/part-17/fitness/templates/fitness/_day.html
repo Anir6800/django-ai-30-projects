@@ -1,0 +1,32 @@
+<div class="card h-100 {% if not day.steps %}rest-day{% endif %}">
+  <div class="card-body">
+    <p class="text-secondary small mb-1">Day {{ day.number|add:1 }}{% if day.date %}, {{ day.date|date:"D d M" }}{% endif %}{% if day.steps %}, {{ day.minutes }} min{% endif %}</p>
+    <h2 class="h6">{{ day.title }}</h2>
+    {% for step in day.steps %}
+    <details class="border-top py-1">
+      <summary>{{ step.name }} <span class="text-secondary small">{{ step.minutes }} min</span></summary>
+      <p class="small mb-1">{{ step.how_to }}</p>
+    </details>
+    {% empty %}
+    <p class="mb-0">Rest, or take an easy walk if you like.</p>
+    {% endfor %}
+    {% if day.log %}
+    <form method="post" action="{% url 'log_delete' day.log.pk %}" class="mt-2">
+      {% csrf_token %}
+      <span class="badge text-bg-success">Done: {{ day.log.get_effort_display|lower }}</span>
+      <button class="btn btn-link btn-sm" type="submit">Undo</button>
+    </form>
+    {% elif plan and day.steps %}
+    <form method="post" action="{% url 'log_save' plan.pk %}" class="mt-2 d-flex gap-2">
+      {% csrf_token %}
+      <input type="hidden" name="day" value="{{ day.number }}">
+      <select class="form-select form-select-sm" name="effort" aria-label="How did it feel?">
+        {% for value, label in efforts %}
+        <option value="{{ value }}" {% if value == 2 %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn-brand btn-sm" type="submit">Done</button>
+    </form>
+    {% endif %}
+  </div>
+</div>

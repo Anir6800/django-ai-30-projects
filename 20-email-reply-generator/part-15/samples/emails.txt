@@ -1,0 +1,28 @@
+Sample emails for testing. All names and events are invented.
+Copy the text of each line into the matching field of the form.
+
+--- 1 ---
+Name:    Ms. Joshi
+Subject: Project review meeting
+Email:   Can we meet on Thursday at 11 am to review your project? Please confirm the time.
+Points:  I can come on Thursday at 11 am
+         I will bring my laptop and the report
+
+--- 2 ---
+Name:    Mr. Nair
+Subject: Broken tap in room 12
+Email:   The tap in room 12 is broken since Monday. I am unhappy because nobody came to repair it.
+Points:  The plumber will come on Tuesday morning
+         You can use the tap near room 10 until then
+
+--- 3 ---
+Name:    Rohan
+Subject: Python exam
+Email:   Which chapters are important for the Python exam? How should I prepare?
+Points:  Chapters 1 to 6 are important
+
+--- 4 ---
+Name:    Meera
+Subject: Your notes
+Email:   Thank you so much for the notes. They helped me a lot.
+Points:  I will share the next chapter on Friday

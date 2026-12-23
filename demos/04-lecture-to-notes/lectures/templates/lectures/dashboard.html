@@ -1,0 +1,38 @@
+{% extends "lectures/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Lecture Notes{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Sets of notes</span><strong class="fs-2">{{ stats.count }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Average quiz score</span><strong class="fs-2">{{ stats.average }}%</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Best quiz score</span><strong class="fs-2">{{ stats.best }}%</strong></div></div>
+</div>
+
+{% if stats.count %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Score of your last 10 quizzes</h2>
+    <div class="chart-box"><canvas id="line-chart" role="img" aria-label="Line chart: Score of your last 10 quizzes"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Notes for each subject</h2>
+    <div class="chart-box"><canvas id="bar-chart" role="img" aria-label="Bar chart: Notes for each subject"></canvas></div>
+  </div></div>
+</div>
+{{ stats.line_chart|json_script:"line-data" }}
+{{ stats.bar_chart|json_script:"bar-data" }}
+{% else %}
+<p>No notes yet. <a href="{% url 'lecture_list' %}">Choose a lecture and make notes</a>.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'lectures/dashboard.js' %}"></script>
+{% endblock %}

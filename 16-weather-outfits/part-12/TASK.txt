@@ -1,0 +1,24 @@
+============================================================
+WEATHER-BASED OUTFIT RECOMMENDER
+DAY 12 OF 20: CITIES AND SAMPLE WEATHER
+============================================================
+
+GOAL
+Let the user choose a city, show sample weather for it and explain the numbers in simple words.
+
+YOUR TASK
+1. Create a City model with name, state, latitude and longitude.
+2. Add sample temperature and rain for eight cities.
+3. Make a page where the user chooses a city.
+4. Show the weather with a short advice.
+
+YOU ARE DONE WHEN
+[ ] Shimla shows a cold advice
+[ ] The page says clearly that the weather is a sample
+
+EXTRA CHALLENGE (OPTIONAL)
+Add your own town. Find its latitude and longitude on an online map.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Cities and sample weather"

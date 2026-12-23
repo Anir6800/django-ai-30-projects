@@ -1,0 +1,24 @@
+============================================================
+PLANT DISEASE IDENTIFIER
+DAY 11 OF 20: PRIVATE NOTES FOR EACH USER
+============================================================
+
+GOAL
+Connect every new disease note to its owner, so users can see and change only their own notes.
+
+YOUR TASK
+1. Add an owner to each disease.
+2. Show users only shared diseases and their own notes.
+3. Allow only the owner to edit or delete.
+4. Test with two different accounts.
+
+YOU ARE DONE WHEN
+[ ] User B gets a 404 when opening user A's note
+[ ] Shared diseases cannot be edited by normal users
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a My notes page that shows only the user's own diseases.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 11: Private notes for each user"

@@ -1,0 +1,8 @@
+<div class="card card-body mt-3">
+  <h2 class="h6">What the app read from the photo</h2>
+  <p class="mb-1">
+    {% for colour in result.facts.colours %}<span class="badge text-bg-light border me-1">{{ colour }}</span>{% endfor %}
+  </p>
+  <p class="small mb-0">Light: {{ result.facts.light }} | Shape: {{ result.facts.shape }}
+    {% if result.facts.shape == "tall" %}(good for a story or status){% elif result.facts.shape == "wide" %}(good for a cover or a group photo){% endif %}</p>
+</div>

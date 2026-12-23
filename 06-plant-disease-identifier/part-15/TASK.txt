@@ -1,0 +1,24 @@
+============================================================
+PLANT DISEASE IDENTIFIER
+DAY 15 OF 20: SAVE RESULTS AND SHOW HISTORY
+============================================================
+
+GOAL
+Save every check so users can compare how a plant changes over time.
+
+YOUR TASK
+1. Create a Checkup model that stores the sign, confidence and colour shares.
+2. Save every check automatically.
+3. Create a history page and a result page.
+4. Allow the owner to delete a result.
+
+YOU ARE DONE WHEN
+[ ] Two checks appear in the history
+[ ] Another user cannot open your result
+
+EXTRA CHALLENGE (OPTIONAL)
+Show the change in green compared with the previous check of the same photo note.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Save results and show history"

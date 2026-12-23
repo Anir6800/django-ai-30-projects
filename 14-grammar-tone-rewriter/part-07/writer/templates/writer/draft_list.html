@@ -1,0 +1,25 @@
+{% extends "writer/base.html" %}
+
+{% block title %}Drafts | Tone Rewriter{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Drafts</h1>
+</div>
+
+<div class="row g-3">
+  {% for draft in drafts %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5 mb-1">{{ draft.title }}</h2>
+        <p>{{ draft.text|truncatewords:18 }}</p>
+        <a href="{% url 'draft_detail' draft.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No drafts found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

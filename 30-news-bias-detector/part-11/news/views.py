@@ -1,0 +1,76 @@
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .forms import ArticleForm, SignUpForm
+from .models import Article
+
+
+def home(request):
+    steps = [
+        {"title": "Add a story", "text": "Paste text or the text of an RSS feed."},
+        {"title": "Check the words", "text": "Marked words come with a reason."},
+        {"title": "Decide yourself", "text": "Signs in the language are not proof."},
+    ]
+    return render(request, "news/home.html", {"steps": steps})
+
+
+def about(request):
+    return render(request, "news/about.html")
+
+
+def signup(request):
+    form = SignUpForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        user = form.save()
+        login(request, user)
+        messages.success(request, f"Welcome, {user.username}!")
+        return redirect("article_list")
+    context = {"form": form, "heading": "Create your account", "button": "Sign up"}
+    return render(request, "news/form.html", context)
+
+
+def article_list(request):
+    articles = Article.objects.visible_to(request.user)
+    return render(request, "news/article_list.html", {"articles": articles})
+
+
+def article_detail(request, pk):
+    article = get_object_or_404(Article.objects.visible_to(request.user), pk=pk)
+    return render(request, "news/article_detail.html", {"article": article})
+
+
+@login_required
+def article_create(request):
+    form = ArticleForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        article = form.save(commit=False)
+        article.owner = request.user
+        article.save()
+        messages.success(request, "Article added.")
+        return redirect("article_detail", pk=article.pk)
+    context = {"form": form, "heading": "Add an article"}
+    return render(request, "news/form.html", context)
+
+
+@login_required
+def article_update(request, pk):
+    article = get_object_or_404(Article, pk=pk, owner=request.user)
+    form = ArticleForm(request.POST or None, instance=article)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Article updated.")
+        return redirect("article_detail", pk=article.pk)
+    context = {"form": form, "heading": "Edit article"}
+    return render(request, "news/form.html", context)
+
+
+@login_required
+def article_delete(request, pk):
+    article = get_object_or_404(Article, pk=pk, owner=request.user)
+    if request.method == "POST":
+        article.delete()
+        messages.success(request, "Article deleted.")
+        return redirect("article_list")
+    return render(request, "news/confirm_delete.html", {"object": article})

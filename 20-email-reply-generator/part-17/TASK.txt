@@ -1,0 +1,24 @@
+============================================================
+AI EMAIL REPLY GENERATOR
+DAY 17 OF 20: DASHBOARD AND CHARTS
+============================================================
+
+GOAL
+Show which emails the user gets most often, with three numbers and two charts.
+
+YOUR TASK
+1. Show total replies, waiting emails and average words.
+2. Draw a bar chart of the kinds of email.
+3. Draw a bar chart of the tones.
+4. Show a friendly message when there is no data.
+
+YOU ARE DONE WHEN
+[ ] Both charts are visible after 3 replies
+[ ] A new user sees a message, not an error
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a chart that shows the number of replies for each day.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 17: Dashboard and charts"

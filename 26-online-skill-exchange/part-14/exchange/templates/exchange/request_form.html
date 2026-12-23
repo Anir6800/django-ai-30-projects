@@ -1,0 +1,24 @@
+{% extends "exchange/base.html" %}
+
+{% block title %}Request | Skill Exchange{% endblock %}
+
+{% block content %}
+<a href="{% url 'match_list' %}">Back to matches</a>
+<h1 class="h3 mt-3">Write to {{ person.name }}</h1>
+<p>Match score: <strong>{{ match.score }}%</strong></p>
+<div class="row g-3">
+  <div class="col-lg-5"><div class="card card-body">{% include "exchange/_person.html" %}</div></div>
+  <div class="col-lg-7">
+    <form method="post" class="card card-body">
+      {% csrf_token %}
+      <button class="btn btn-outline-secondary" type="submit">Suggest a message</button>
+    </form>
+    {% if message %}
+    <div class="card card-body mt-3">
+      <h2 class="h6">Suggested message {% include "exchange/_source.html" %}</h2>
+      {{ message|linebreaks }}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

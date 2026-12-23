@@ -1,0 +1,45 @@
+{% extends "lectures/base.html" %}
+
+{% block title %}Lecture | Lecture Notes{% endblock %}
+
+{% block content %}
+<a href="{% url 'lecture_list' %}">Back to lectures</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ lecture.title }}</h1>
+    <p class="text-secondary">
+      {{ lecture.subject }} | Added {{ lecture.created_at|date:"d M Y" }}
+    </p>
+    {% if lecture.audio %}
+      <audio class="w-100 mb-3" controls src="{% url 'lecture_audio' lecture.pk %}"></audio>
+    {% endif %}
+    {% if lecture.transcript %}
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'lecture_notes' lecture.pk %}" class="mb-3">
+          {% csrf_token %}
+          <button class="btn btn-brand" type="submit">Make notes</button>
+          <span class="form-text">With a Gemini key the text is sent to Google.</span>
+        </form>
+      {% endif %}
+      {% if lecture.transcript_source == "gemini" %}
+        <p class="alert alert-info">Transcript written by Gemini AI. Check it, because AI can hear words wrongly.</p>
+      {% elif lecture.transcript_source == "sample" %}
+        <p class="alert alert-warning">Demo mode: this is a sample text, not the words of your audio.
+          Press Edit to paste the real words.</p>
+      {% endif %}
+      {{ lecture.transcript|linebreaks }}
+    {% else %}
+      <p>No transcript yet. Press Edit and paste the words of the lecture, or let the app write them.</p>
+      <form method="post" action="{% url 'lecture_transcribe' lecture.pk %}" class="mb-3">
+        {% csrf_token %}
+        <button class="btn btn-brand" type="submit">Make transcript</button>
+        <div class="form-text">With a Gemini key the audio is sent to Google. Without a key you get a sample text.</div>
+      </form>
+    {% endif %}
+    {% if lecture.owner == user %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'lecture_update' lecture.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'lecture_delete' lecture.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

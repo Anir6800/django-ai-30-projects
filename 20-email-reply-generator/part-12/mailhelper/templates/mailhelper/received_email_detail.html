@@ -1,0 +1,19 @@
+{% extends "mailhelper/base.html" %}
+
+{% block title %}Email | Reply Helper{% endblock %}
+
+{% block content %}
+<a href="{% url 'inbox' %}">Back to inbox</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ email.subject }}</h1>
+    <p class="text-secondary">From {{ email.sender_name }}</p>
+    {{ email.body|linebreaks }}
+    <div class="bg-light rounded p-3 mb-3">
+      <h2 class="h6">My answer ({{ email.get_tone_display }}, {{ email.get_length_display|lower }})</h2>
+      <p class="keep-lines mb-0">{{ email.key_points }}</p>
+    </div>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'received_email_delete' email.pk %}">Delete</a>
+  </div>
+</div>
+{% endblock %}

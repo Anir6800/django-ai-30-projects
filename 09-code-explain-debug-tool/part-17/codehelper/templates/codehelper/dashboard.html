@@ -1,0 +1,38 @@
+{% extends "codehelper/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Code Helper{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Reports</span><strong class="fs-2">{{ stats.count }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Average health</span><strong class="fs-2">{{ stats.average }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Reports with no problems</span><strong class="fs-2">{{ stats.clean }}</strong></div></div>
+</div>
+
+{% if stats.count %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Health of your last 10 reports</h2>
+    <div class="chart-box"><canvas id="score-chart" role="img" aria-label="Line chart of code health"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Your most common mistakes</h2>
+    <div class="chart-box"><canvas id="mistake-chart" role="img" aria-label="Bar chart of common mistakes"></canvas></div>
+  </div></div>
+</div>
+{{ stats.score_chart|json_script:"score-data" }}
+{{ stats.mistake_chart|json_script:"mistake-data" }}
+{% else %}
+<p>No results yet. <a href="{% url 'check_snippet' %}">Check your first snippet</a>.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'codehelper/dashboard.js' %}"></script>
+{% endblock %}

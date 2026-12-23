@@ -1,0 +1,38 @@
+{% extends "writer/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Tone Rewriter{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Rewrites</span><strong class="fs-2">{{ stats.count }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Changes in all texts</span><strong class="fs-2">{{ stats.changes }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Changes per text</span><strong class="fs-2">{{ stats.average }}</strong></div></div>
+</div>
+
+{% if stats.count %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Changes in your last 10 texts</h2>
+    <div class="chart-box"><canvas id="change-chart" role="img" aria-label="Line chart of changes"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Rules used most often</h2>
+    <div class="chart-box"><canvas id="rule-chart" role="img" aria-label="Bar chart of rules"></canvas></div>
+  </div></div>
+</div>
+{{ stats.change_chart|json_script:"change-data" }}
+{{ stats.rule_chart|json_script:"rule-data" }}
+{% else %}
+<p>No results yet. <a href="{% url 'rewrite_draft' %}">Rewrite your first draft</a>.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'writer/dashboard.js' %}"></script>
+{% endblock %}

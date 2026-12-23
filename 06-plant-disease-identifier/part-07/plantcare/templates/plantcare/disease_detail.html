@@ -1,0 +1,19 @@
+{% extends "plantcare/base.html" %}
+
+{% block title %}{{ disease.name }} | Plant Doctor{% endblock %}
+
+{% block content %}
+<a href="{% url 'disease_list' %}">Back to diseases</a>
+<div class="card mt-3">
+  <div class="card-body">
+    {% include "plantcare/_sign.html" with sign=disease.main_sign label=disease.get_main_sign_display %}
+    <h1 class="h3 mt-2">{{ disease.name }}</h1>
+    <p class="text-secondary">Crop: {{ disease.crop }}</p>
+    <h2 class="h6">How it looks</h2>
+    {{ disease.signs|linebreaks }}
+    <h2 class="h6">Safe first steps</h2>
+    {{ disease.care|linebreaks }}
+  </div>
+</div>
+{% include "plantcare/_expert_note.html" %}
+{% endblock %}

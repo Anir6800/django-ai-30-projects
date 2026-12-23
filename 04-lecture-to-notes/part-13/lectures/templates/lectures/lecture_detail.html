@@ -1,0 +1,30 @@
+{% extends "lectures/base.html" %}
+
+{% block title %}Lecture | Lecture Notes{% endblock %}
+
+{% block content %}
+<a href="{% url 'lecture_list' %}">Back to lectures</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ lecture.title }}</h1>
+    <p class="text-secondary">
+      {{ lecture.subject }} | Added {{ lecture.created_at|date:"d M Y" }}
+    </p>
+    {% if lecture.audio %}
+      <audio class="w-100 mb-3" controls src="{% url 'lecture_audio' lecture.pk %}"></audio>
+    {% endif %}
+    {% if lecture.transcript %}
+      {% if user.is_authenticated %}
+        <a class="btn btn-brand mb-3" href="{% url 'lecture_notes' lecture.pk %}">Make notes</a>
+      {% endif %}
+      {{ lecture.transcript|linebreaks }}
+    {% else %}
+      <p class="alert alert-warning">No transcript yet. Press Edit and paste the words of the lecture.</p>
+    {% endif %}
+    {% if lecture.owner == user %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'lecture_update' lecture.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'lecture_delete' lecture.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

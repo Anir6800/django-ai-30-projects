@@ -1,0 +1,24 @@
+============================================================
+CODE EXPLANATION AND DEBUG TOOL
+DAY 12 OF 20: A REAL CODE EDITOR IN THE BROWSER
+============================================================
+
+GOAL
+Replace the plain text box with a coloured code editor, open .py files and limit the size.
+
+YOUR TASK
+1. Add CodeMirror to the snippet form.
+2. Add a button that opens a .py file in the editor.
+3. Refuse code above 10000 characters or 300 lines.
+4. Show line numbers on the detail page.
+
+YOU ARE DONE WHEN
+[ ] Python words have colours in the editor
+[ ] A very long program is refused with a clear message
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a dark theme for the editor from the CodeMirror theme list.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: A real code editor in the browser"

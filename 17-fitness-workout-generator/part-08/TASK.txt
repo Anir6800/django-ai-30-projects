@@ -1,0 +1,24 @@
+============================================================
+AI FITNESS WORKOUT GENERATOR
+DAY 8 OF 20: FORMS: ADD AN EXERCISE
+============================================================
+
+GOAL
+Let visitors add an exercise with a safe, checked form.
+
+YOUR TASK
+1. Create a ModelForm for Exercise.
+2. Write a view that shows the form and saves it.
+3. Redirect to the new exercise after saving.
+4. Show errors beside each field.
+
+YOU ARE DONE WHEN
+[ ] The new exercise appears in the list
+[ ] Refreshing the page does not add it twice
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a placeholder text to one of the text fields.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 8: Forms: add an exercise"

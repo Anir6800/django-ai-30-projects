@@ -1,0 +1,47 @@
+{% extends "lectures/base.html" %}
+
+{% block title %}Lectures | Lecture Notes{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Lectures</h1>
+  <a class="btn btn-brand" href="{% url 'lecture_create' %}">Add lecture</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-6">
+    <input class="form-control" type="search" name="q" value="{{ query }}"
+           placeholder="Search in titles and text" aria-label="Search lectures">
+  </div>
+  <div class="col-8 col-md-4">
+    <select class="form-select" name="subject" aria-label="Subject">
+      <option value="">All subjects</option>
+      {% for item in subjects %}
+      <option value="{{ item.pk }}" {% if subject == item.pk|stringformat:"s" %}selected{% endif %}>{{ item }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-4 col-md-2"><button class="btn btn-brand w-100" type="submit">Search</button></div>
+</form>
+
+<div class="row g-3">
+  {% for lecture in page %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge {% if lecture.owner %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end ms-2">
+          {% if lecture.owner %}My lecture{% else %}Sample{% endif %}
+        </span>
+        <h2 class="h5 mb-1">{{ lecture.title }}</h2>
+        <p class="text-secondary mb-2">{{ lecture.subject }}</p>
+        <p>{{ lecture.transcript|truncatewords:18 }}</p>
+        <a href="{% url 'lecture_detail' lecture.pk %}">Read lecture</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No lectures found.</p>
+  {% endfor %}
+</div>
+{% include "lectures/_pagination.html" %}
+{% endblock %}

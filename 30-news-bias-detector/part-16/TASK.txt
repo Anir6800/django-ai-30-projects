@@ -1,0 +1,24 @@
+============================================================
+AI NEWS SUMMARY AND BIAS DETECTOR
+DAY 16 OF 20: SEARCH, FILTERS AND PAGINATION
+============================================================
+
+GOAL
+Help users find an article by any word in it, even when there are hundreds.
+
+YOUR TASK
+1. Add a search box to the articles page.
+2. Add a dropdown for the category.
+3. Show 4 articles on each page.
+4. Add search and pages to My reports.
+
+YOU ARE DONE WHEN
+[ ] ?q=laboratory shows only the article about the air sensor
+[ ] Search, category and page number work together
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a dropdown to sort articles by newest or by title.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 16: Search, filters and pagination"

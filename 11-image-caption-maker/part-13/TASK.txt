@@ -1,0 +1,24 @@
+============================================================
+IMAGE CAPTION AND HASHTAG MAKER
+DAY 13 OF 20: MAIN LOGIC: FROM PHOTO TO CAPTION
+============================================================
+
+GOAL
+Read colours, light and shape from the photo and use them to fill caption sentences and hashtags.
+
+YOUR TASK
+1. Write a function that finds the three main colours.
+2. Write a function that says dark, soft or bright.
+3. Make three captions for each mood.
+4. Make hashtags from the topic, mood and photo.
+
+YOU ARE DONE WHEN
+[ ] Different moods give different captions
+[ ] No hashtag appears twice
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a new mood called thankful with three sentences of your own.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: from photo to caption"

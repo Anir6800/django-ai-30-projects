@@ -1,0 +1,77 @@
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .forms import TemplateForm, SignUpForm
+from .models import EmailTemplate
+
+
+def home(request):
+    steps = [
+        {"title": "Paste an email", "text": "Who wrote it and what it says."},
+        {"title": "Write your points", "text": "One short answer on each line."},
+        {"title": "Copy the reply", "text": "Read it, change it and copy it."},
+    ]
+    return render(request, "mailhelper/home.html", {"steps": steps})
+
+
+def about(request):
+    return render(request, "mailhelper/about.html")
+
+
+def signup(request):
+    form = SignUpForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        user = form.save()
+        login(request, user)
+        messages.success(request, f"Welcome, {user.username}!")
+        return redirect("email_template_list")
+    context = {"form": form, "heading": "Create your account", "button": "Sign up"}
+    return render(request, "mailhelper/form.html", context)
+
+
+def email_template_list(request):
+    context = {"templates": EmailTemplate.objects.visible_to(request.user)}
+    return render(request, "mailhelper/email_template_list.html", context)
+
+
+def email_template_detail(request, pk):
+    template = get_object_or_404(EmailTemplate.objects.visible_to(request.user), pk=pk)
+    context = {"template": template}
+    return render(request, "mailhelper/email_template_detail.html", context)
+
+
+@login_required
+def email_template_create(request):
+    form = TemplateForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        template = form.save(commit=False)
+        template.owner = request.user
+        template.save()
+        messages.success(request, "Email template added.")
+        return redirect("email_template_detail", pk=template.pk)
+    context = {"form": form, "heading": "Add an email template"}
+    return render(request, "mailhelper/form.html", context)
+
+
+@login_required
+def email_template_update(request, pk):
+    template = get_object_or_404(EmailTemplate, pk=pk, owner=request.user)
+    form = TemplateForm(request.POST or None, instance=template)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Email template updated.")
+        return redirect("email_template_detail", pk=template.pk)
+    context = {"form": form, "heading": "Edit email template"}
+    return render(request, "mailhelper/form.html", context)
+
+
+@login_required
+def email_template_delete(request, pk):
+    template = get_object_or_404(EmailTemplate, pk=pk, owner=request.user)
+    if request.method == "POST":
+        template.delete()
+        messages.success(request, "Email template deleted.")
+        return redirect("email_template_list")
+    return render(request, "mailhelper/confirm_delete.html", {"object": template})

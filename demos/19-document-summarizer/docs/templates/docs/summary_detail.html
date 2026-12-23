@@ -1,0 +1,11 @@
+{% extends "docs/base.html" %}
+
+{% block title %}Summary | Smart Summary{% endblock %}
+
+{% block content %}
+<a href="{% url 'summary_list' %}">Back to my summaries</a>
+<h1 class="h3 mt-3">{{ summary }}</h1>
+{% include "docs/_summary.html" %}
+<a class="btn btn-outline-secondary btn-sm" href="{% url 'document_detail' summary.document_id %}">Open the document</a>
+<a class="btn btn-outline-danger btn-sm" href="{% url 'summary_delete' summary.pk %}">Delete</a>
+{% endblock %}

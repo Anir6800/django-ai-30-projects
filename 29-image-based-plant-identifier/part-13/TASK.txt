@@ -1,0 +1,24 @@
+============================================================
+IMAGE-BASED PLANT IDENTIFIER
+DAY 13 OF 20: MAIN LOGIC: POINTS FOR EACH PLANT
+============================================================
+
+GOAL
+Compare the answers and the photo colour with every plant and show the three closest ones.
+
+YOUR TASK
+1. Read the leaf colour from the photo.
+2. Give points for each equal fact.
+3. Show the three best plants with points and reasons.
+4. Show if the confidence is good, fair or low.
+
+YOU ARE DONE WHEN
+[ ] The four sample leaves put the right plant on top
+[ ] The reasons are visible for every plant
+
+EXTRA CHALLENGE (OPTIONAL)
+Change the points. When does the wrong plant win?
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: points for each plant"

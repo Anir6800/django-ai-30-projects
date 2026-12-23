@@ -1,0 +1,24 @@
+============================================================
+ONLINE SKILL EXCHANGE
+DAY 19 OF 20: TESTING AND ERROR PAGES
+============================================================
+
+GOAL
+Write automatic tests for the main features and add friendly error pages.
+
+YOUR TASK
+1. Write 2 tests for the two-way score.
+2. Test that guests are sent to the login page.
+3. Test that a stranger cannot read a chat.
+4. Create your own 404 and 500 pages.
+
+YOU ARE DONE WHEN
+[ ] python manage.py test ends with OK
+[ ] If you break the matcher, a test fails
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a test for ticking the same skill on both sides of the profile.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 19: Testing and error pages"

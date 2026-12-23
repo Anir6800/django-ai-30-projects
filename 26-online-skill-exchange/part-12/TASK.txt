@@ -1,0 +1,24 @@
+============================================================
+ONLINE SKILL EXCHANGE
+DAY 12 OF 20: PROFILES: TEACH AND LEARN
+============================================================
+
+GOAL
+Let each student list what they can teach, what they want to learn and when they are free.
+
+YOUR TASK
+1. Create a Profile model with one profile per user.
+2. Add checkbox lists for teaching, learning and free times.
+3. Do not allow the same skill on both sides.
+4. Add 8 sample students with invented names.
+
+YOU ARE DONE WHEN
+[ ] You can edit your profile and see the changes
+[ ] A new profile is hidden until you tick the box
+
+EXTRA CHALLENGE (OPTIONAL)
+On the skill page, show how many open students teach it, using skill.teachers.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Profiles: teach and learn"

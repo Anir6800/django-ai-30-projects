@@ -1,0 +1,11 @@
+{% extends "speaking/base.html" %}
+
+{% block content %}
+<h1>Practise speaking, one phrase at a time</h1>
+<p class="lead">Listen, speak and see which words to practise.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

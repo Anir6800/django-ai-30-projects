@@ -1,0 +1,24 @@
+============================================================
+PERSONAL EXPENSE INSIGHT TOOL
+DAY 13 OF 20: MAIN LOGIC: COMPARE MONTHS AND FIND UNUSUAL SPENDING
+============================================================
+
+GOAL
+Compare a month with the month before, check the budgets and find unusual expenses.
+
+YOUR TASK
+1. Add up the expenses of one month for each category.
+2. Show the change from last month in percent.
+3. Let the user set a budget for each category.
+4. Mark expenses that are more than 2 times the usual amount.
+
+YOU ARE DONE WHEN
+[ ] The first month shows no percent and no error
+[ ] Food turns red when it is over the budget
+
+EXTRA CHALLENGE (OPTIONAL)
+Show how much money is left in each budget.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: compare months and find unusual spending"

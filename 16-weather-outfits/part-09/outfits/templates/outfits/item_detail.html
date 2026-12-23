@@ -1,0 +1,18 @@
+{% extends "outfits/base.html" %}
+
+{% block title %}{{ item }} | Weather Wardrobe{% endblock %}
+
+{% block content %}
+<a href="{% url 'item_list' %}">Back to wardrobe</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3"><span class="dot dot-{{ item.colour }}"></span> {{ item.name }}</h1>
+    <p class="text-secondary">{{ item.get_kind_display }} | {{ item.get_colour_display }}</p>
+    <p>Warmth: {{ item.get_warmth_display }}<br>
+      Rain-safe: {{ item.rain_safe|yesno:"Yes,No" }}</p>
+    <p>{% for name in item.occasion_list %}<span class="badge text-bg-light border me-1">{{ name }}</span>{% endfor %}</p>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'item_update' item.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'item_delete' item.pk %}">Delete</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "docs/base.html" %}
+
+{% block title %}Document | Smart Summary{% endblock %}
+
+{% block content %}
+<a href="{% url 'document_list' %}">Back to documents</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ document.title }}</h1>
+    <p class="text-secondary">
+      {{ document.category }} | {{ document.text|wordcount }} words | Added {{ document.created_at|date:"d M Y" }}
+    </p>
+    {{ document.text|linebreaks }}
+  </div>
+</div>
+{% endblock %}

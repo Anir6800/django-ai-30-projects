@@ -1,0 +1,16 @@
+{% extends "movies/base.html" %}
+
+{% block title %}Films for you | Movie Mood{% endblock %}
+
+{% block content %}
+<a href="{% url 'pick_list' %}">Back to history</a>
+<h1 class="h3 mt-3">Films for you</h1>
+<p class="text-secondary">
+  {{ result.created_at|date:"d M Y, h:i A" }} | Mood: {{ result.moods|join:", "|default:"any" }} |
+  Genre: {{ result.get_genre_display|default:"any" }} | Language: {{ result.get_language_display|default:"any" }} |
+  Time: {% if result.max_minutes %}up to {{ result.max_minutes }} min{% else %}any{% endif %}
+</p>
+{% include "movies/_result.html" %}
+<a class="btn btn-brand btn-sm mt-3" href="{% url 'pick' %}">Pick again</a>
+<a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'pick_delete' result.pk %}">Delete</a>
+{% endblock %}

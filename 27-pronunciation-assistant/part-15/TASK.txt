@@ -1,0 +1,24 @@
+============================================================
+AI LANGUAGE PRONUNCIATION ASSISTANT
+DAY 15 OF 20: SAVE ATTEMPTS AND SHOW HISTORY
+============================================================
+
+GOAL
+Save every attempt, so students can open old results and see their progress.
+
+YOUR TASK
+1. Create an Attempt model that stores the text, score and words.
+2. Save every attempt automatically.
+3. Create a history page and a result page.
+4. Allow the owner to delete an attempt.
+
+YOU ARE DONE WHEN
+[ ] Two attempts appear in the history
+[ ] Another user cannot open your result
+
+EXTRA CHALLENGE (OPTIONAL)
+Show the best score of each phrase on the phrase's page.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Save attempts and show history"

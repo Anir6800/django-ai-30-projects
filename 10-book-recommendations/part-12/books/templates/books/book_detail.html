@@ -1,0 +1,33 @@
+{% extends "books/base.html" %}
+
+{% block title %}{{ book }} | Book Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'book_list' %}">Back to books</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ book.title }}</h1>
+    <p class="text-secondary">
+      {{ book.author|default:"Unknown author" }} | {{ book.get_genre_display }}
+      {% if book.year %}| First published {{ book.year }}{% endif %}
+    </p>
+    <p>{% for mood in book.mood_list %}<span class="badge text-bg-light border me-1">{{ mood }}</span>{% endfor %}</p>
+    {{ book.description|linebreaks }}
+    {% if book.owner == user %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'book_update' book.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'book_delete' book.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% if form %}
+<form method="post" action="{% url 'reading_save' book.pk %}" class="card card-body mt-3">
+  {% csrf_token %}
+  <h2 class="h5">My reading</h2>
+  <div class="row g-2 align-items-end">
+    <div class="col-md-4"><label class="form-label" for="id_status">Status</label>{{ form.status }}</div>
+    <div class="col-md-4"><label class="form-label" for="id_rating">Rating (after you finish)</label>{{ form.rating }}</div>
+    <div class="col-md-4"><button class="btn btn-brand w-100" type="submit">Save to my list</button></div>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

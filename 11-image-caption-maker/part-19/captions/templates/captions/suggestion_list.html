@@ -1,0 +1,33 @@
+{% extends "captions/base.html" %}
+
+{% block title %}History | Caption Maker{% endblock %}
+
+{% block content %}
+<h1 class="h3">My history</h1>
+<form class="d-flex gap-2 mb-3" method="get">
+  <select class="form-select w-auto" name="mood" aria-label="Mood filter">
+    <option value="">All moods</option>
+    {% for key, label in moods %}<option value="{{ key }}" {% if key == mood %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-brand" type="submit">Filter</button>
+</form>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Post</th><th>Mood</th><th>First caption</th><th></th></tr></thead>
+    <tbody>
+      {% for suggestion in page %}
+      <tr>
+        <td>{{ suggestion.created_at|date:"d M Y" }}</td>
+        <td>{{ suggestion.post.title }}</td>
+        <td>{{ suggestion.get_mood_display }}</td>
+        <td>{{ suggestion.captions.0|truncatewords:10 }}</td>
+        <td><a href="{% url 'suggestion_detail' suggestion.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No suggestions found. Open one of your posts with a photo and choose Suggest captions.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "captions/_pagination.html" %}
+{% endblock %}

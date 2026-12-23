@@ -1,0 +1,24 @@
+============================================================
+AI GRAMMAR AND TONE REWRITER
+DAY 6 OF 20: ADMIN PANEL AND SAMPLE DATA
+============================================================
+
+GOAL
+Manage drafts in Django's admin panel and fill the database with one command.
+
+YOUR TASK
+1. Register Draft in the admin.
+2. Create a superuser and log in.
+3. Write a seed_demo command that adds 6 drafts.
+4. Add one more draft from the admin panel.
+
+YOU ARE DONE WHEN
+[ ] You can search drafts in the admin
+[ ] Running seed_demo twice does not create duplicates
+
+EXTRA CHALLENGE (OPTIONAL)
+Add 2 more drafts with mistakes that you often see in messages.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 6: Admin panel and sample data"

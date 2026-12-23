@@ -1,0 +1,10 @@
+{
+ "name": "AI Fitness Workout Generator",
+ "folder": "17-fitness-workout-generator",
+ "parts": 20,
+ "tagline": "A weekly movement plan that fits your time, your level and your body",
+ "app": "fitness",
+ "seed_line": "32 exercises",
+ "shell_code": "Exercise.objects.create(name=\"Wall Push-up\")",
+ "vercel": "django-ai-17-workout-generator"
+}

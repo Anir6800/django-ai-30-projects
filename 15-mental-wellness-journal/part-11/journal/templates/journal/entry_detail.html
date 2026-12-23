@@ -1,0 +1,19 @@
+{% extends "journal/base.html" %}
+
+{% block title %}Entry | Wellness Journal{% endblock %}
+
+{% block content %}
+<a href="{% url 'entry_list' %}">Back to the journal</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <span class="badge mood mood-{{ entry.mood }}">{{ entry.get_mood_display }}</span>
+    <h1 class="h3">{{ entry.date|date:"l, d M Y" }}</h1>
+    <p class="text-secondary">{{ entry.feeling_names|join:", " }}</p>
+    {{ entry.text|linebreaks }}
+    {% if entry.owner == user %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'entry_update' entry.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'entry_delete' entry.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "expenses/base.html" %}
+
+{% block title %}Result | Expense Insight{% endblock %}
+
+{% block content %}
+<a href="{% url 'report_list' %}">Back to history</a>
+<h1 class="h3 mt-3">{{ result }}</h1>
+<p class="text-secondary">Saved on {{ result.created_at|date:"d M Y, h:i A" }}</p>
+{% include "expenses/_result.html" %}
+<a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'report_delete' result.pk %}">Delete</a>
+{% endblock %}

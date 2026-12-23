@@ -1,0 +1,24 @@
+============================================================
+IMAGE-BASED PLANT IDENTIFIER
+DAY 6 OF 20: ADMIN PANEL AND SAMPLE DATA
+============================================================
+
+GOAL
+Manage your data in Django's admin panel and fill the database with one command.
+
+YOUR TASK
+1. Register PlantType and Plant in the admin.
+2. Create a superuser and log in.
+3. Write a seed_demo command that adds plants.
+4. Add one more plant from the admin panel.
+
+YOU ARE DONE WHEN
+[ ] You can filter plants by leaf shape in the admin
+[ ] Running seed_demo twice does not create duplicates
+
+EXTRA CHALLENGE (OPTIONAL)
+Add two plants from your own street. Check the facts in a plant book or with someone who knows them.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 6: Admin panel and sample data"

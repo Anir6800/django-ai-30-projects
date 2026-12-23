@@ -1,0 +1,24 @@
+============================================================
+VOICE LECTURE-TO-NOTES CONVERTER
+DAY 13 OF 20: MAIN LOGIC: SUMMARY, NOTES AND QUIZ
+============================================================
+
+GOAL
+Find the important sentences of a lecture with plain Python and turn them into notes and a quiz.
+
+YOUR TASK
+1. Split the lecture into sentences.
+2. Count the important words.
+3. Show the 4 best sentences as a summary.
+4. Make 5 fill-in questions with four choices.
+
+YOU ARE DONE WHEN
+[ ] Every summary sentence is really in the lecture
+[ ] The answer is always one of the four choices
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the user choose a short, medium or long summary.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: summary, notes and quiz"

@@ -1,0 +1,24 @@
+============================================================
+AI LANGUAGE PRONUNCIATION ASSISTANT
+DAY 9 OF 20: EDIT, DELETE AND VALIDATION
+============================================================
+
+GOAL
+Complete the CRUD features and check that every phrase has at least two words.
+
+YOUR TASK
+1. Add an edit page for phrases.
+2. Add a delete page that asks for confirmation.
+3. Do not accept phrases with only one word.
+4. Show a success message after each action.
+
+YOU ARE DONE WHEN
+[ ] You can add, edit and delete a phrase
+[ ] A phrase with one word is refused with a clear message
+
+EXTRA CHALLENGE (OPTIONAL)
+Do not allow a phrase that has numbers in it.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 9: Edit, delete and validation"

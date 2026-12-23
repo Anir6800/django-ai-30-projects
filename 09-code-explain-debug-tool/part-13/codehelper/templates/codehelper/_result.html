@@ -1,0 +1,26 @@
+<div class="card card-body mb-3">
+  <div class="d-flex justify-content-between">
+    <span class="fw-semibold">Code health</span>
+    <span class="fs-4 fw-bold">{{ result.score }} / 100</span>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Code health"
+       aria-valuenow="{{ result.score }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: {{ result.score }}%; background: var(--brand)"></div>
+  </div>
+</div>
+<div class="mb-3">
+  <textarea class="code-view" aria-label="Checked code"
+            data-lines="{% for item in result.problems %}{{ item.line }} {% endfor %}">{{ result.code }}</textarea>
+</div>
+<div class="card card-body">
+  <h3 class="h6">Mistakes and tips</h3>
+  {% for item in result.problems %}
+  <div class="border-top py-2">
+    <span class="badge text-bg-{% if item.level == 'error' %}danger{% elif item.level == 'warning' %}warning{% else %}info{% endif %}">Line {{ item.line }}</span>
+    <strong>{{ item.name }}:</strong> {{ item.message }}
+    <div class="text-secondary">Fix: {{ item.fix }}</div>
+  </div>
+  {% empty %}
+  <p class="mb-0">No common mistake was found. The app did not run the code, so test it yourself too.</p>
+  {% endfor %}
+</div>

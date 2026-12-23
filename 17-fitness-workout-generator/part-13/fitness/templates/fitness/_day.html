@@ -1,0 +1,15 @@
+<div class="card h-100 {% if not day.steps %}rest-day{% endif %}">
+  <div class="card-body">
+    <p class="text-secondary small mb-1">Day {{ day.number|add:1 }}{% if day.steps %}, {{ day.minutes }} min{% endif %}</p>
+    <h2 class="h6">{{ day.title }}</h2>
+    {% for step in day.steps %}
+    <details class="border-top py-1">
+      <summary>{{ step.name }} <span class="text-secondary small">{{ step.minutes }} min</span></summary>
+      <p class="small mb-1">{{ step.how_to }}</p>
+    </details>
+    {% empty %}
+    <p class="mb-0">Rest, or take an easy walk if you like.</p>
+    {% endfor %}
+    <!-- log -->
+  </div>
+</div>

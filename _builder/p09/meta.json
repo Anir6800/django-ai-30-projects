@@ -1,0 +1,10 @@
+{
+ "name": "Code Explanation and Debug Tool",
+ "folder": "09-code-explain-debug-tool",
+ "parts": 20,
+ "tagline": "Paste Python code, find common mistakes and read a simple explanation",
+ "app": "codehelper",
+ "seed_line": "8 snippets",
+ "shell_code": "Snippet.objects.create(title=\"Hello\", code=\"print('Hello')\")",
+ "vercel": "django-ai-09-code-explain-debug-tool"
+}

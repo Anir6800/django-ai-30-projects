@@ -1,0 +1,18 @@
+{% for item in result.items %}
+<div class="card card-body mb-2 py-2">
+  <div class="d-flex justify-content-between align-items-center">
+    <span><a class="fw-semibold" href="{% url 'movie_detail' item.id %}">{{ item.title }}</a>
+      <small class="text-secondary d-block">
+        {{ item.genre }} | {{ item.language }} | {{ item.minutes }} min
+      </small></span>
+    <strong class="score fs-5">{{ item.score }}%</strong>
+  </div>
+  <div class="progress my-1" style="height: 6px" role="progressbar" aria-label="Score"
+       aria-valuenow="{{ item.score }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: {{ item.score }}%; background: var(--brand)"></div>
+  </div>
+  <ul class="small mb-0">{% for reason in item.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+</div>
+{% empty %}
+<div class="alert alert-info">No film fits. Choose another mood, genre or language.</div>
+{% endfor %}

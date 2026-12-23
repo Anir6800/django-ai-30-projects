@@ -1,0 +1,16 @@
+{% extends "writer/base.html" %}
+{% load static %}
+
+{% block title %}Result | Tone Rewriter{% endblock %}
+
+{% block content %}
+<a href="{% url 'rewrite_list' %}">Back to history</a>
+<h1 class="h3 mt-3">{{ result.draft.title }}</h1>
+<p class="text-secondary">
+  {{ result.get_tone_display }} | {{ result.created_at|date:"d M Y, h:i A" }}
+</p>
+{% include "writer/_result.html" %}
+<a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'rewrite_delete' result.pk %}">Delete</a>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'writer/copy.js' %}"></script>{% endblock %}

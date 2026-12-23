@@ -1,0 +1,23 @@
+{% extends "movies/base.html" %}
+
+{% block title %}Pick a film | Movie Mood{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <h1 class="h3">Pick a film</h1>
+    <form method="post" class="card card-body">
+      {% csrf_token %}
+      {% include "movies/_fields.html" %}
+      <button class="btn btn-brand" type="submit">Find films</button>
+    </form>
+  </div>
+  <div class="col-lg-8">
+    {% if result %}
+      {% include "movies/_result.html" %}
+    {% else %}
+      <p class="text-secondary mt-lg-5">Choose your mood. Your films will appear here.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

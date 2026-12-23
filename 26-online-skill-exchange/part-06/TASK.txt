@@ -1,0 +1,24 @@
+============================================================
+ONLINE SKILL EXCHANGE
+DAY 6 OF 20: ADMIN PANEL AND SAMPLE DATA
+============================================================
+
+GOAL
+Manage your data in Django's admin panel and fill the database with one command.
+
+YOUR TASK
+1. Register Skill in the admin.
+2. Create a superuser and log in.
+3. Write a seed_demo command that adds 16 skills.
+4. Add one more skill from the admin panel.
+
+YOU ARE DONE WHEN
+[ ] You can search skills in the admin
+[ ] Running seed_demo twice does not create duplicates
+
+EXTRA CHALLENGE (OPTIONAL)
+Add 5 more skills that students in your college could teach.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 6: Admin panel and sample data"

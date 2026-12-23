@@ -1,0 +1,10 @@
+{
+ "name": "Movie Mood Recommendation App",
+ "folder": "18-movie-mood",
+ "parts": 20,
+ "tagline": "Tell the app your mood and time, and get films with clear reasons",
+ "app": "movies",
+ "seed_line": "24 films, 11 genres",
+ "shell_code": "Movie.objects.create(title=\"The Slow Robot\", minutes=88)",
+ "vercel": "django-ai-18-movie-mood"
+}

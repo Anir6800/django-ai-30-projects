@@ -1,0 +1,24 @@
+============================================================
+AI GRAMMAR AND TONE REWRITER
+DAY 4 OF 20: STATIC FILES AND HOME PAGE DESIGN
+============================================================
+
+GOAL
+Add your own CSS file and turn the home page into a clean landing page.
+
+YOUR TASK
+1. Create a CSS file inside the app's static folder.
+2. Load it in the base template.
+3. Design a hero section with a button.
+4. Show the three steps as Bootstrap cards.
+
+YOU ARE DONE WHEN
+[ ] Your own colours are visible
+[ ] The cards stack on a small mobile screen
+
+EXTRA CHALLENGE (OPTIONAL)
+Choose your own brand colour and change only the CSS variables.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 4: Static files and home page design"

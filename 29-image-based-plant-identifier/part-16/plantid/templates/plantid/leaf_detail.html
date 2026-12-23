@@ -1,0 +1,31 @@
+{% extends "plantid/base.html" %}
+
+{% block title %}{{ leaf }} | Leaf Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'leaf_list' %}">Back to my leaf photos</a>
+<div class="card mt-3 overflow-hidden">
+  <div class="row g-0">
+    <div class="col-md-6">
+      <img class="leaf-photo large" src="{% url 'leaf_photo' leaf.pk %}" alt="{{ leaf }}">
+    </div>
+    <div class="col-md-6 card-body">
+      <h1 class="h3">{{ leaf }}</h1>
+      <h2 class="h6">Your answers</h2>
+      <ul>
+        <li>Shape: {{ leaf.get_leaf_shape_display }}</li>
+        <li>Edge: {{ leaf.get_leaf_edge_display }}</li>
+        <li>Size: {{ leaf.get_leaf_size_display }}</li>
+        <li>Smell: {{ leaf.get_leaf_smell_display }}</li>
+      </ul>
+      <form method="post" action="{% url 'leaf_identify' leaf.pk %}" class="mb-3">
+        {% csrf_token %}
+        <button class="btn btn-brand" type="submit">Find the plant</button>
+        <div class="form-text">With a Gemini key, this sends the photo to Google. Demo mode sends nothing.</div>
+      </form>
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'leaf_update' leaf.pk %}">Change answers</a>
+      <a class="btn btn-outline-danger btn-sm" href="{% url 'leaf_delete' leaf.pk %}">Delete</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

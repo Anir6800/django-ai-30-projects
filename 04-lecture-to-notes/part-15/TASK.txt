@@ -1,0 +1,24 @@
+============================================================
+VOICE LECTURE-TO-NOTES CONVERTER
+DAY 15 OF 20: SAVE NOTES AND QUIZ RESULTS
+============================================================
+
+GOAL
+Save every set of notes, let students answer the quiz, and keep each quiz score.
+
+YOUR TASK
+1. Create models for notes and quiz results.
+2. Save the notes when the button is pressed.
+3. Check the quiz on the server and save the score.
+4. Create a My notes page.
+
+YOU ARE DONE WHEN
+[ ] Your quiz score is still there after you log in again
+[ ] Another user cannot open your notes
+
+EXTRA CHALLENGE (OPTIONAL)
+Show all old scores of one quiz, not only the last one.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Save notes and quiz results"

@@ -1,0 +1,35 @@
+{% extends "writer/base.html" %}
+
+{% block title %}History | Tone Rewriter{% endblock %}
+
+{% block content %}
+<h1 class="h3">My history</h1>
+<form class="d-flex gap-2 mb-3" method="get">
+  <select class="form-select w-auto" name="tone" aria-label="Tone filter">
+    <option value="">All</option>
+    <option value="formal" {% if tone == "formal" %}selected{% endif %}>Formal</option>
+    <option value="friendly" {% if tone == "friendly" %}selected{% endif %}>Friendly</option>
+    <option value="simple" {% if tone == "simple" %}selected{% endif %}>Simple</option>
+  </select>
+  <button class="btn btn-brand" type="submit">Filter</button>
+</form>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Draft</th><th>Tone</th><th>Changes</th><th></th></tr></thead>
+    <tbody>
+      {% for rewrite in page %}
+      <tr>
+        <td class="text-nowrap">{{ rewrite.created_at|date:"d M Y" }}</td>
+        <td>{{ rewrite.draft.title }}</td>
+        <td>{{ rewrite.tone|title }}</td>
+        <td><strong>{{ rewrite.changes|length }}</strong></td>
+        <td><a href="{% url 'rewrite_detail' rewrite.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No results found. <a href="{% url 'rewrite_draft' %}">Rewrite a draft</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "writer/_pagination.html" %}
+{% endblock %}

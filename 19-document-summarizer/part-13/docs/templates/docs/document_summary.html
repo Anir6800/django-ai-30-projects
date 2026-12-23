@@ -1,0 +1,9 @@
+{% extends "docs/base.html" %}
+
+{% block title %}Summary | Smart Summary{% endblock %}
+
+{% block content %}
+<a href="{% url 'document_detail' document.pk %}">Back to document</a>
+<h1 class="h3 mt-3">Summary: {{ document.title }}</h1>
+{% include "docs/_summary.html" %}
+{% endblock %}

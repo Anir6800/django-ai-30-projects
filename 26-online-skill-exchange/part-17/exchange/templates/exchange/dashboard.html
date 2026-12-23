@@ -1,0 +1,38 @@
+{% extends "exchange/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Skill Exchange{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+{% if stats %}
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Requests</span><strong class="fs-2">{{ stats.requests }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Active exchanges</span><strong class="fs-2">{{ stats.active }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Messages you wrote</span><strong class="fs-2">{{ stats.messages }}</strong></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Students who want what you teach</h2>
+    <div class="chart-box"><canvas id="learner-chart" role="img" aria-label="Bar chart of learners per skill"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Students who teach what you want</h2>
+    <div class="chart-box"><canvas id="teacher-chart" role="img" aria-label="Bar chart of teachers per skill"></canvas></div>
+  </div></div>
+</div>
+{{ stats.learner_chart|json_script:"learner-data" }}
+{{ stats.teacher_chart|json_script:"teacher-data" }}
+{% else %}
+<p>Nothing to show yet. <a href="{% url 'profile_edit' %}">Make your profile first</a>.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'exchange/dashboard.js' %}"></script>
+{% endblock %}

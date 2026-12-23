@@ -1,0 +1,25 @@
+============================================================
+IMAGE-BASED PLANT IDENTIFIER
+DAY 12 OF 20: LEAF PHOTO AND SIMPLE QUESTIONS
+============================================================
+
+GOAL
+Let a user upload a leaf photo, answer four questions about the leaf and keep both private.
+
+YOUR TASK
+1. Create a LeafPhoto model with a photo and four questions.
+2. Add Not sure to every question.
+3. Accept only JPG, PNG and WEBP photos up to 4 MB.
+4. Show the photo only to its owner.
+5. Let the user change the answers.
+
+YOU ARE DONE WHEN
+[ ] The sample leaf photo is visible on the page
+[ ] Other users cannot open your photo
+
+EXTRA CHALLENGE (OPTIONAL)
+Show a small picture for each leaf shape next to the question.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Leaf photo and simple questions"

@@ -1,0 +1,16 @@
+{% extends "lectures/base.html" %}
+
+{% block title %}Lecture | Lecture Notes{% endblock %}
+
+{% block content %}
+<a href="{% url 'lecture_list' %}">Back to lectures</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ lecture.title }}</h1>
+    <p class="text-secondary">
+      {{ lecture.subject }} | Added {{ lecture.created_at|date:"d M Y" }}
+    </p>
+    {{ lecture.transcript|linebreaks }}
+  </div>
+</div>
+{% endblock %}

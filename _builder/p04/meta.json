@@ -1,0 +1,10 @@
+{
+ "name": "Voice Lecture-to-Notes Converter",
+ "folder": "04-lecture-to-notes",
+ "parts": 20,
+ "tagline": "Turn a lecture into a short summary, clear notes and a quiz",
+ "app": "lectures",
+ "seed_line": "4 subjects, 5 lectures",
+ "shell_code": "Subject.objects.create(name=\"Physics\")",
+ "vercel": "django-ai-04-lecture-to-notes"
+}

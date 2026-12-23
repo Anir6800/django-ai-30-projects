@@ -1,0 +1,16 @@
+{% extends "codehelper/base.html" %}
+
+{% block title %}Snippet | Code Helper{% endblock %}
+
+{% block content %}
+<a href="{% url 'snippet_list' %}">Back to snippets</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ snippet.title }}</h1>
+    <p class="text-secondary">
+      {{ snippet.goal|default:"No goal given" }} | Added {{ snippet.created_at|date:"d M Y" }}
+    </p>
+    <pre class="bg-light border rounded p-3">{{ snippet.code }}</pre>
+  </div>
+</div>
+{% endblock %}

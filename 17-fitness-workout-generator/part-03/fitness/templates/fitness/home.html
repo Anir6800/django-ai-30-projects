@@ -1,0 +1,11 @@
+{% extends "fitness/base.html" %}
+
+{% block content %}
+<h1>Move a little, in a way that suits you</h1>
+<p class="lead">Get a weekly plan with rest days.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

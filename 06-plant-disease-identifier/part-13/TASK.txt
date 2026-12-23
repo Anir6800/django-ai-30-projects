@@ -1,0 +1,25 @@
+============================================================
+PLANT DISEASE IDENTIFIER
+DAY 13 OF 20: MAIN LOGIC: READ THE LEAF COLOURS
+============================================================
+
+GOAL
+Measure how green, yellow, brown and white the leaf is, and list diseases with the same sign.
+
+YOUR TASK
+1. Write a function that names the colour of one pixel.
+2. Calculate the share of green, yellow, brown and white.
+3. Choose the strongest sign using limits.
+4. Show the possible diseases for that crop and sign.
+5. Say clearly that the result is not certain.
+
+YOU ARE DONE WHEN
+[ ] The four sample photos give four different results
+[ ] The word possible is used on the result page
+
+EXTRA CHALLENGE (OPTIONAL)
+Change the limits and test again. When does a healthy leaf get a wrong result?
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: read the leaf colours"

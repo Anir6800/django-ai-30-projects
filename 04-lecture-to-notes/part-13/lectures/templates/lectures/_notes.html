@@ -1,0 +1,13 @@
+<div class="card card-body mb-3">
+  <h2 class="h5">Summary</h2>
+  <ul class="mb-0">
+    {% for sentence in notes.summary %}<li>{{ sentence }}</li>{% endfor %}
+  </ul>
+</div>
+<div class="card card-body mb-3">
+  <h2 class="h5">Notes</h2>
+  {% for section in notes.sections %}
+  <h3 class="h6 mt-2">{{ section.heading }}</h3>
+  <ul>{% for point in section.points %}<li>{{ point }}</li>{% endfor %}</ul>
+  {% endfor %}
+</div>

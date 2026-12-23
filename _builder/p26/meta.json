@@ -1,0 +1,10 @@
+{
+ "name": "Online Skill Exchange",
+ "folder": "26-online-skill-exchange",
+ "parts": 20,
+ "tagline": "Teach what you know and learn something new in return, without money",
+ "app": "exchange",
+ "seed_line": "16 skills",
+ "shell_code": "Skill.objects.create(name=\"Guitar\")",
+ "vercel": "django-ai-26-skill-exchange"
+}

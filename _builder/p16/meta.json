@@ -1,0 +1,10 @@
+{
+ "name": "Weather-Based Outfit Recommender",
+ "folder": "16-weather-outfits",
+ "parts": 20,
+ "tagline": "Choose a city and an occasion, and see what to wear today",
+ "app": "outfits",
+ "seed_line": "25 items, 6 types",
+ "shell_code": "ClothingItem.objects.create(name=\"Blue Raincoat\", rain_safe=True)",
+ "vercel": "django-ai-16-weather-outfits"
+}

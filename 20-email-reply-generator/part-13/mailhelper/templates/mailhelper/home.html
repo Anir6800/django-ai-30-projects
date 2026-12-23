@@ -1,0 +1,23 @@
+{% extends "mailhelper/base.html" %}
+
+{% block content %}
+<section class="hero mb-4">
+  <h1 class="display-6 fw-bold">Write a polite reply in one minute</h1>
+  <p class="lead">Paste an email, write your main points, and get a reply that you can check and copy.</p>
+  <a class="btn btn-brand btn-lg" href="{% url 'email_template_list' %}">Browse email templates</a>
+</section>
+
+<div class="row g-3">
+  {% for step in steps %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="step-number mb-3">{{ forloop.counter }}</div>
+        <h2 class="h5">{{ step.title }}</h2>
+        <p class="mb-0 text-secondary">{{ step.text }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

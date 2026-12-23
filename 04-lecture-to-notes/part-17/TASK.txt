@@ -1,0 +1,24 @@
+============================================================
+VOICE LECTURE-TO-NOTES CONVERTER
+DAY 17 OF 20: DASHBOARD AND CHARTS
+============================================================
+
+GOAL
+Show the student's progress with three numbers and two charts.
+
+YOUR TASK
+1. Show the number of notes, average score and best score.
+2. Draw a line chart of the last 10 quiz scores.
+3. Draw a bar chart of notes for each subject.
+4. Show a friendly message when there is no data.
+
+YOU ARE DONE WHEN
+[ ] Both charts are visible after 3 quizzes
+[ ] A new user sees a message, not an error
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a chart that shows the average quiz score for each subject.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 17: Dashboard and charts"

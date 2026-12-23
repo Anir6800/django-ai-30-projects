@@ -1,0 +1,11 @@
+{% extends "journal/base.html" %}
+
+{% block content %}
+<h1>A quiet place for your thoughts</h1>
+<p class="lead">Write how you feel and keep it private.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

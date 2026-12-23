@@ -1,0 +1,24 @@
+============================================================
+AI BOOK RECOMMENDATION PLATFORM
+DAY 8 OF 20: FORMS: ADD A BOOK
+============================================================
+
+GOAL
+Let visitors add a book with a safe, checked form.
+
+YOUR TASK
+1. Create a ModelForm for Book.
+2. Write a view that shows the form and saves it.
+3. Redirect to the new book after saving.
+4. Show errors beside each field.
+
+YOU ARE DONE WHEN
+[ ] A new book appears in the list
+[ ] Refreshing the page does not add the book twice
+
+EXTRA CHALLENGE (OPTIONAL)
+Do not allow a year in the future.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 8: Forms: add a book"

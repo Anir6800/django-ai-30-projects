@@ -1,0 +1,18 @@
+<div class="card card-body mb-3">
+  <h3 class="h6">New text</h3>
+  <p class="keep-lines mb-0">{{ result.text }}</p>
+</div>
+<div class="card card-body mb-3">
+  <h3 class="h6">What changed? <small class="text-secondary fw-normal">Red is the old text. Green is the new text.</small></h3>
+  <p class="keep-lines mb-0">{% for piece in result.pieces %}{% if piece.kind == "old" %}<del>{{ piece.text }}</del>{% elif piece.kind == "new" %}<ins>{{ piece.text }}</ins>{% else %}{{ piece.text }}{% endif %}{% endfor %}</p>
+</div>
+<div class="card card-body">
+  <h3 class="h6">Rules used ({{ result.changes|length }} changes)</h3>
+  <ul class="mb-0">
+    {% for change in result.changes %}
+      <li><strong>{{ change.name }}:</strong> "{{ change.before }}" became "{{ change.after }}"</li>
+    {% empty %}
+      <li>Our rules found nothing to change.</li>
+    {% endfor %}
+  </ul>
+</div>

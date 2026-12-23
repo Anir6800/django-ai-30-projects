@@ -1,0 +1,14 @@
+{% extends "speaking/base.html" %}
+
+{% block title %}Result | Speak Better{% endblock %}
+
+{% block content %}
+<a href="{% url 'attempt_list' %}">Back to history</a>
+<h1 class="h3 mt-3" lang="{{ phrase.language.code }}">{{ phrase.text }}</h1>
+<p class="text-secondary">
+  {{ phrase.meaning }} | {{ result.created_at|date:"d M Y, h:i A" }} | {% if result.by_voice %}Voice{% else %}Typed{% endif %}
+</p>
+{% include "speaking/_result.html" %}
+<a class="btn btn-brand" href="{% url 'phrase_practice' phrase.pk %}">Try again</a>
+<a class="btn btn-outline-danger" href="{% url 'attempt_delete' result.pk %}">Delete</a>
+{% endblock %}

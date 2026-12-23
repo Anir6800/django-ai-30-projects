@@ -1,0 +1,24 @@
+{% extends "mailhelper/base.html" %}
+
+{% block title %}Write a reply | Reply Helper{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <h1 class="h3">Write a reply</h1>
+    <form method="post" class="card card-body">
+      {% csrf_token %}
+      {% include "mailhelper/_fields.html" %}
+      <button class="btn btn-brand" type="submit">Write my reply</button>
+    </form>
+    <p class="mt-3">New email? <a href="{% url 'received_email_create' %}">Paste an email</a></p>
+  </div>
+  <div class="col-lg-8">
+    {% if result %}
+      {% include "mailhelper/_result.html" %}
+    {% else %}
+      <p class="text-secondary mt-lg-5">Choose an email. Your reply will appear here.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

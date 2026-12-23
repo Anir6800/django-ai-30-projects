@@ -1,0 +1,24 @@
+============================================================
+AI GRAMMAR AND TONE REWRITER
+DAY 19 OF 20: TESTING AND ERROR PAGES
+============================================================
+
+GOAL
+Write automatic tests for the main features and add friendly error pages.
+
+YOUR TASK
+1. Write 3 tests for the grammar rules.
+2. Test that guests are sent to the login page.
+3. Test that users cannot open each other's data.
+4. Create your own 404 and 500 pages.
+
+YOU ARE DONE WHEN
+[ ] python manage.py test ends with OK
+[ ] If you break the grammar rules, a test fails
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a test for one common mistake that you added to the list.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 19: Testing and error pages"

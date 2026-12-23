@@ -1,0 +1,24 @@
+============================================================
+CODE EXPLANATION AND DEBUG TOOL
+DAY 16 OF 20: SEARCH, FILTERS AND PAGINATION
+============================================================
+
+GOAL
+Help users find snippets and results quickly, even when there are hundreds.
+
+YOUR TASK
+1. Add a search box to the snippets page.
+2. Search in title, goal and code.
+3. Show 4 snippets on each page.
+4. Add a filter to the history page.
+
+YOU ARE DONE WHEN
+[ ] ?q=bill shows only matching snippets
+[ ] Search and page number work together
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a dropdown to sort snippets by newest or oldest.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 16: Search, filters and pagination"

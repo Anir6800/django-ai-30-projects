@@ -1,0 +1,10 @@
+{
+ "name": "AI News Summary and Bias Detector",
+ "folder": "30-news-bias-detector",
+ "parts": 20,
+ "tagline": "Summarize a news story and see words that show feelings or one side",
+ "app": "news",
+ "seed_line": "4 categories, 6 articles",
+ "shell_code": "Category.objects.create(name=\"Science\")",
+ "vercel": "django-ai-30-news-bias-detector"
+}

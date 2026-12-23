@@ -1,0 +1,25 @@
+============================================================
+SMART DOCUMENT SUMMARIZER
+DAY 14 OF 20: BETTER SUMMARIES WITH GEMINI AI
+============================================================
+
+GOAL
+Ask Gemini for a summary in new words, only when the user agrees, and use demo mode in all other cases.
+
+YOUR TASK
+1. Create a .env file and read it in settings.
+2. Add a checkbox that asks for permission.
+3. Ask Gemini for JSON and check the answer.
+4. Show on the page who made the summary.
+
+YOU ARE DONE WHEN
+[ ] The page works without a key
+[ ] .env is listed in .gitignore
+[ ] Turning off the internet does not crash the page
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the user choose the language of the summary, for example Hindi.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Better summaries with Gemini AI"

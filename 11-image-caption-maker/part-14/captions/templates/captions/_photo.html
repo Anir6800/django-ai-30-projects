@@ -1,0 +1,5 @@
+{% if post.photo %}
+  <img class="post-photo" src="{% url 'post_photo' post.pk %}" alt="Photo: {{ post.title }}">
+{% else %}
+  <div class="post-photo no-photo">No photo</div>
+{% endif %}

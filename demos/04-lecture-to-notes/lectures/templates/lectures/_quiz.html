@@ -1,0 +1,33 @@
+{% if result %}
+  <h2 class="h5">Quiz result: {{ result.score }}%</h2>
+  {% for question, answer in checked %}
+  <p class="mb-1">{{ forloop.counter }}. {{ question.text }}</p>
+  <p>
+    {% if answer == question.answer %}
+      <span class="badge text-bg-success">Correct</span> {{ answer }}
+    {% else %}
+      <span class="badge text-bg-danger">Wrong</span> {{ answer|default:"No answer" }}.
+      The correct answer is <strong>{{ question.answer }}</strong>.
+    {% endif %}
+  </p>
+  {% endfor %}
+  <p class="mb-0"><a href="?again=1">Take the quiz again</a></p>
+{% elif notes.questions %}
+  <h2 class="h5">Quiz</h2>
+  <form method="post" action="{% url 'notes_detail' notes.pk %}">
+    {% csrf_token %}
+    {% for question in notes.questions %}
+    <fieldset class="mb-3">
+      <legend class="fs-6">{{ forloop.counter }}. {{ question.text }}</legend>
+      {% for option in question.options %}
+      <label class="me-3">
+        <input type="radio" name="q{{ forloop.parentloop.counter0 }}" value="{{ option }}"> {{ option }}
+      </label>
+      {% endfor %}
+    </fieldset>
+    {% endfor %}
+    <button class="btn btn-brand" type="submit">Check my answers</button>
+  </form>
+{% else %}
+  <p class="mb-0">This lecture is too short for a quiz.</p>
+{% endif %}

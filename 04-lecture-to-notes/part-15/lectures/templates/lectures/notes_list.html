@@ -1,0 +1,25 @@
+{% extends "lectures/base.html" %}
+
+{% block title %}My notes | Lecture Notes{% endblock %}
+
+{% block content %}
+<h1 class="h3">My notes</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Lecture</th><th>Subject</th><th>Last quiz</th><th></th></tr></thead>
+    <tbody>
+      {% for item in notes %}
+      <tr>
+        <td>{{ item.created_at|date:"d M Y" }}</td>
+        <td>{{ item.lecture.title }}</td>
+        <td>{{ item.lecture.subject }}</td>
+        <td><strong>{% with last=item.results.all.0 %}{% if last %}{{ last.score }}%{% else %}Not taken{% endif %}{% endwith %}</strong></td>
+        <td><a href="{% url 'notes_detail' item.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No notes found. <a href="{% url 'lecture_list' %}">Choose a lecture</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

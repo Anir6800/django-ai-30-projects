@@ -1,0 +1,7 @@
+<p class="mb-2">
+  <span class="badge text-bg-light border">{{ exercise.get_level_display }}</span>
+  <span class="badge text-bg-light border">{{ exercise.get_equipment_display }}</span>
+  <span class="badge text-bg-light border">{{ exercise.minutes }} min</span>
+  {% if exercise.low_impact %}<span class="badge text-bg-success">Low impact</span>
+  {% else %}<span class="badge text-bg-warning">With jumping</span>{% endif %}
+</p>
