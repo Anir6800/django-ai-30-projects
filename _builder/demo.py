@@ -60,6 +60,8 @@ def main(pid):
     s.write_text(s.read_text() + extra)
     base = next(out.glob("*/templates/*/base.html")); t = base.read_text()
     i = t.index("<body>") + len("<body>\n"); base.write_text(t[:i] + BANNER + t[i:])
+    # Only the main site in demos/ goes online, so a push must not build this folder on its own
+    (out / "vercel.json").write_text('{ "$schema": "https://openapi.vercel.sh/vercel.json", "git": { "deploymentEnabled": false } }\n')
     print("demo ready:", out)
 
 
