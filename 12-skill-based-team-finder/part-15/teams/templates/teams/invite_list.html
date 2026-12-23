@@ -1,0 +1,48 @@
+{% extends "teams/base.html" %}
+
+{% block title %}Invites | Team Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">Invites</h1>
+<h2 class="h5 mt-4">Received</h2>
+{% for invite in received %}
+<div class="card card-body mb-3">
+  <div class="d-flex justify-content-between">
+    <strong><a href="{% url 'idea_detail' invite.idea.pk %}">{{ invite.idea.title }}</a></strong>
+    {% include "teams/_status.html" %}
+  </div>
+  {{ invite.message|linebreaks }}
+  {% if invite.status == "pending" %}
+  <form method="post" action="{% url 'invite_answer' invite.pk %}" class="d-flex gap-2">
+    {% csrf_token %}
+    <button class="btn btn-brand btn-sm" name="answer" value="accept">Accept</button>
+    <button class="btn btn-outline-secondary btn-sm" name="answer" value="decline">Decline</button>
+  </form>
+  {% elif invite.status == "accepted" %}
+  <p class="mb-0">Contact of the idea owner: <strong>{{ invite.idea.owner.profile.contact }}</strong></p>
+  {% endif %}
+</div>
+{% empty %}<p>No invites yet. Tick "Show my profile" in your profile, so others can find you.</p>{% endfor %}
+
+<h2 class="h5 mt-4">Sent</h2>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Student</th><th>Idea</th><th>Score</th><th>Answer</th><th>Contact</th><th></th></tr></thead>
+    <tbody>
+      {% for invite in sent %}
+      <tr>
+        <td>{{ invite.created_at|date:"d M Y" }}</td>
+        <td>{{ invite.person.name }}</td>
+        <td>{{ invite.idea.title }}</td>
+        <td><strong>{{ invite.score }}%</strong></td>
+        <td>{% include "teams/_status.html" %}</td>
+        <td>{% if invite.status == "accepted" %}{{ invite.person.contact }}{% else %}Hidden{% endif %}</td>
+        <td><a href="{% url 'invite_delete' invite.pk %}">Remove</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7">No invites sent. Open your idea and choose Find teammates.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

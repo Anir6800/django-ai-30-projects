@@ -1,0 +1,24 @@
+============================================================
+SKILL-BASED TEAM FINDER
+DAY 13 OF 20: MAIN LOGIC: MATCH PEOPLE AND SKILLS
+============================================================
+
+GOAL
+Give every student a match score and suggest a small team that covers the missing skills.
+
+YOUR TASK
+1. Write a function that compares two lists.
+2. Give each student a score out of 100.
+3. Show why each student matches.
+4. Suggest up to 3 people who cover the missing skills together.
+
+YOU ARE DONE WHEN
+[ ] You can explain one score with pen and paper
+[ ] Hidden profiles are not in the list
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the user change the weights with three sliders.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: match people and skills"

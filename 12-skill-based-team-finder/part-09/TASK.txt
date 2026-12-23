@@ -1,0 +1,24 @@
+============================================================
+SKILL-BASED TEAM FINDER
+DAY 9 OF 20: EDIT, DELETE AND VALIDATION
+============================================================
+
+GOAL
+Complete the CRUD features and check that every idea is clear and small enough to finish.
+
+YOUR TASK
+1. Add an edit page for ideas.
+2. Add a delete page that asks for confirmation.
+3. Do not accept summaries under 40 characters or more than 8 skills.
+4. Show a success message after each action.
+
+YOU ARE DONE WHEN
+[ ] You can add, edit and delete an idea
+[ ] A short summary is refused with a clear message
+
+EXTRA CHALLENGE (OPTIONAL)
+Do not allow an idea title that has only numbers.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 9: Edit, delete and validation"

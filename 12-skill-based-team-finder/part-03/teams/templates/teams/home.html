@@ -1,0 +1,11 @@
+{% extends "teams/base.html" %}
+
+{% block content %}
+<h1>Find the right team for your project idea</h1>
+<p class="lead">Meet students who have the skills you need.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

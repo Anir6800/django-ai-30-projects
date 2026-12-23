@@ -1,0 +1,24 @@
+============================================================
+SKILL-BASED TEAM FINDER
+DAY 18 OF 20: BUILD A REST API
+============================================================
+
+GOAL
+Offer the same features as JSON, so a mobile app or another website can use them.
+
+YOUR TASK
+1. Install Django REST Framework.
+2. Create read-only APIs for skills and ideas.
+3. Create an API that lists and sends invites.
+4. Allow only logged-in users.
+
+YOU ARE DONE WHEN
+[ ] /api/ideas/ shows JSON after login
+[ ] No API answer contains a phone number or email
+
+EXTRA CHALLENGE (OPTIONAL)
+Add an API action to accept or decline an invite.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 18: Build a REST API"

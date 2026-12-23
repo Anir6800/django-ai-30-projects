@@ -1,0 +1,24 @@
+============================================================
+SKILL-BASED TEAM FINDER
+DAY 15 OF 20: SEND INVITES AND BUILD THE TEAM
+============================================================
+
+GOAL
+Save every invite, let the other student accept or decline, and show the final team.
+
+YOUR TASK
+1. Create an Invite model with a status.
+2. Save the message and match score.
+3. Let the invited student accept or decline.
+4. Show contact details only after accepting.
+
+YOU ARE DONE WHEN
+[ ] A second account can accept your invite
+[ ] A third account cannot see or answer it
+
+EXTRA CHALLENGE (OPTIONAL)
+Send an email to the console when an invite is accepted, using Django's console email backend.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Send invites and build the team"

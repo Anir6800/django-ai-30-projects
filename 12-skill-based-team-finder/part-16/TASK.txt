@@ -1,0 +1,24 @@
+============================================================
+SKILL-BASED TEAM FINDER
+DAY 16 OF 20: SEARCH, FILTERS AND PAGINATION
+============================================================
+
+GOAL
+Help students find ideas and invites quickly, even when there are hundreds.
+
+YOUR TASK
+1. Add a search box to the ideas page.
+2. Search in title, summary and skills.
+3. Add a topic filter and show 4 ideas on each page.
+4. Add an answer filter to the invites page.
+
+YOU ARE DONE WHEN
+[ ] ?q=react shows only ideas that need React
+[ ] Search and page number work together
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a dropdown to sort ideas by newest or by title.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 16: Search, filters and pagination"

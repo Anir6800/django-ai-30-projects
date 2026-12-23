@@ -1,0 +1,24 @@
+============================================================
+SKILL-BASED TEAM FINDER
+DAY 17 OF 20: DASHBOARD AND CHARTS
+============================================================
+
+GOAL
+Show the progress of your team search with three numbers and two charts.
+
+YOUR TASK
+1. Show the number of ideas, invites and teammates.
+2. Draw a bar chart of invite answers.
+3. Draw a bar chart of students who have the missing skills.
+4. Show a friendly message when there is no data.
+
+YOU ARE DONE WHEN
+[ ] Both charts are visible after you add an idea
+[ ] A new user sees a message, not an error
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a chart that shows which free day is most common among students.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 17: Dashboard and charts"

@@ -56,7 +56,7 @@ def main(pid):
     base = next(out.glob("*/templates/*/base.html")); t = base.read_text()
     i = t.index("<body>") + len("<body>\n"); base.write_text(t[:i] + BANNER + t[i:])
     (out / "vercel.json").write_text(json.dumps({"$schema": "https://openapi.vercel.sh/vercel.json", "framework": "django",
-        "ignoreCommand": "git diff --quiet HEAD^ HEAD ./"}, indent=2) + "\n")
+        "git": {"deploymentEnabled": False}}, indent=2) + "\n")
     print("demo ready:", out)
 
 

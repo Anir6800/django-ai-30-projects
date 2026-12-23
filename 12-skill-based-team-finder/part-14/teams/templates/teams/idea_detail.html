@@ -1,0 +1,27 @@
+{% extends "teams/base.html" %}
+
+{% block title %}{{ idea.title }} | Team Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'idea_list' %}">Back to ideas</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ idea.title }}</h1>
+    <p class="text-secondary">
+      {{ idea.get_topic_display }} | Added {{ idea.created_at|date:"d M Y" }}
+    </p>
+    {{ idea.summary|linebreaks }}
+    <h2 class="h6">Skills needed</h2>
+    <p>
+      {% for skill in idea.skills.all %}
+        <span class="badge text-bg-light border">{{ skill }}</span>
+      {% endfor %}
+    </p>
+    {% if idea.owner == user %}
+    <a class="btn btn-brand btn-sm" href="{% url 'matches' idea.pk %}">Find teammates</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'idea_update' idea.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'idea_delete' idea.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

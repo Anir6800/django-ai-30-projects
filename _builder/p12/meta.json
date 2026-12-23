@@ -1,0 +1,10 @@
+{
+ "name": "Skill-Based Team Finder",
+ "folder": "12-skill-based-team-finder",
+ "parts": 20,
+ "tagline": "Find classmates who have the skills your project idea still needs",
+ "app": "teams",
+ "seed_line": "24 skills, 6 ideas",
+ "shell_code": "Skill.objects.create(name=\"Python\")",
+ "vercel": "django-ai-12-team-finder"
+}

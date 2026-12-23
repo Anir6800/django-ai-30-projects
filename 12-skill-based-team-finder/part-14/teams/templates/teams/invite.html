@@ -1,0 +1,24 @@
+{% extends "teams/base.html" %}
+
+{% block title %}Invite | Team Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'matches' idea.pk %}">Back to matches</a>
+<h1 class="h3 mt-3">Invite {{ person.name }}</h1>
+<p>For your idea <strong>{{ idea.title }}</strong>. Match score: {{ match.score }}%.</p>
+<div class="row g-3">
+  <div class="col-lg-5"><div class="card card-body">{% include "teams/_person.html" %}</div></div>
+  <div class="col-lg-7">
+    <form method="post" class="card card-body">
+      {% csrf_token %}
+      <button class="btn btn-outline-secondary" type="submit">Suggest a message</button>
+    </form>
+    {% if message %}
+    <div class="card card-body mt-3">
+      <h2 class="h6">Suggested message {% include "teams/_source.html" %}</h2>
+      {{ message|linebreaks }}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

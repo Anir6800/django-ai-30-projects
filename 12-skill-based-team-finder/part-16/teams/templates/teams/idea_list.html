@@ -1,0 +1,43 @@
+{% extends "teams/base.html" %}
+
+{% block title %}Ideas | Team Finder{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Project ideas</h1>
+  <a class="btn btn-brand" href="{% url 'idea_create' %}">Add project idea</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-6"><input class="form-control" type="search" name="q" value="{{ query }}"
+       placeholder="Search by title, text or skill" aria-label="Search ideas"></div>
+  <div class="col-8 col-md-4"><select class="form-select" name="topic" aria-label="Topic">
+    <option value="">All topics</option>
+    {% for key, label in topics %}
+    <option value="{{ key }}" {% if key == topic %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select></div>
+  <div class="col-4 col-md-2"><button class="btn btn-brand w-100" type="submit">Search</button></div>
+</form>
+
+<div class="row g-3">
+  {% for idea in page %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge {% if idea.owner %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end">
+          {% if idea.owner == user %}My idea{% elif idea.owner %}Invited{% else %}Sample{% endif %}
+        </span>
+        <h2 class="h5 mb-1">{{ idea.title }}</h2>
+        <p class="text-secondary mb-2">{{ idea.get_topic_display }}</p>
+        <p>{{ idea.summary|truncatewords:16 }}</p>
+        <a href="{% url 'idea_detail' idea.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No ideas found.</p>
+  {% endfor %}
+</div>
+{% include "teams/_pagination.html" %}
+{% endblock %}

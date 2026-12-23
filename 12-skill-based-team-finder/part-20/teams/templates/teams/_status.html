@@ -1,0 +1,3 @@
+<span class="badge {% if invite.status == 'accepted' %}text-bg-success{% elif invite.status == 'declined' %}text-bg-secondary{% else %}text-bg-warning{% endif %}">
+  {{ invite.get_status_display }}
+</span>

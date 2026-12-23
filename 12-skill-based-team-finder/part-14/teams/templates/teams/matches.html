@@ -1,0 +1,41 @@
+{% extends "teams/base.html" %}
+
+{% block title %}Matches | Team Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'idea_detail' idea.pk %}">Back to the idea</a>
+<h1 class="h3 mt-3">Teammates for {{ idea.title }}</h1>
+<p>Skills still missing:
+  {% for skill in missing %}<span class="badge text-bg-warning">{{ skill }}</span>
+  {% empty %}none, your team has every skill{% endfor %}</p>
+
+{% if team %}
+<div class="card card-body mb-4 team-box">
+  <h2 class="h6">Suggested small team</h2>
+  <p class="mb-1">{% for match in team %}<strong>{{ match.person.name }}</strong>
+    ({{ match.covers|join:", " }}){% if not forloop.last %} + {% endif %}{% endfor %}</p>
+  <p class="mb-0 small">{% if uncovered %}Nobody was found for: {{ uncovered|join:", " }}.
+    {% else %}Together they cover every missing skill.{% endif %}</p>
+</div>
+{% endif %}
+
+<div class="row g-3">
+  {% for match in matches %}
+  <div class="col-lg-6">
+    <div class="card h-100"><div class="card-body">
+      <span class="badge badge-score float-end">{{ match.score }}% match</span>
+      <h2 class="h5 mb-1">{{ match.person.name }}</h2>
+      <p class="text-secondary mb-2">{{ match.person.course }}</p>
+      <ul class="small mb-0">
+        <li>Can cover: <strong>{{ match.covers|join:", " }}</strong></li>
+        <li>Same interests: {{ match.shared_interests|join:", "|default:"none" }}</li>
+        <li>Same free days: {{ match.shared_days|join:", "|default:"none" }}</li>
+      </ul>
+      <a class="btn btn-brand btn-sm mt-3" href="{% url 'invite' idea.pk match.person.pk %}">Write an invite</a>
+    </div></div>
+  </div>
+  {% empty %}
+  <p>No matching students yet. Try again later or ask in your class.</p>
+  {% endfor %}
+</div>
+{% endblock %}

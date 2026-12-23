@@ -1,0 +1,24 @@
+============================================================
+SKILL-BASED TEAM FINDER
+DAY 12 OF 20: STUDENT PROFILES
+============================================================
+
+GOAL
+Let each student save skills, interests and free days, and choose if others can find them.
+
+YOUR TASK
+1. Create a Profile model with one profile per user.
+2. Use checkboxes for skills, interests and free days.
+3. Hide new profiles until the student agrees.
+4. Add 8 sample students with invented names.
+
+YOU ARE DONE WHEN
+[ ] You can edit your profile and see the changes
+[ ] A new profile is hidden until you tick the box
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a field for the college name and show it on the profile.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Student profiles"

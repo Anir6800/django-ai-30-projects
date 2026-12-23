@@ -106,7 +106,7 @@ def demo_idea(names, profile, index):
     if not main:
         return {"title": "Add a vegetable or protein to get an idea", "minutes": 0,
                 "ingredients": [], "steps": []}
-    together = " and ".join(main)
+    together = " and ".join([", ".join(main[:-1]), main[-1]] if len(main) > 1 else main)
     steps = [
         f"Wash and cut the {together}.",
         "If you use dal or beans, boil them first until soft.",
