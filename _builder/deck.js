@@ -138,6 +138,12 @@ async function finalDeck(meta, out) {
   s.addText(meta.name, { placeholder: "title" }); s.addText(meta.tagline, { placeholder: "body" });
   s.addText("Presented by: [Your name]   |   [College]   |   Guide: [Guide name]", { x: X, y: 6.1, w: 11.5, h: 0.5, margin: 0, fontSize: 18, color: C.background1 });
   s.addNotes("Replace the text in square brackets with your own details.");
+  if (meta.parts === 21) { // the AI chat slide comes just before the limits
+    const at = F.slides.findIndex((x) => /^Limits/.test(x.title));
+    F.slides.splice(at < 0 ? F.slides.length - 1 : at, 0, { title: "Users can ask the AI on every page", image: "chat.png",
+      points: ["The chat knows the topic of this app and refuses other topics", "Saved data is sent only after the user ticks a box", "Login and 20 messages a day protect the free key"],
+      notes: "Explain that the browser talks to Django, and only Django talks to Gemini. The secret key never reaches the browser. If a key is set, ask one question live." });
+  }
   for (const x of F.slides) {
     if (x.section) p.addSection({ title: x.section });
     F.cur = x.section || F.cur || "Project";
