@@ -23,6 +23,7 @@
 .chat-panel form { padding: .6rem 1rem; }
 .chat-panel code { color: #9d174d; }
 .chat-panel .form-control { background: white; color: #1f2937; border-color: #9ca3af; }
+.chat-panel .form-control::placeholder { color: #6b7280; }
 .chat-share { display: block; margin-bottom: .5rem; font-size: .8rem; }
 .chat-panel footer { padding: .5rem 1rem; background: #f3f4f6; font-size: .75rem; }
 .chat-panel a, .chat-panel .btn-link { color: #1d4ed8; font-size: inherit; }

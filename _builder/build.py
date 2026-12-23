@@ -66,6 +66,14 @@ def snippet(root, path, start, count):
     return "\n".join(out)
 
 
+def check_home(root):
+    """A list missing from the view gives an empty home page without any error, so we look for it."""
+    views = "\n".join(p.read_text(encoding="utf-8") for p in root.rglob("*.py"))
+    for page in root.rglob("home.html"):
+        for name in re.findall(r"{% for [\w, ]+ in (\w+) ", page.read_text(encoding="utf-8")):
+            assert f'"{name}":' in views or f"{name}=" in views, f"home.html needs {name!r}, but no view sends it"
+
+
 def readme(meta, n, L, changed):
     total = meta["parts"]
     o = [f"# Part {n:02d}: {L['title']}", "",
@@ -132,6 +140,7 @@ def main(pid):
         mod.code(ops)
         if design:
             design.apply(n, ops)
+        check_home(state)
         subprocess.run([sys.executable, "manage.py", "check"], cwd=state, check=True, capture_output=True)
         r = subprocess.run([sys.executable, "manage.py", "makemigrations", "--check", "--dry-run"],
                            cwd=state, capture_output=True, text=True)

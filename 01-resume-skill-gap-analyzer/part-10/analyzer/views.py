@@ -13,7 +13,9 @@ def home(request):
         {"title": "Choose a job", "text": "Use a sample or add your own."},
         {"title": "See the gap", "text": "Get a score and missing skills."},
     ]
-    return render(request, "analyzer/home.html", {"steps": steps})
+    # A made-up example for the picture on the home page.
+    example = [("Python", True), ("SQL", True), ("Git", True), ("Docker", False), ("Linux", False)]
+    return render(request, "analyzer/home.html", {"steps": steps, "example": example})
 
 
 def about(request):

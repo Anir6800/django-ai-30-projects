@@ -181,6 +181,7 @@ def apply(n, o):
              ("<body>\n", "<body>\n  <div class=\"sheet\">\n"),
              ("  </main>\n", "  </main>\n  </div>\n"))
         o.write(T + "home.html", HOME)
+    if n in (4, 7):  # part 7 writes views.py again
         o.replace("analyzer/views.py", '''    return render(request, "analyzer/home.html", {"steps": steps})''',
                   '''    # A made-up example for the picture on the home page.
     example = [("Python", True), ("SQL", True), ("Git", True), ("Docker", False), ("Linux", False)]
