@@ -1,0 +1,32 @@
+{% extends "services_app/base.html" %}
+
+{% block title %}Book | Service Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'provider_detail' provider.pk %}">Back to {{ provider.name }}</a>
+<h1 class="h3 mt-2">Book {{ provider.name }}</h1>
+<div class="row g-4">
+  <div class="col-lg-5">
+    <form method="post" class="card card-body">
+      <h2 class="h6">1. Describe the work (optional help)</h2>
+      {% csrf_token %}
+      {% include "services_app/_fields.html" with form=problem_form %}
+      <button class="btn btn-outline-secondary" type="submit">Write my message</button>
+    </form>
+  </div>
+  <div class="col-lg-7">
+    <form method="post" class="card card-body" id="booking-form">
+      <h2 class="h6">
+        2. Check and send
+        {% if source %}<span class="badge text-bg-light border">{% if source == "gemini" %}Written by Gemini AI{% else %}Demo mode{% endif %}</span>{% endif %}
+      </h2>
+      {% csrf_token %}
+      {% include "services_app/_fields.html" with form=booking_form %}
+      <button class="btn btn-brand" type="submit">Send booking request</button>
+      {% if not provider.owner %}
+      <p class="small text-secondary mt-2 mb-0">This is a sample provider. It accepts at once, so you can practise.</p>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% endblock %}

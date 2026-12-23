@@ -1,0 +1,47 @@
+{% extends "services_app/base.html" %}
+
+{% block title %}Near me | Service Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">Services near me</h1>
+<div class="row g-4">
+  <div class="col-lg-5">
+    <form method="get" class="card card-body">
+      {% include "services_app/_fields.html" %}
+      <div class="d-flex gap-2">
+        <button class="btn btn-brand" type="submit">Search</button>
+        <button class="btn btn-outline-secondary" type="button" id="use-my-location">Use my location</button>
+      </div>
+    </form>
+  </div>
+  <div class="col-lg-7">
+    {% include "services_app/_map.html" %}
+    <p class="small text-secondary mt-2">
+      Click the map to choose your place, then press Search. Numbers show how many providers
+      work in an area. Pins are area centres, not homes.
+    </p>
+  </div>
+</div>
+<h2 class="h5 mt-4">{{ results|length }} provider{{ results|length|pluralize }} found</h2>
+<div class="list-group">
+  {% for result in results %}
+  <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+     href="{% url 'provider_detail' result.provider.pk %}">
+    <span>
+      <strong>{{ result.provider.name }}</strong><br>
+      <small class="text-secondary">{{ result.provider.get_category_display }}, {{ result.provider.area.name }}</small>
+    </span>
+    <span class="text-end">
+      <strong>Score {{ result.score }}</strong><br>
+      <small>
+        {{ result.km }} km ({{ result.near_points }} of 60) |
+        {% with stars=result.provider.average_stars %}{% if stars %}{{ stars }} stars{% else %}No reviews{% endif %}{% endwith %}
+        ({{ result.rating_points }} of 40) | Rs {{ result.provider.rate }} per hour
+      </small>
+    </span>
+  </a>
+  {% empty %}
+  <p>No provider found. Try a longer distance or another service.</p>
+  {% endfor %}
+</div>
+{% endblock %}

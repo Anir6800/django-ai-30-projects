@@ -1,0 +1,24 @@
+============================================================
+LOCAL SERVICE FINDER
+DAY 6 OF 20: ADMIN PANEL AND SAMPLE DATA
+============================================================
+
+GOAL
+Manage areas and providers in the admin panel, and add 24 made-up providers with one command.
+
+YOUR TASK
+1. Register Area and Provider in the admin.
+2. Create a superuser and log in.
+3. Write a seed_demo command that adds sample providers.
+4. Add one more provider from the admin panel.
+
+YOU ARE DONE WHEN
+[ ] You can filter providers by category in the admin
+[ ] Running seed_demo twice does not create duplicates
+
+EXTRA CHALLENGE (OPTIONAL)
+Add 3 areas and 5 providers for your own city.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 6: Admin panel and sample data"

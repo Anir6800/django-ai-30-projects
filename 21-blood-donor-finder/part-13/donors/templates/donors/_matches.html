@@ -1,0 +1,14 @@
+<div class="list-group">
+  {% for match in matches %}
+  <div class="list-group-item d-flex align-items-center gap-3">
+    <span class="blood">{{ match.donor.blood_group }}</span>
+    <div class="flex-grow-1">
+      <strong>{{ match.donor.short_name }}</strong>
+      {% if match.same_group %}<span class="badge text-bg-success">Same group</span>{% endif %}
+      <div class="small text-secondary">{{ match.donor.area.name }}, about {{ match.km }} km</div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No matching donor within 25 km. Please contact the blood bank.</p>
+  {% endfor %}
+</div>

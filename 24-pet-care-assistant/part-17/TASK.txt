@@ -1,0 +1,24 @@
+============================================================
+PET CARE ASSISTANT
+DAY 17 OF 20: DASHBOARD AND CHARTS
+============================================================
+
+GOAL
+Show how well you care for your pets with numbers and charts.
+
+YOUR TASK
+1. Show the number of pets, overdue work and finished work.
+2. Draw a bar chart for the last 14 days.
+3. Draw a bar chart for the kinds of work.
+4. Show a friendly message when there is no data.
+
+YOU ARE DONE WHEN
+[ ] Both charts are visible after one finished job
+[ ] A new user sees a message, not an error
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a filter to see the charts of only one pet.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 17: Dashboard and charts"

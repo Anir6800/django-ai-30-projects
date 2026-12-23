@@ -120,10 +120,28 @@
   "tagline": "Paste an email, add your main points and get a polite reply to check and copy."
  },
  {
+  "number": 21,
+  "folder": "21-blood-donor-finder",
+  "name": "Blood Donor Finder",
+  "tagline": "Find compatible blood donors near a hospital, with their permission."
+ },
+ {
   "number": 22,
   "folder": "22-second-hand-marketplace",
   "name": "Second-Hand Product Marketplace",
   "tagline": "Buy and sell used things with photos, a fair price check, offers and counter-offers."
+ },
+ {
+  "number": 23,
+  "folder": "23-local-service-finder",
+  "name": "Local Service Finder",
+  "tagline": "Find trusted tutors, electricians, designers and repair workers near you."
+ },
+ {
+  "number": 24,
+  "folder": "24-pet-care-assistant",
+  "name": "Pet Care Assistant",
+  "tagline": "Never forget your pet's vaccine, food or bath again."
  },
  {
   "number": 25,

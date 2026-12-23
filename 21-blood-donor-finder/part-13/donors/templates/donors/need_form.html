@@ -1,0 +1,28 @@
+{% extends "donors/base.html" %}
+
+{% block title %}Add a need | Donor Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">Who needs blood?</h1>
+{% include "donors/_emergency.html" %}
+<div class="row g-4">
+  <div class="col-lg-7 order-lg-2">
+    {% include "donors/_map.html" %}
+    <div class="d-flex justify-content-between align-items-center my-2">
+      <span class="small text-secondary">Click the map where the hospital is.</span>
+      <button class="btn btn-outline-secondary btn-sm" type="button" id="use-my-location">Use my location</button>
+    </div>
+    <p class="small mb-1">Areas on the map (centre points only):</p>
+    <ol class="small two-columns">
+      {% for area in areas %}<li>{{ area }}</li>{% endfor %}
+    </ol>
+  </div>
+  <div class="col-lg-5 order-lg-1">
+    <form method="post" class="card card-body">
+      {% csrf_token %}
+      {% include "donors/_fields.html" %}
+      <button class="btn btn-brand" type="submit">Find donors</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

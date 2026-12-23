@@ -1,0 +1,11 @@
+{% extends "pets/base.html" %}
+
+{% block content %}
+<h1>Take good care of your pet every day</h1>
+<p class="lead">Get reminders for vaccines, food and baths.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

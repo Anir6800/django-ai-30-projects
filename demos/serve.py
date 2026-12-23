@@ -4,7 +4,7 @@ from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIRequestHandler, WSGIServer, make_server
 
 os.environ['DJANGO_SETTINGS_MODULE'] = 'config.settings'
-from django.core.wsgi import get_wsgi_application  # noqa: E402
+from config.wsgi import application  # noqa: E402  (some projects refresh sample dates there)
 
 
 class Server(ThreadingMixIn, WSGIServer):
@@ -16,6 +16,6 @@ class Quiet(WSGIRequestHandler):
         pass
 
 
-server = make_server('127.0.0.1', 0, get_wsgi_application(), Server, Quiet)
+server = make_server('127.0.0.1', 0, application, Server, Quiet)
 print(server.server_port, flush=True)
 server.serve_forever()

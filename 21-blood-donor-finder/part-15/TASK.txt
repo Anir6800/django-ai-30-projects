@@ -1,0 +1,24 @@
+============================================================
+BLOOD DONOR FINDER
+DAY 15 OF 20: REQUESTS: PHONE ONLY AFTER A YES
+============================================================
+
+GOAL
+Send a request to a donor, let the donor answer, and show the phone number only after a yes.
+
+YOUR TASK
+1. Create a ContactRequest model with a status.
+2. Add an Ask button for each matching donor.
+3. Let the donor accept or decline.
+4. Show the phone only after the donor accepts.
+
+YOU ARE DONE WHEN
+[ ] The phone is hidden while the answer is pending
+[ ] Another user cannot answer for the donor
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the donor cancel an accepted request, so the phone is hidden again.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Requests: phone only after a yes"

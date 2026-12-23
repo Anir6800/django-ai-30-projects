@@ -1,0 +1,24 @@
+============================================================
+BLOOD DONOR FINDER
+DAY 17 OF 20: DASHBOARD AND CHARTS
+============================================================
+
+GOAL
+Show how many donors can give today and how your requests are going.
+
+YOUR TASK
+1. Show the number of donors who can give today.
+2. Draw a bar chart of donors by blood group.
+3. Draw a bar chart of answers to your requests.
+4. Show a friendly message when there is no data.
+
+YOU ARE DONE WHEN
+[ ] Both charts are visible after one request
+[ ] A new user sees the page without an error
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a chart that counts donors by area.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 17: Dashboard and charts"

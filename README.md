@@ -24,10 +24,10 @@ Each project is taught in 20 parts, one for each working day, from setup to the 
 | 18 | [Movie Mood Recommendation App](18-movie-mood/README.md) | Ready | [Open demo](https://django-ai-30-projects.vercel.app/18-movie-mood/) |
 | 19 | [Smart Document Summarizer](19-document-summarizer/README.md) | Ready | [Open demo](https://django-ai-30-projects.vercel.app/19-document-summarizer/) |
 | 20 | [AI Email Reply Generator](20-email-reply-generator/README.md) | Ready | [Open demo](https://django-ai-30-projects.vercel.app/20-email-reply-generator/) |
-| 21 | Blood Donor Finder | Coming soon | |
+| 21 | [Blood Donor Finder](21-blood-donor-finder/README.md) | Ready | [Open demo](https://django-ai-30-projects.vercel.app/21-blood-donor-finder/) |
 | 22 | [Second-Hand Product Marketplace](22-second-hand-marketplace/README.md) | Ready | [Open demo](https://django-ai-30-projects.vercel.app/22-second-hand-marketplace/) |
-| 23 | Local Service Finder | Coming soon | |
-| 24 | Pet Care Assistant | Coming soon | |
+| 23 | [Local Service Finder](23-local-service-finder/README.md) | Ready | [Open demo](https://django-ai-30-projects.vercel.app/23-local-service-finder/) |
+| 24 | [Pet Care Assistant](24-pet-care-assistant/README.md) | Ready | [Open demo](https://django-ai-30-projects.vercel.app/24-pet-care-assistant/) |
 | 25 | [Digital Recipe Notebook](25-digital-recipe-notebook/README.md) | Ready | [Open demo](https://django-ai-30-projects.vercel.app/25-digital-recipe-notebook/) |
 | 26 | [Online Skill Exchange](26-online-skill-exchange/README.md) | Ready | [Open demo](https://django-ai-30-projects.vercel.app/26-online-skill-exchange/) |
 | 27 | [AI Language Pronunciation Assistant](27-pronunciation-assistant/README.md) | Ready | [Open demo](https://django-ai-30-projects.vercel.app/27-pronunciation-assistant/) |

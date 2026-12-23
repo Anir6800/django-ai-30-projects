@@ -1,0 +1,24 @@
+============================================================
+PET CARE ASSISTANT
+DAY 16 OF 20: SEARCH, FILTERS AND PAGINATION
+============================================================
+
+GOAL
+Help users find pets and past work quickly, even when there are hundreds.
+
+YOUR TASK
+1. Add a search box to the pets page.
+2. Add a filter for the kind of pet and one for my pets.
+3. Show 6 pets on each page.
+4. Add a filter to the history page.
+
+YOU ARE DONE WHEN
+[ ] ?q=labrador shows only Bruno
+[ ] Search and page number work together
+
+EXTRA CHALLENGE (OPTIONAL)
+Add sorting by age.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 16: Search, filters and pagination"

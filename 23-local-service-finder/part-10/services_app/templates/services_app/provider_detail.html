@@ -1,0 +1,23 @@
+{% extends "services_app/base.html" %}
+
+{% block title %}{{ provider }} | Service Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'provider_list' %}">Back to the list</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ provider.name }}</h1>
+    <p class="text-secondary">{{ provider.get_category_display }} in {{ provider.area }}</p>
+    {{ provider.about|linebreaks }}
+    <ul>
+      <li>Price: Rs {{ provider.rate }} per hour</li>
+      <li>Experience: {{ provider.experience }} year{{ provider.experience|pluralize }}</li>
+      <li>Phone: shown after an accepted booking</li>
+    </ul>
+    {% if user.is_authenticated %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'provider_update' provider.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'provider_delete' provider.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "services_app/base.html" %}
+
+{% block content %}
+<h1>Find a good helper close to your home</h1>
+<p class="lead">Compare local workers by distance and rating.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

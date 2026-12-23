@@ -1,0 +1,41 @@
+{% extends "services_app/base.html" %}
+
+{% block title %}Booking | Service Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'booking_list' %}">Back to my bookings</a>
+<div class="card card-body mt-3">
+  <h1 class="h3">{{ booking.provider }}</h1>
+  <p class="text-secondary">
+    {{ booking.date|date:"d M Y" }}, {{ booking.get_hour_display }} |
+    <span class="badge text-bg-primary">{{ booking.get_status_display }}</span>
+  </p>
+  <p>{{ booking.message|linebreaksbr }}</p>
+  <p>
+    Provider's phone:
+    {% if booking.phone %}<strong>{{ booking.phone }}</strong>{% else %}shown after the provider accepts{% endif %}
+    {% if not booking.provider.owner %}<span class="badge text-bg-secondary">Sample number, do not call</span>{% endif %}
+  </p>
+  <div class="d-flex gap-2">
+    {% for step in steps %}
+    <form method="post" action="{% url 'booking_status' booking.pk %}">
+      {% csrf_token %}
+      <button class="btn btn-outline-secondary btn-sm" name="status" value="{{ step }}">Mark as {{ step.label|lower }}</button>
+    </form>
+    {% endfor %}
+  </div>
+</div>
+{% if review_form %}
+<form method="post" action="{% url 'review_create' booking.pk %}" class="card card-body mt-3" id="review-form">
+  <h2 class="h5">How was the work?</h2>
+  {% csrf_token %}
+  {% include "services_app/_fields.html" with form=review_form %}
+  <button class="btn btn-brand" type="submit">Save review</button>
+</form>
+{% elif booking.review %}
+<div class="card card-body mt-3">
+  <h2 class="h5">Review</h2>
+  <p class="mb-0"><strong>{{ booking.review.stars }} of 5</strong> {{ booking.review.comment }}</p>
+</div>
+{% endif %}
+{% endblock %}

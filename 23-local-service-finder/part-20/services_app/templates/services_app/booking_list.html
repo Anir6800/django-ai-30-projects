@@ -1,0 +1,35 @@
+{% extends "services_app/base.html" %}
+
+{% block title %}Bookings | Service Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">My bookings</h1>
+<form class="d-flex gap-2 mb-3" method="get">
+  <select class="form-select w-auto" name="status" aria-label="Status filter">
+    <option value="">All bookings</option>
+    {% for value, label in statuses %}
+    <option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-brand" type="submit">Filter</button>
+</form>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Provider</th><th>Customer</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for booking in page %}
+      <tr>
+        <td>{{ booking.date|date:"d M Y" }}, {{ booking.get_hour_display }}</td>
+        <td>{{ booking.provider }}</td>
+        <td>{% if booking.customer == user %}Me{% else %}{{ booking.customer.username }}{% endif %}</td>
+        <td>{{ booking.get_status_display }}</td>
+        <td><a href="{% url 'booking_detail' booking.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No bookings found. <a href="{% url 'nearby' %}">Find a provider</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "services_app/_pagination.html" %}
+{% endblock %}

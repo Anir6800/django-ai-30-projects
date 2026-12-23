@@ -1,0 +1,125 @@
+from datetime import timedelta
+
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.http import require_POST
+
+from .forms import PetForm, ReminderForm, SignUpForm
+from .models import Pet, Reminder
+from .services.schedule import complete, group_reminders
+
+
+def home(request):
+    steps = [
+        {"title": "Add your pet", "text": "Name, kind, birthday and weight."},
+        {"title": "Set reminders", "text": "Once, daily, weekly, monthly or yearly."},
+        {"title": "Mark it as done", "text": "The next date is calculated for you."},
+    ]
+    return render(request, "pets/home.html", {"steps": steps})
+
+
+def about(request):
+    return render(request, "pets/about.html")
+
+
+def signup(request):
+    form = SignUpForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        user = form.save()
+        login(request, user)
+        messages.success(request, f"Welcome, {user.username}!")
+        return redirect("pet_list")
+    context = {"form": form, "heading": "Create your account", "button": "Sign up"}
+    return render(request, "pets/form.html", context)
+
+
+def pet_list(request):
+    pets = Pet.objects.visible_to(request.user)
+    return render(request, "pets/pet_list.html", {"pets": pets})
+
+
+def pet_detail(request, pk):
+    pet = get_object_or_404(Pet.objects.visible_to(request.user), pk=pk)
+    return render(request, "pets/pet_detail.html", {"pet": pet})
+
+
+@login_required
+def pet_create(request):
+    form = PetForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        pet = form.save(commit=False)
+        pet.owner = request.user
+        pet.save()
+        messages.success(request, "Pet added.")
+        return redirect("pet_detail", pk=pet.pk)
+    context = {"form": form, "heading": "Add a pet"}
+    return render(request, "pets/form.html", context)
+
+
+@login_required
+def pet_update(request, pk):
+    pet = get_object_or_404(Pet, pk=pk, owner=request.user)
+    form = PetForm(request.POST or None, instance=pet)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Pet updated.")
+        return redirect("pet_detail", pk=pet.pk)
+    context = {"form": form, "heading": "Edit pet"}
+    return render(request, "pets/form.html", context)
+
+
+@login_required
+def pet_delete(request, pk):
+    pet = get_object_or_404(Pet, pk=pk, owner=request.user)
+    if request.method == "POST":
+        pet.delete()
+        messages.success(request, "Pet deleted.")
+        return redirect("pet_list")
+    return render(request, "pets/confirm_delete.html", {"object": pet})
+
+
+@login_required
+def reminder_create(request, pk):
+    pet = get_object_or_404(Pet, pk=pk, owner=request.user)
+    in_one_hour = timezone.localtime() + timedelta(hours=1)
+    form = ReminderForm(request.POST or None, initial={"due_at": in_one_hour})
+    if request.method == "POST" and form.is_valid():
+        reminder = form.save(commit=False)
+        reminder.pet = pet
+        reminder.save()
+        messages.success(request, "Reminder added.")
+        return redirect("pet_detail", pk=pet.pk)
+    context = {"form": form, "heading": f"Remind me about {pet}"}
+    return render(request, "pets/form.html", context)
+
+
+@login_required
+@require_POST
+def reminder_delete(request, pk):
+    reminder = get_object_or_404(Reminder, pk=pk, pet__owner=request.user)
+    reminder.delete()
+    messages.success(request, "Reminder deleted.")
+    return redirect("pet_detail", pk=reminder.pet_id)
+
+
+@login_required
+def reminder_list(request):
+    reminders = Reminder.objects.filter(pet__owner=request.user, done=False).select_related("pet")
+    return render(request, "pets/reminder_list.html", {
+        "groups": group_reminders(reminders, timezone.now()),
+    })
+
+
+@login_required
+@require_POST
+def reminder_done(request, pk):
+    reminder = get_object_or_404(Reminder, pk=pk, pet__owner=request.user, done=False)
+    complete(reminder, timezone.now())
+    text = f"Well done! {reminder.title} is finished."
+    if not reminder.done:
+        text += f" Next time: {timezone.localtime(reminder.due_at):%d %b %Y, %I:%M %p}."
+    messages.success(request, text)
+    return redirect("reminder_list")

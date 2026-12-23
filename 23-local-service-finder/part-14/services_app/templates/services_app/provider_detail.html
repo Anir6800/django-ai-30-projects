@@ -1,0 +1,41 @@
+{% extends "services_app/base.html" %}
+
+{% block title %}{{ provider }} | Service Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'provider_list' %}">Back to the list</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ provider.name }}</h1>
+    <p class="text-secondary">{{ provider.get_category_display }} in {{ provider.area }}</p>
+    {{ provider.about|linebreaks }}
+    <ul>
+      <li>Price: Rs {{ provider.rate }} per hour</li>
+      <li>Experience: {{ provider.experience }} year{{ provider.experience|pluralize }}</li>
+      <li>
+        Phone:
+        {% if provider.owner == user %}{{ provider.phone }} (only you can see this)
+        {% else %}shown after an accepted booking{% endif %}
+      </li>
+    </ul>
+    {% if provider.owner != user %}
+    <a class="btn btn-brand btn-sm" href="{% url 'booking_create' provider.pk %}">Ask for work</a>
+    {% endif %}
+    {% if provider.owner == user %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'provider_update' provider.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'provider_delete' provider.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+<div class="card card-body mt-3">
+  <h2 class="h5">Reviews</h2>
+  {% for review in provider.reviews.all %}
+  <p class="mb-2">
+    <strong>{{ review.stars }} of 5</strong> {{ review.comment }}
+    {% if review.is_sample %}<span class="badge text-bg-secondary">Sample review</span>{% endif %}
+  </p>
+  {% empty %}
+  <p class="mb-0">No reviews yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

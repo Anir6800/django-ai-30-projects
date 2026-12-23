@@ -1,0 +1,24 @@
+============================================================
+BLOOD DONOR FINDER
+DAY 6 OF 20: ADMIN PANEL AND SAMPLE DATA
+============================================================
+
+GOAL
+Manage areas and donors in the admin panel, and add 24 made-up donors with one command.
+
+YOUR TASK
+1. Register Area and Donor in the admin.
+2. Create a superuser and log in.
+3. Write a seed_demo command that adds sample donors.
+4. Add one more area from the admin panel.
+
+YOU ARE DONE WHEN
+[ ] You can filter donors by blood group in the admin
+[ ] Running seed_demo twice does not create duplicates
+
+EXTRA CHALLENGE (OPTIONAL)
+Add 3 areas of your own city to the sample data.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 6: Admin panel and sample data"

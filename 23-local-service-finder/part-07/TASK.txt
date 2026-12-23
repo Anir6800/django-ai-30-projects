@@ -1,0 +1,24 @@
+============================================================
+LOCAL SERVICE FINDER
+DAY 7 OF 20: LIST AND DETAIL PAGES
+============================================================
+
+GOAL
+Read providers from the database and show them on a list page and a detail page.
+
+YOUR TASK
+1. Create a page that lists all providers from the database.
+2. Create a detail page for one provider.
+3. Show a 404 when the provider does not exist.
+4. Add a Providers link to the menu.
+
+YOU ARE DONE WHEN
+[ ] All sample providers are visible
+[ ] /providers/999/ shows a 404 page
+
+EXTRA CHALLENGE (OPTIONAL)
+Show the total number of providers beside the heading.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 7: List and detail pages"

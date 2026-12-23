@@ -1,0 +1,52 @@
+{% extends "pets/base.html" %}
+
+{% block title %}Pets | Pet Care{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Pets</h1>
+  <a class="btn btn-brand" href="{% url 'pet_create' %}">Add a pet</a>
+</div>
+
+<form class="row g-2 mb-3 align-items-center" method="get">
+  <div class="col-md-5">
+    <input class="form-control" type="search" name="q" value="{{ query }}"
+           placeholder="Search by name, breed or notes" aria-label="Search pets">
+  </div>
+  <div class="col-md-3">
+    <select class="form-select" name="species" aria-label="Kind of pet">
+      <option value="">All kinds</option>
+      {% for value, label in species_list %}
+      <option value="{{ value }}" {% if value == species %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <label><input class="form-check-input" type="checkbox" name="mine" value="1" {% if mine %}checked{% endif %}> Only my pets</label>
+  </div>
+  <div class="col-md-2"><button class="btn btn-brand w-100" type="submit">Search</button></div>
+</form>
+
+<div class="row g-3">
+  {% for pet in page %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge {% if pet.owner %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end">
+          {% if pet.owner %}My pet{% else %}Sample{% endif %}
+        </span>
+        <h2 class="h5 mb-1">{{ pet.name }}</h2>
+        <p class="text-secondary mb-2">
+          {{ pet.get_species_display }}{% if pet.breed %}, {{ pet.breed }}{% endif %}
+        </p>
+        <p class="mb-2">{{ pet.age }} old, {{ pet.weight }} kg</p>
+        <a href="{% url 'pet_detail' pet.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No pets found.</p>
+  {% endfor %}
+</div>
+{% include "pets/_pagination.html" %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "donors/base.html" %}
+
+{% block title %}{{ donor }} | Donor Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'donor_list' %}">Back to the list</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <span class="blood float-end">{{ donor.blood_group }}</span>
+    <h1 class="h3">{{ donor.short_name }}</h1>
+    <p class="text-secondary">{{ donor.area }}</p>
+    <ul>
+      <li>Last donation: {{ donor.last_donation|date:"d M Y"|default:"Not given" }}</li>
+      <li>Phone: hidden until the donor accepts a request</li>
+    </ul>
+    {% include "donors/_emergency.html" %}
+    {% if user.is_authenticated %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'donor_update' donor.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'donor_delete' donor.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

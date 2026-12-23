@@ -1,0 +1,24 @@
+============================================================
+PET CARE ASSISTANT
+DAY 11 OF 20: PRIVATE DATA FOR EACH USER
+============================================================
+
+GOAL
+Connect every pet to its owner, so users can see and change only their own pets.
+
+YOUR TASK
+1. Add an owner to each pet.
+2. Show users only sample pets and their own pets.
+3. Allow only the owner to edit or delete.
+4. Test with two different accounts.
+
+YOU ARE DONE WHEN
+[ ] User B gets a 404 when opening user A's pet
+[ ] Sample pets cannot be edited by normal users
+
+EXTRA CHALLENGE (OPTIONAL)
+Let two family members share one pet.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 11: Private data for each user"

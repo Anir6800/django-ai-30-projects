@@ -1,0 +1,24 @@
+============================================================
+LOCAL SERVICE FINDER
+DAY 13 OF 20: MAIN LOGIC: RANK BY DISTANCE AND RATING
+============================================================
+
+GOAL
+Give every provider a score from 0 to 100, using distance and reviews.
+
+YOUR TASK
+1. Create a Review model with stars from 1 to 5.
+2. Write a fair rating function.
+3. Calculate a score from distance and rating.
+4. Sort the results and show the points.
+
+YOU ARE DONE WHEN
+[ ] A provider without reviews still gets a score
+[ ] You can explain the score of the first result on paper
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the user choose what is more important: distance or rating.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: rank by distance and rating"

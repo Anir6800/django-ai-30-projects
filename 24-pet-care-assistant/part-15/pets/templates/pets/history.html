@@ -1,0 +1,24 @@
+{% extends "pets/base.html" %}
+
+{% block title %}Care history | Pet Care{% endblock %}
+
+{% block content %}
+<h1 class="h3">Care history</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Done on</th><th>Pet</th><th>Work</th><th>Kind</th></tr></thead>
+    <tbody>
+      {% for log in logs %}
+      <tr>
+        <td>{{ log.done_at|date:"d M Y, h:i A" }}</td>
+        <td><a href="{% url 'pet_detail' log.pet.pk %}">{{ log.pet }}</a></td>
+        <td>{{ log.title }}</td>
+        <td>{{ log.get_kind_display }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">Nothing here yet. Mark a <a href="{% url 'reminder_list' %}">reminder</a> as done.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

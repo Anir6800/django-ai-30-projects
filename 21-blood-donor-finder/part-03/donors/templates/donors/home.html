@@ -1,0 +1,11 @@
+{% extends "donors/base.html" %}
+
+{% block content %}
+<h1>Find a blood donor near the hospital</h1>
+<p class="lead">Find donors with a matching blood group.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

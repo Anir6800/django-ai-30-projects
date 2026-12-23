@@ -1,0 +1,27 @@
+{% extends "donors/base.html" %}
+
+{% block title %}Blood donors | Donor Finder{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Blood donors</h1>
+  <a class="btn btn-brand" href="{% url 'donor_create' %}">Become a donor</a>
+</div>
+
+<div class="row g-3">
+  {% for donor in donors %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="blood float-end">{{ donor.blood_group }}</span>
+        <h2 class="h5 mb-1">{{ donor.short_name }}</h2>
+        <p class="text-secondary mb-2">{{ donor.area }}</p>
+        <a href="{% url 'donor_detail' donor.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No donors found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+============================================================
+PET CARE ASSISTANT
+DAY 14 OF 20: CONNECT THE GEMINI AI
+============================================================
+
+GOAL
+Show basic care tips from Gemini, or our own written tips when there is no key.
+
+YOUR TASK
+1. Create a .env file and read it in settings.
+2. Write your own tips for each kind of pet.
+3. Write a function that asks Gemini for tips.
+4. Show the source and a note about the vet.
+
+YOU ARE DONE WHEN
+[ ] The page works without a key
+[ ] .env is listed in .gitignore
+[ ] The user can choose only our topics, not write a medical question
+
+EXTRA CHALLENGE (OPTIONAL)
+Show the tips in Hindi or Gujarati.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Connect the Gemini AI"

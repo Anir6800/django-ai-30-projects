@@ -1,0 +1,24 @@
+============================================================
+PET CARE ASSISTANT
+DAY 12 OF 20: REMINDERS WITH DATE AND TIME
+============================================================
+
+GOAL
+Let users add reminders for vaccines, food and baths, once or again and again.
+
+YOUR TASK
+1. Create a Reminder model with kind, date, time and repeat.
+2. Create a form with a date and time picker.
+3. Show all reminders on the pet page.
+4. Refuse a time in the past.
+
+YOU ARE DONE WHEN
+[ ] You can add a daily food reminder
+[ ] Another user cannot add a reminder to your pet
+
+EXTRA CHALLENGE (OPTIONAL)
+Add an edit page for reminders.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Reminders with date and time"

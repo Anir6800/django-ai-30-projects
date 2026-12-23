@@ -1,0 +1,24 @@
+============================================================
+BLOOD DONOR FINDER
+DAY 9 OF 20: EDIT, DELETE AND VALIDATION
+============================================================
+
+GOAL
+Complete the CRUD features and check phone number, date and permission.
+
+YOUR TASK
+1. Add an edit page for donors.
+2. Add a delete page that asks for confirmation.
+3. Check the phone number, the date and the permission box.
+4. Show a success message after each action.
+
+YOU ARE DONE WHEN
+[ ] You can add, edit and delete a donor
+[ ] A future donation date is refused
+
+EXTRA CHALLENGE (OPTIONAL)
+Do not allow a name that has numbers in it.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 9: Edit, delete and validation"

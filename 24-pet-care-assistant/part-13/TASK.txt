@@ -1,0 +1,24 @@
+============================================================
+PET CARE ASSISTANT
+DAY 13 OF 20: MAIN LOGIC: OVERDUE AND NEXT DATE
+============================================================
+
+GOAL
+Sort reminders into Overdue, Today and Later, and calculate the next date when the work is done.
+
+YOUR TASK
+1. Write a function that decides the group of a reminder.
+2. Write add_months and test it with 31 January.
+3. Calculate the next date of a repeating reminder.
+4. Show the groups on one page with Done buttons.
+
+YOU ARE DONE WHEN
+[ ] 31 January plus 1 month gives 28 or 29 February
+[ ] A daily reminder that is 5 days late moves to a future time with one click
+
+EXTRA CHALLENGE (OPTIONAL)
+Add Every 3 months as a new repeat choice.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: overdue and next date"

@@ -1,0 +1,50 @@
+{% extends "pets/base.html" %}
+
+{% block title %}{{ pet }} | Pet Care{% endblock %}
+
+{% block content %}
+<a href="{% url 'pet_list' %}">Back to the list</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ pet.name }}</h1>
+    <p class="text-secondary">{{ pet.get_species_display }}{% if pet.breed %}, {{ pet.breed }}{% endif %}</p>
+    <ul>
+      <li>Age: {{ pet.age }}</li>
+      <li>Birthday: {{ pet.birth_date|date:"d M Y" }}</li>
+      <li>Weight: {{ pet.weight }} kg</li>
+    </ul>
+    {{ pet.notes|linebreaks }}
+    <a class="btn btn-brand btn-sm" href="{% url 'pet_tips' pet.pk %}">Care tips</a>
+    {% if pet.owner == user %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'pet_update' pet.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'pet_delete' pet.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+<div class="card card-body mt-3">
+  <div class="d-flex justify-content-between mb-2">
+    <h2 class="h5 mb-0">Reminders</h2>
+    {% if pet.owner == user %}
+    <a class="btn btn-brand btn-sm" href="{% url 'reminder_create' pet.pk %}">Add a reminder</a>
+    {% endif %}
+  </div>
+  {% for reminder in pet.reminders.all %}
+  <div class="d-flex justify-content-between align-items-center border-top py-2">
+    <span>
+      <strong>{{ reminder.title }}</strong> {% include "pets/_group_badge.html" with name=reminder.group %}<br>
+      <small class="text-secondary">
+        {{ reminder.get_kind_display }} | {{ reminder.due_at|date:"d M Y, h:i A" }} | {{ reminder.get_repeat_display }}
+      </small>
+    </span>
+    {% if pet.owner == user %}
+    <form method="post" action="{% url 'reminder_delete' reminder.pk %}">
+      {% csrf_token %}
+      <button class="btn btn-outline-danger btn-sm">Delete</button>
+    </form>
+    {% endif %}
+  </div>
+  {% empty %}
+  <p class="mb-0">No reminders yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

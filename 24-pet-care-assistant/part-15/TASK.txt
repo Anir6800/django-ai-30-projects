@@ -1,0 +1,24 @@
+============================================================
+PET CARE ASSISTANT
+DAY 15 OF 20: CARE HISTORY AND REMINDER EMAILS
+============================================================
+
+GOAL
+Save every finished job in a history, and write a command that sends reminder emails.
+
+YOUR TASK
+1. Save a history line when a reminder is done.
+2. Show the history of the user's own pets.
+3. Print one email for each user in the terminal.
+4. Do not send the same reminder twice.
+
+YOU ARE DONE WHEN
+[ ] The history shows date, pet and work
+[ ] The second run of send_reminders sends nothing
+
+EXTRA CHALLENGE (OPTIONAL)
+Start the command every morning with Windows Task Scheduler or cron.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Care history and reminder emails"

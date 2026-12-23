@@ -1,0 +1,26 @@
+from django.shortcuts import get_object_or_404, render
+
+from .models import Provider
+
+
+def home(request):
+    steps = [
+        {"title": "Choose a service", "text": "Tutor, electrician, plumber and more."},
+        {"title": "Compare nearby workers", "text": "See distance, rating and price."},
+        {"title": "Book and review", "text": "Send a request and rate the work."},
+    ]
+    return render(request, "services_app/home.html", {"steps": steps})
+
+
+def about(request):
+    return render(request, "services_app/about.html")
+
+
+def provider_list(request):
+    providers = Provider.objects.all()
+    return render(request, "services_app/provider_list.html", {"providers": providers})
+
+
+def provider_detail(request, pk):
+    provider = get_object_or_404(Provider, pk=pk)
+    return render(request, "services_app/provider_detail.html", {"provider": provider})

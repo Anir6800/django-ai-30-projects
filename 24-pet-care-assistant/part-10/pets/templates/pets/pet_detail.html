@@ -1,0 +1,23 @@
+{% extends "pets/base.html" %}
+
+{% block title %}{{ pet }} | Pet Care{% endblock %}
+
+{% block content %}
+<a href="{% url 'pet_list' %}">Back to the list</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ pet.name }}</h1>
+    <p class="text-secondary">{{ pet.get_species_display }}{% if pet.breed %}, {{ pet.breed }}{% endif %}</p>
+    <ul>
+      <li>Age: {{ pet.age }}</li>
+      <li>Birthday: {{ pet.birth_date|date:"d M Y" }}</li>
+      <li>Weight: {{ pet.weight }} kg</li>
+    </ul>
+    {{ pet.notes|linebreaks }}
+    {% if user.is_authenticated %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'pet_update' pet.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'pet_delete' pet.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

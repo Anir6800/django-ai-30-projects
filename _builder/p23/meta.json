@@ -1,0 +1,10 @@
+{
+ "name": "Local Service Finder",
+ "folder": "23-local-service-finder",
+ "parts": 20,
+ "tagline": "Find trusted tutors, electricians, designers and repair workers near you",
+ "app": "services_app",
+ "seed_line": "24 providers in 8 areas",
+ "shell_code": "Area.objects.create(name=\"Navrangpura\", city=\"Ahmedabad\", lat=23.0365, lng=72.5611)",
+ "vercel": "django-ai-23-local-service-finder"
+}

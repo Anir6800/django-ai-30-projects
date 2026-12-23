@@ -1,0 +1,24 @@
+============================================================
+BLOOD DONOR FINDER
+DAY 11 OF 20: PRIVACY: WHO CAN SEE WHAT
+============================================================
+
+GOAL
+Connect a donor profile to its owner, and show other people only what the donor agreed to.
+
+YOUR TASK
+1. Add an owner to each donor.
+2. List only donors who gave permission and are available.
+3. Allow only the owner to see the phone, edit or delete.
+4. Test with two different accounts.
+
+YOU ARE DONE WHEN
+[ ] User B cannot see the phone of user A
+[ ] User B gets a 404 on user A's edit page
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a page with one button that turns `I can donate now` on or off.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 11: Privacy: who can see what"

@@ -1,0 +1,27 @@
+{% extends "pets/base.html" %}
+
+{% block title %}Care tips | Pet Care{% endblock %}
+
+{% block content %}
+<a href="{% url 'pet_detail' pet.pk %}">Back to {{ pet }}</a>
+<h1 class="h3 mt-2">Care tips for {{ pet }}</h1>
+<p class="text-secondary">{{ pet.get_species_display }}, {{ pet.age }} old. Choose a topic.</p>
+<form method="post" class="d-flex flex-wrap gap-2 mb-3">
+  {% csrf_token %}
+  {% for value, label in topics %}
+  <button class="btn {% if value == topic %}btn-brand{% else %}btn-outline-secondary{% endif %}"
+          type="submit" name="topic" value="{{ value }}">{{ label }}</button>
+  {% endfor %}
+</form>
+{% if tips %}
+<div class="card card-body mb-3">
+  <h2 class="h6">Tips <span class="badge text-bg-light border">{% if source == "gemini" %}Written by Gemini AI{% else %}Demo mode{% endif %}</span></h2>
+  <ul class="mb-0">
+    {% for tip in tips %}
+    <li class="mb-1">{{ tip }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+<div class="alert alert-warning">{{ vet_note }}</div>
+{% endblock %}

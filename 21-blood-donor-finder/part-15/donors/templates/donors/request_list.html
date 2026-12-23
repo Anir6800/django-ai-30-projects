@@ -1,0 +1,42 @@
+{% extends "donors/base.html" %}
+
+{% block title %}Requests | Donor Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">Requests</h1>
+<h2 class="h5 mt-4">People who asked me</h2>
+<div class="list-group">
+  {% for item in received %}
+  <div class="list-group-item">
+    <strong>{{ item.need }}</strong>, by {{ item.need.needed_by|date:"d M Y" }}
+    <p class="my-2">{{ item.message }}</p>
+    {% if item.status == "pending" %}
+    <form method="post" action="{% url 'request_answer' item.pk %}">
+      {% csrf_token %}
+      <button class="btn btn-success btn-sm" name="answer" value="yes">Yes, share my phone number</button>
+      <button class="btn btn-outline-secondary btn-sm" name="answer" value="no">Sorry, not now</button>
+    </form>
+    {% else %}<span class="badge text-bg-secondary">{{ item.get_status_display }}</span>{% endif %}
+  </div>
+  {% empty %}<p>Nobody has asked you yet.</p>{% endfor %}
+</div>
+<h2 class="h5 mt-4">People I asked</h2>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Donor</th><th>Need</th><th>Answer</th><th>Phone</th></tr></thead>
+    <tbody>
+      {% for item in sent %}
+      <tr>
+        <td>{{ item.donor }}{% if not item.donor.owner %} <span class="badge text-bg-secondary">Sample</span>{% endif %}</td>
+        <td><a href="{% url 'need_detail' item.need.pk %}">{{ item.need }}</a></td>
+        <td>{{ item.get_status_display }}</td>
+        <td>{{ item.phone|default:"Hidden" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">You have not asked anyone yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="small text-secondary">Sample donors are made up. They say yes at once, so you can practise. Do not call these numbers.</p>
+{% endblock %}

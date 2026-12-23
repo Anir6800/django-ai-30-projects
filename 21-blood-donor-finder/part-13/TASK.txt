@@ -1,0 +1,24 @@
+============================================================
+BLOOD DONOR FINDER
+DAY 13 OF 20: MAIN LOGIC: FIND MATCHING DONORS
+============================================================
+
+GOAL
+Find donors with a compatible blood group, enough rest since the last donation, and a short distance.
+
+YOUR TASK
+1. Write the compatibility table as a dictionary.
+2. Write a function that checks the rest period.
+3. Keep only donors within 25 km of the hospital.
+4. Sort by same group first, then by distance.
+
+YOU ARE DONE WHEN
+[ ] An O- patient sees only O- donors
+[ ] A donor from 20 days ago is not shown
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the user choose the maximum distance: 10, 25 or 50 km.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: find matching donors"

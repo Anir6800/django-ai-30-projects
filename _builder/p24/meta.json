@@ -1,0 +1,10 @@
+{
+ "name": "Pet Care Assistant",
+ "folder": "24-pet-care-assistant",
+ "parts": 20,
+ "tagline": "Never forget your pet's vaccine, food or bath again",
+ "app": "pets",
+ "seed_line": "6 pets of 5 kinds",
+ "shell_code": "Pet.objects.create(name=\"Bruno\", species=\"dog\", breed=\"Labrador\", birth_date=\"2024-03-15\", weight=24.5)",
+ "vercel": "django-ai-24-pet-care-assistant"
+}

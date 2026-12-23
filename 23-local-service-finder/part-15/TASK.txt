@@ -1,0 +1,24 @@
+============================================================
+LOCAL SERVICE FINDER
+DAY 15 OF 20: BOOKINGS AND HONEST REVIEWS
+============================================================
+
+GOAL
+Send a booking request, follow its status, and allow a review only after the work is completed.
+
+YOUR TASK
+1. Create a Booking model with date, time, message and status.
+2. Write a table that says who may change which status.
+3. Show the phone only after the provider accepts.
+4. Allow one review for each completed booking.
+
+YOU ARE DONE WHEN
+[ ] The same time cannot be booked twice
+[ ] A review is refused before the work is completed
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the provider suggest another time.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Bookings and honest reviews"

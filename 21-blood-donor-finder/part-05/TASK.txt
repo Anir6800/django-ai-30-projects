@@ -1,0 +1,24 @@
+============================================================
+BLOOD DONOR FINDER
+DAY 5 OF 20: MODELS AND MIGRATIONS
+============================================================
+
+GOAL
+Create database tables for areas and donors, and think about privacy from the first day.
+
+YOUR TASK
+1. Create an Area model with name, city, latitude and longitude.
+2. Create a Donor model with blood group, area, phone and last donation date.
+3. Make and apply the migrations.
+4. Add three areas using the Django shell.
+
+YOU ARE DONE WHEN
+[ ] The migration file exists
+[ ] Area.objects.count() returns 3
+
+EXTRA CHALLENGE (OPTIONAL)
+In the shell, print the short name of a donor called Ravi Kumar Shah.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 5: Models and migrations"

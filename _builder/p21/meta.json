@@ -1,0 +1,10 @@
+{
+ "name": "Blood Donor Finder",
+ "folder": "21-blood-donor-finder",
+ "parts": 20,
+ "tagline": "Find compatible blood donors near a hospital, with their permission",
+ "app": "donors",
+ "seed_line": "24 donors in 8 areas",
+ "shell_code": "Area.objects.create(name=\"Navrangpura\", city=\"Ahmedabad\", lat=23.0365, lng=72.5611)",
+ "vercel": "django-ai-21-blood-donor-finder"
+}

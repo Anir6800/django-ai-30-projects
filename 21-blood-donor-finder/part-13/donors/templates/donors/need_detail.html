@@ -1,0 +1,23 @@
+{% extends "donors/base.html" %}
+
+{% block title %}{{ need }} | Donor Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'need_list' %}">Back to my needs</a>
+<h1 class="h3 mt-2">{{ need }}</h1>
+<p class="text-secondary">{{ need.units }} unit{{ need.units|pluralize }}, needed by {{ need.needed_by|date:"d M Y" }}</p>
+{% include "donors/_emergency.html" %}
+<div class="row g-3">
+  <div class="col-lg-6">
+    <h2 class="h5">{{ matches|length }} matching donor{{ matches|length|pluralize }}</h2>
+    {% include "donors/_matches.html" %}
+  </div>
+  <div class="col-lg-6">
+    {% include "donors/_map.html" %}
+    <p class="small text-secondary mt-2">
+      H is the hospital. Numbers show how many donors live in an area. Pins are area centres, not homes.
+    </p>
+  </div>
+</div>
+<a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'need_delete' need.pk %}">Delete need</a>
+{% endblock %}

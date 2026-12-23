@@ -1,0 +1,38 @@
+{% extends "donors/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Donor Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Donors who can give today</span><strong class="fs-2">{{ stats.ready }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">My blood needs</span><strong class="fs-2">{{ stats.needs }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Requests accepted</span><strong class="fs-2">{{ stats.accepted }}</strong></div></div>
+</div>
+
+{% if stats.ready or stats.needs %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Donors who can give today, by blood group</h2>
+    <div class="chart-box"><canvas id="group-chart" role="img" aria-label="Bar chart of donors by blood group"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Answers to my requests</h2>
+    <div class="chart-box"><canvas id="answer-chart" role="img" aria-label="Bar chart of answers"></canvas></div>
+  </div></div>
+</div>
+{{ stats.group_chart|json_script:"group-data" }}
+{{ stats.answer_chart|json_script:"answer-data" }}
+{% else %}
+<p>No donors are listed yet.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'donors/dashboard.js' %}"></script>
+{% endblock %}

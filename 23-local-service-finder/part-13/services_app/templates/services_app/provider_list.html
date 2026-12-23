@@ -1,0 +1,35 @@
+{% extends "services_app/base.html" %}
+
+{% block title %}Service providers | Service Finder{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Service providers</h1>
+  <a class="btn btn-brand" href="{% url 'provider_create' %}">Offer a service</a>
+</div>
+
+<div class="row g-3">
+  {% for provider in providers %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge {% if provider.owner == user %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end">
+          {% if provider.owner == user %}My service{% elif not provider.owner %}Sample{% else %}Member{% endif %}
+        </span>
+        <h2 class="h5 mb-1">{{ provider.name }}</h2>
+        <p class="text-secondary mb-2">
+          {{ provider.get_category_display }}, {{ provider.area.name }}
+        </p>
+        <p>{{ provider.about|truncatewords:12 }}</p>
+        <p class="mb-2"><strong>Rs {{ provider.rate }}</strong> per hour,
+          {% with stars=provider.average_stars %}{% if stars %}{{ stars }} stars{% else %}no reviews yet{% endif %}{% endwith %}
+        </p>
+        <a href="{% url 'provider_detail' provider.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No providers found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

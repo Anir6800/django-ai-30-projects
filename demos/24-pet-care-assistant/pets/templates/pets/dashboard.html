@@ -1,0 +1,38 @@
+{% extends "pets/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Pet Care{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">My pets</span><strong class="fs-2">{{ stats.pets }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Overdue now</span><strong class="fs-2">{{ stats.overdue }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Done in 14 days</span><strong class="fs-2">{{ stats.done }}</strong></div></div>
+</div>
+
+{% if stats.done %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Work done on each day</h2>
+    <div class="chart-box"><canvas id="day-chart" role="img" aria-label="Bar chart of finished work for each of the last 14 days"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">What kind of work?</h2>
+    <div class="chart-box"><canvas id="kind-chart" role="img" aria-label="Bar chart of finished work by kind"></canvas></div>
+  </div></div>
+</div>
+{{ stats.day_chart|json_script:"day-data" }}
+{{ stats.kind_chart|json_script:"kind-data" }}
+{% else %}
+<p>No finished work in the last 14 days. Mark a <a href="{% url 'reminder_list' %}">reminder</a> as done to see charts.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'pets/dashboard.js' %}"></script>
+{% endblock %}
