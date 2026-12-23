@@ -4,6 +4,8 @@ Paste an email, add your main points and get a polite reply to check and copy.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/20-email-reply-generator/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

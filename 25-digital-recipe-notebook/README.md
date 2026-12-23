@@ -4,6 +4,8 @@ Keep your recipes, plan the week and get one shopping list.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/25-digital-recipe-notebook/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

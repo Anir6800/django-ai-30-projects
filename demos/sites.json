@@ -1,0 +1,164 @@
+[
+ {
+  "number": 1,
+  "folder": "01-resume-skill-gap-analyzer",
+  "name": "AI Resume Skill-Gap Analyzer",
+  "tagline": "Compare a resume with a job description and find the missing skills."
+ },
+ {
+  "number": 2,
+  "folder": "02-smart-lost-and-found",
+  "name": "Smart Lost-and-Found Matcher",
+  "tagline": "Match lost and found items by words, colour, place, date and photo."
+ },
+ {
+  "number": 3,
+  "folder": "03-mock-interview-room",
+  "name": "AI Mock Interview Room",
+  "tagline": "Practise interview answers by voice or typing and see what to improve."
+ },
+ {
+  "number": 4,
+  "folder": "04-lecture-to-notes",
+  "name": "Voice Lecture-to-Notes Converter",
+  "tagline": "Turn a lecture into a short summary, clear notes and a quiz."
+ },
+ {
+  "number": 5,
+  "folder": "05-food-recipe-finder",
+  "name": "AI Food Recipe Finder",
+  "tagline": "Find recipes for the food you already have, matched to your diet and allergy settings."
+ },
+ {
+  "number": 6,
+  "folder": "06-plant-disease-identifier",
+  "name": "Plant Disease Identifier",
+  "tagline": "Check a leaf photo for colour signs and see possible plant diseases."
+ },
+ {
+  "number": 7,
+  "folder": "07-fake-review-detector",
+  "name": "Fake Product Review Detector",
+  "tagline": "Find suspicious signs in product reviews and explain every reason."
+ },
+ {
+  "number": 8,
+  "folder": "08-travel-day-planner",
+  "name": "AI Travel Day Planner",
+  "tagline": "Plan one day in a city that fits your time, money and interests."
+ },
+ {
+  "number": 9,
+  "folder": "09-code-explain-debug-tool",
+  "name": "Code Explanation and Debug Tool",
+  "tagline": "Paste Python code, find common mistakes and read a simple explanation."
+ },
+ {
+  "number": 10,
+  "folder": "10-book-recommendations",
+  "name": "AI Book Recommendation Platform",
+  "tagline": "Rate the books you read and get new suggestions with clear reasons."
+ },
+ {
+  "number": 11,
+  "folder": "11-image-caption-maker",
+  "name": "Image Caption and Hashtag Maker",
+  "tagline": "Read a photo's colours and light, and get captions and hashtags for it."
+ },
+ {
+  "number": 12,
+  "folder": "12-skill-based-team-finder",
+  "name": "Skill-Based Team Finder",
+  "tagline": "Find classmates who have the skills your project idea still needs."
+ },
+ {
+  "number": 13,
+  "folder": "13-expense-insight-tool",
+  "name": "Personal Expense Insight Tool",
+  "tagline": "Add or import your expenses, compare months, set budgets and get saving tips."
+ },
+ {
+  "number": 14,
+  "folder": "14-grammar-tone-rewriter",
+  "name": "AI Grammar and Tone Rewriter",
+  "tagline": "Fix common English mistakes and change the tone, with every change shown."
+ },
+ {
+  "number": 15,
+  "folder": "15-mental-wellness-journal",
+  "name": "Mental Wellness Journal",
+  "tagline": "A private journal that helps you notice patterns in your mood."
+ },
+ {
+  "number": 16,
+  "folder": "16-weather-outfits",
+  "name": "Weather-Based Outfit Recommender",
+  "tagline": "Choose a city and an occasion, and see what to wear today."
+ },
+ {
+  "number": 17,
+  "folder": "17-fitness-workout-generator",
+  "name": "AI Fitness Workout Generator",
+  "tagline": "A weekly movement plan that fits your time, your level and your body."
+ },
+ {
+  "number": 18,
+  "folder": "18-movie-mood",
+  "name": "Movie Mood Recommendation App",
+  "tagline": "Tell the app your mood and time, and get films with clear reasons."
+ },
+ {
+  "number": 19,
+  "folder": "19-document-summarizer",
+  "name": "Smart Document Summarizer",
+  "tagline": "Upload a PDF, Word or text file and get a summary, keywords and questions."
+ },
+ {
+  "number": 20,
+  "folder": "20-email-reply-generator",
+  "name": "AI Email Reply Generator",
+  "tagline": "Paste an email, add your main points and get a polite reply to check and copy."
+ },
+ {
+  "number": 22,
+  "folder": "22-second-hand-marketplace",
+  "name": "Second-Hand Product Marketplace",
+  "tagline": "Buy and sell used things with photos, a fair price check, offers and counter-offers."
+ },
+ {
+  "number": 25,
+  "folder": "25-digital-recipe-notebook",
+  "name": "Digital Recipe Notebook",
+  "tagline": "Keep your recipes, plan the week and get one shopping list."
+ },
+ {
+  "number": 26,
+  "folder": "26-online-skill-exchange",
+  "name": "Online Skill Exchange",
+  "tagline": "Teach what you know and learn something new in return, without money."
+ },
+ {
+  "number": 27,
+  "folder": "27-pronunciation-assistant",
+  "name": "AI Language Pronunciation Assistant",
+  "tagline": "Listen to a phrase, say it, and see which words need practice."
+ },
+ {
+  "number": 28,
+  "folder": "28-parking-slot-finder",
+  "name": "Smart Parking Slot Finder",
+  "tagline": "See free parking slots nearby and book one before you arrive."
+ },
+ {
+  "number": 29,
+  "folder": "29-image-based-plant-identifier",
+  "name": "Image-Based Plant Identifier",
+  "tagline": "Upload a leaf photo, answer simple questions and see the three closest plants."
+ },
+ {
+  "number": 30,
+  "folder": "30-news-bias-detector",
+  "name": "AI News Summary and Bias Detector",
+  "tagline": "Summarize a news story and see words that show feelings or one side."
+ }
+]

@@ -4,6 +4,8 @@ Find suspicious signs in product reviews and explain every reason.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/07-fake-review-detector/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

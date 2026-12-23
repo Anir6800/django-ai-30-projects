@@ -4,6 +4,8 @@ Check a leaf photo for colour signs and see possible plant diseases.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/06-plant-disease-identifier/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

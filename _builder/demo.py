@@ -22,6 +22,11 @@ SECURE_SSL_REDIRECT = False
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = bool(os.getenv('VERCEL'))
 SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
 WHITENOISE_USE_FINDERS = True
+# On the shared website every project lives under its own path, such as /01-resume-skill-gap-analyzer/
+PREFIX = os.getenv('DEMO_PREFIX', '')
+FORCE_SCRIPT_NAME = PREFIX or None
+SESSION_COOKIE_PATH = CSRF_COOKIE_PATH = PREFIX + '/'
+STATIC_URL = PREFIX + '/static/'
 TMP = Path(os.getenv('DEMO_TMP', '/tmp'))
 MEDIA_ROOT = TMP / 'media'
 DEMO_DB = TMP / 'demo.sqlite3'
@@ -31,7 +36,7 @@ if not DEMO_DB.exists():
 DATABASES['default']['NAME'] = DEMO_DB
 '''
 BANNER = '''  <div class="text-center small py-2 px-3" style="background:#fef3c7;color:#78350f">
-    Demo site. Login: <strong>demo</strong> / <strong>demo-pass-123</strong>.
+    <a href="/">All projects</a> | Demo site. Login: <strong>demo</strong> / <strong>demo-pass-123</strong>.
     Everyone shares this account and data resets often, so never enter real personal details.
   </div>
 '''
@@ -55,8 +60,6 @@ def main(pid):
     s.write_text(s.read_text() + extra)
     base = next(out.glob("*/templates/*/base.html")); t = base.read_text()
     i = t.index("<body>") + len("<body>\n"); base.write_text(t[:i] + BANNER + t[i:])
-    (out / "vercel.json").write_text(json.dumps({"$schema": "https://openapi.vercel.sh/vercel.json", "framework": "django",
-        "git": {"deploymentEnabled": False}}, indent=2) + "\n")
     print("demo ready:", out)
 
 

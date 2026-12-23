@@ -4,6 +4,8 @@ Tell the app your mood and time, and get films with clear reasons.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/18-movie-mood/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

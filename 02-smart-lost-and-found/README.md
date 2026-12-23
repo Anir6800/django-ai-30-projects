@@ -4,6 +4,8 @@ Match lost and found items by words, colour, place, date and photo.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/02-smart-lost-and-found/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

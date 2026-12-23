@@ -4,6 +4,8 @@ Add or import your expenses, compare months, set budgets and get saving tips.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/13-expense-insight-tool/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

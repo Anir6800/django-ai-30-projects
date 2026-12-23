@@ -4,6 +4,8 @@ Upload a leaf photo, answer simple questions and see the three closest plants.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/29-image-based-plant-identifier/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

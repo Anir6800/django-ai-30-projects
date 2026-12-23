@@ -4,6 +4,8 @@ Upload a PDF, Word or text file and get a summary, keywords and questions.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/19-document-summarizer/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

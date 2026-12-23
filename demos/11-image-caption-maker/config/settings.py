@@ -178,6 +178,11 @@ SECURE_SSL_REDIRECT = False
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = bool(os.getenv('VERCEL'))
 SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
 WHITENOISE_USE_FINDERS = True
+# On the shared website every project lives under its own path, such as /01-resume-skill-gap-analyzer/
+PREFIX = os.getenv('DEMO_PREFIX', '')
+FORCE_SCRIPT_NAME = PREFIX or None
+SESSION_COOKIE_PATH = CSRF_COOKIE_PATH = PREFIX + '/'
+STATIC_URL = PREFIX + '/static/'
 TMP = Path(os.getenv('DEMO_TMP', '/tmp'))
 MEDIA_ROOT = TMP / 'media'
 DEMO_DB = TMP / 'demo.sqlite3'

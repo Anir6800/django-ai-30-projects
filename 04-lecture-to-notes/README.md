@@ -4,6 +4,8 @@ Turn a lecture into a short summary, clear notes and a quiz.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/04-lecture-to-notes/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

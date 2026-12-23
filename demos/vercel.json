@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "python",
+  "git": { "deploymentEnabled": false },
+  "functions": { "app.py": { "maxDuration": 60 } }
+}

@@ -4,6 +4,8 @@ Fix common English mistakes and change the tone, with every change shown.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/14-grammar-tone-rewriter/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

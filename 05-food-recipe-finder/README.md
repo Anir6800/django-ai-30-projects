@@ -4,6 +4,8 @@ Find recipes for the food you already have, matched to your diet and allergy set
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/05-food-recipe-finder/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

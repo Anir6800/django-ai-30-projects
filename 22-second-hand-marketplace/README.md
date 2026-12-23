@@ -4,6 +4,8 @@ Buy and sell used things with photos, a fair price check, offers and counter-off
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/22-second-hand-marketplace/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

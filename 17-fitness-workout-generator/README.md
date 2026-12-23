@@ -4,6 +4,8 @@ A weekly movement plan that fits your time, your level and your body.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/17-fitness-workout-generator/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

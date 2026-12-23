@@ -4,6 +4,8 @@ Listen to a phrase, say it, and see which words need practice.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/27-pronunciation-assistant/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

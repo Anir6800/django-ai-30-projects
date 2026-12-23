@@ -4,6 +4,8 @@ Rate the books you read and get new suggestions with clear reasons.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-30-projects.vercel.app/10-book-recommendations/ (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

@@ -4,7 +4,7 @@ Find classmates who have the skills your project idea still needs.
 
 ![Finished project](part-20/screenshot.png)
 
-**Live demo:** https://django-ai-12-team-finder.vercel.app (login: `demo` / `demo-pass-123`)
+**Live demo:** https://django-ai-30-projects.vercel.app/12-skill-based-team-finder/ (login: `demo` / `demo-pass-123`)
 
 ## 20-day plan
 

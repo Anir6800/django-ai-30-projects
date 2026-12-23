@@ -1,9 +1,1 @@
-{
- "1": "https://django-ai-01-resume-skill-gap.vercel.app",
- "2": "https://django-ai-02-lost-and-found.vercel.app",
- "3": "https://django-ai-03-mock-interview-room.vercel.app",
- "5": "https://django-ai-05-food-recipe-finder.vercel.app",
- "7": "https://django-ai-07-fake-review-detector.vercel.app",
- "8": "https://django-ai-08-travel-day-planner.vercel.app",
- "12": "https://django-ai-12-team-finder.vercel.app"
-}
+{"main": "https://django-ai-30-projects.vercel.app"}
