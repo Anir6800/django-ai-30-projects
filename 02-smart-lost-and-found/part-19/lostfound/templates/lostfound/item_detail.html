@@ -1,0 +1,47 @@
+{% extends "lostfound/base.html" %}
+
+{% block title %}{{ item.title }} | Lost-and-Found{% endblock %}
+
+{% block content %}
+<a href="{% url 'item_list' %}">Back to items</a>
+<div class="card mt-3 overflow-hidden">
+  <div class="row g-0">
+  <div class="col-md-5">{% include "lostfound/_photo.html" %}</div>
+  <div class="card-body col-md-7">
+    {% include "lostfound/_kind.html" %}
+    <h1 class="h3 mt-2">{{ item.title }}</h1>
+    <p class="text-secondary">
+      {{ item.get_category_display }} | {{ item.get_colour_display }} |
+      {{ item.place }}, {{ item.place.area }} | {{ item.date|date:"d M Y" }}
+    </p>
+    {{ item.description|linebreaks }}
+    <p>
+      <strong>Contact:</strong>
+      {% if show_contact %}{{ item.contact|default:"Not given" }}{% else %}Hidden{% endif %}
+    </p>
+    {% if item.returned %}<div class="alert alert-success">This item was returned to its owner.</div>{% endif %}
+    {% if item.owner and item.owner != user and not item.returned %}
+    <a class="btn btn-brand" href="{% url 'claim_create' item.pk %}">Contact the owner of this report</a>
+    {% endif %}
+    {% if item.owner == user %}
+    <a class="btn btn-brand btn-sm" href="{% url 'item_matches' item.pk %}">Find matches</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'item_update' item.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'item_delete' item.pk %}">Delete</a>
+    {% if not item.returned %}
+    <form method="post" action="{% url 'item_returned' item.pk %}" class="mt-3">
+      {% csrf_token %}
+      <button class="btn btn-success btn-sm" type="submit">Mark as returned</button>
+    </form>
+    {% endif %}
+    {% if item.photo %}
+    <form method="post" action="{% url 'item_describe' item.pk %}" class="mt-3">
+      {% csrf_token %}
+      <button class="btn btn-outline-primary btn-sm" type="submit">Suggest details from photo</button>
+      <div class="form-text">With a Gemini key, this sends your photo to Google. Demo mode sends nothing.</div>
+    </form>
+    {% endif %}
+    {% endif %}
+  </div>
+  </div>
+</div>
+{% endblock %}

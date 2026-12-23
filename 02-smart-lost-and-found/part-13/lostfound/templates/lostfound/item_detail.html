@@ -1,0 +1,30 @@
+{% extends "lostfound/base.html" %}
+
+{% block title %}{{ item.title }} | Lost-and-Found{% endblock %}
+
+{% block content %}
+<a href="{% url 'item_list' %}">Back to items</a>
+<div class="card mt-3 overflow-hidden">
+  <div class="row g-0">
+  <div class="col-md-5">{% include "lostfound/_photo.html" %}</div>
+  <div class="card-body col-md-7">
+    {% include "lostfound/_kind.html" %}
+    <h1 class="h3 mt-2">{{ item.title }}</h1>
+    <p class="text-secondary">
+      {{ item.get_category_display }} | {{ item.get_colour_display }} |
+      {{ item.place }}, {{ item.place.area }} | {{ item.date|date:"d M Y" }}
+    </p>
+    {{ item.description|linebreaks }}
+    <p>
+      <strong>Contact:</strong>
+      {% if show_contact %}{{ item.contact|default:"Not given" }}{% else %}Hidden{% endif %}
+    </p>
+    {% if item.owner == user %}
+    <a class="btn btn-brand btn-sm" href="{% url 'item_matches' item.pk %}">Find matches</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'item_update' item.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'item_delete' item.pk %}">Delete</a>
+    {% endif %}
+  </div>
+  </div>
+</div>
+{% endblock %}

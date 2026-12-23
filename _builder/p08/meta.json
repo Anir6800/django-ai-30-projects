@@ -1,0 +1,10 @@
+{
+ "name": "AI Travel Day Planner",
+ "folder": "08-travel-day-planner",
+ "parts": 20,
+ "tagline": "Plan one day in a city that fits your time, money and interests",
+ "app": "travel",
+ "seed_line": "24 places in 3 cities",
+ "shell_code": "Place.objects.create(name=\"Law Garden\", city=\"Ahmedabad\", lat=23.027, lng=72.56)",
+ "vercel": "django-ai-08-travel-day-planner"
+}

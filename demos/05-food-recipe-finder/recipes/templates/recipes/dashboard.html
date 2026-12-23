@@ -1,0 +1,38 @@
+{% extends "recipes/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Recipe Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Searches</span><strong class="fs-2">{{ stats.count }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Average best match</span><strong class="fs-2">{{ stats.average }}%</strong></div></div>
+  <div class="col-md-4"><div class="card card-body h-100">
+    <span class="text-secondary">Times you had everything</span><strong class="fs-2">{{ stats.ready }}</strong></div></div>
+</div>
+
+{% if stats.count %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Best match of your last 10 searches</h2>
+    <div class="chart-box"><canvas id="score-chart" role="img" aria-label="Line chart of best matches"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Ingredients you miss most often</h2>
+    <div class="chart-box"><canvas id="missing-chart" role="img" aria-label="Bar chart of missing ingredients"></canvas></div>
+  </div></div>
+</div>
+{{ stats.score_chart|json_script:"score-data" }}
+{{ stats.missing_chart|json_script:"missing-data" }}
+{% else %}
+<p>No searches yet. <a href="{% url 'find' %}">Find your first recipe</a>.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'recipes/dashboard.js' %}"></script>
+{% endblock %}

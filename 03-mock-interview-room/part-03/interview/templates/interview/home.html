@@ -1,0 +1,11 @@
+{% extends "interview/base.html" %}
+
+{% block content %}
+<h1>Practise your interview before the real one</h1>
+<p class="lead">Answer real-style questions and get a score.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

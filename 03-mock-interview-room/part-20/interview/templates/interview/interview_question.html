@@ -1,0 +1,33 @@
+{% extends "interview/base.html" %}
+{% load static %}
+
+{% block title %}Question {{ answer.number }} | Mock Interview Room{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <p class="text-secondary mb-1">Question {{ answer.number }} of {{ total }}</p>
+    <h1 class="h3">{{ answer.question_text }}</h1>
+    <form method="post" class="card card-body mt-3">
+      {% csrf_token %}
+      {{ form.by_voice }}
+      <label class="form-label fw-semibold" for="id_text">Type your answer, or press Speak</label>
+      {{ form.text }}
+      <div class="form-text">{{ form.text.help_text }}</div>
+      {{ form.text.errors }}
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+        <button class="btn btn-outline-secondary" type="button" id="mic" data-lang="en-IN">Speak</button>
+        <button class="btn btn-brand" type="submit">Save and continue</button>
+      </div>
+      <p class="small mt-2 mb-0" id="mic-status" aria-live="polite"></p>
+    </form>
+    <p class="small text-secondary mt-3">
+      Speak uses your browser's speech recognition. It does not work in every browser, and the
+      browser may send your voice to its maker's servers. We save only the text. You can always type.
+      If this site has a Gemini key, your answers are sent to Google for feedback.
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'interview/voice.js' %}"></script>{% endblock %}

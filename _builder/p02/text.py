@@ -1,0 +1,20 @@
+TEXT = {
+    "name": "Smart Lost-and-Found Matcher", "brand": "Lost-and-Found", "app": "lostfound",
+    "headline": "Lost something? Find it faster",
+    "subline": "Report a lost or found item and let the app compare words, colour, place, date and photo.",
+    "subline_short": "Report a lost or found item and see possible matches.",
+    "about_short": "Bring lost items back to their owners.",
+    "about_long": "This app keeps a list of lost and found items on a campus, compares them,\n   and shows which found item could be yours.",
+    "step1": "Report your item", "step1_text": "Say what it is, where and when.",
+    "step2": "See possible matches", "step2_text": "Every match shows its reasons.",
+    "step3_long": "Claim it safely", "step3": "Claim it safely", "step3_text": "Contact is shown only after that.",
+    "entity": "item", "form": "ItemForm", "jobs_word": "items",
+    "color": "#4338ca", "color_dark": "#312e81", "color_soft": "#eef2ff", "color_border": "#c7d2fe",
+    "tests": "17 tests",
+    "demo_steps": "sign up, report a lost bottle, find matches, claim an item, open the dashboard, open the API",
+    "private_note": "Photos and phone numbers are personal data. Use made-up details for a college demo.",
+    "uploads_note": "SQLite data and uploaded photos",
+    "more": {"dark teal": "dark blue", "light teal": "light blue"},
+}
+P = {"APP": "lostfound", "BRAND": "Lost-and-Found", "MODEL": "Item", "FORM": "ItemForm", "ENTITY": "item",
+     "NOUN": "an item", "NOUNS": "items", "URL": "items"}

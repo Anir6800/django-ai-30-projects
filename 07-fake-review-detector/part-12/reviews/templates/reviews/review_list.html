@@ -1,0 +1,33 @@
+{% extends "reviews/base.html" %}
+
+{% block title %}Reviews | Review Detector{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Reviews</h1>
+  <div>
+    <a class="btn btn-outline-secondary" href="{% url 'review_import' %}">Import CSV</a>
+    <a class="btn btn-brand" href="{% url 'review_create' %}">Add review</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  {% for review in reviews %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge {% if review.owner %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end">
+          {% if review.owner %}Mine{% else %}Sample{% endif %}
+        </span>
+        <h2 class="h5 mb-1">{{ review.product }}</h2>
+        <p class="text-secondary mb-2">Rating: {{ review.rating }} / 5</p>
+        <p>{{ review.text|truncatewords:18 }}</p>
+        <a href="{% url 'review_detail' review.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No reviews found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

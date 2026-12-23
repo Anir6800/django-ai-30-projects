@@ -1,0 +1,24 @@
+============================================================
+AI FOOD RECIPE FINDER
+DAY 5 OF 20: MODELS AND MIGRATIONS
+============================================================
+
+GOAL
+Create database tables for ingredients and recipes using Python classes.
+
+YOUR TASK
+1. Create an Ingredient model with name, aliases, category, diet and allergens.
+2. Create a Recipe model with title, diet, minutes, servings, ingredients and steps.
+3. Make and apply the migrations.
+4. Add three ingredients using the Django shell.
+
+YOU ARE DONE WHEN
+[ ] The migration file exists
+[ ] Ingredient.objects.count() returns 3
+
+EXTRA CHALLENGE (OPTIONAL)
+In the shell, find all ingredients whose name starts with p using name__startswith.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 5: Models and migrations"

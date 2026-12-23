@@ -1,0 +1,38 @@
+{% extends "travel/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Day Planner{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Plans</span><strong class="fs-2">{{ stats.count }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Average cost of a day</span><strong class="fs-2">Rs {{ stats.average }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Total distance</span><strong class="fs-2">{{ stats.km }} km</strong></div></div>
+</div>
+
+{% if stats.count %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Cost of your last 10 plans</h2>
+    <div class="chart-box"><canvas id="cost-chart" role="img" aria-label="Bar chart of plan costs"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Stops by interest</h2>
+    <div class="chart-box"><canvas id="interest-chart" role="img" aria-label="Bar chart of stops for each interest"></canvas></div>
+  </div></div>
+</div>
+{{ stats.cost_chart|json_script:"cost-data" }}
+{{ stats.interest_chart|json_script:"interest-data" }}
+{% else %}
+<p>No plans yet. <a href="{% url 'trip_create' %}">Plan your first trip</a>.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'travel/dashboard.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "recipes/base.html" %}
+
+{% block title %}{{ recipe }} | Recipe Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'recipe_list' %}">Back to recipes</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ recipe.title }}</h1>
+    <p class="text-secondary">
+      {{ recipe.get_diet_display }} | {{ recipe.minutes }} minutes | Serves {{ recipe.servings }}
+    </p>
+    <h2 class="h5">Ingredients</h2>
+    <ul>{% for line in recipe.ingredient_lines %}<li>{{ line }}</li>{% endfor %}</ul>
+    <h2 class="h5">Steps</h2>
+    <ol>{% for line in recipe.step_lines %}<li>{{ line }}</li>{% endfor %}</ol>
+    {% if user.is_authenticated %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'recipe_update' recipe.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'recipe_delete' recipe.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{
+ "name": "AI Food Recipe Finder",
+ "folder": "05-food-recipe-finder",
+ "parts": 20,
+ "tagline": "Find recipes for the food you already have, matched to your diet and allergy settings",
+ "app": "recipes",
+ "seed_line": "60 ingredients, 14 recipes",
+ "shell_code": "Ingredient.objects.create(name=\"rice\")",
+ "vercel": "django-ai-05-food-recipe-finder"
+}

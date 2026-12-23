@@ -1,0 +1,9 @@
+{% extends "interview/base.html" %}
+
+{% block title %}Result | Mock Interview Room{% endblock %}
+
+{% block content %}
+<h1 class="h3">{{ interview }}</h1>
+{% include "interview/_result.html" %}
+<a class="btn btn-brand" href="{% url 'interview_start' %}">Start a new interview</a>
+{% endblock %}

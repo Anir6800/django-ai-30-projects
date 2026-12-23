@@ -1,0 +1,24 @@
+============================================================
+AI TRAVEL DAY PLANNER
+DAY 16 OF 20: SEARCH, FILTERS AND PAGINATION
+============================================================
+
+GOAL
+Help users find places and old plans quickly, even when there are hundreds.
+
+YOUR TASK
+1. Add a search box to the places page.
+2. Add a dropdown to filter by interest.
+3. Show 9 places on each page.
+4. Add a city filter to the My plans page.
+
+YOU ARE DONE WHEN
+[ ] ?q=fort shows only places with fort
+[ ] Search and page number work together
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a dropdown to sort places by ticket price.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 16: Search, filters and pagination"

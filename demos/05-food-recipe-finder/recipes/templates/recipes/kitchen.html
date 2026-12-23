@@ -1,0 +1,23 @@
+{% extends "recipes/base.html" %}
+
+{% block title %}My kitchen | Recipe Finder{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <h1 class="h3">My kitchen</h1>
+    <form method="post" class="card card-body">
+      {% csrf_token %}
+      {% include "recipes/_fields.html" %}
+      <button class="btn btn-brand" type="submit">Save</button>
+    </form>
+  </div>
+  <div class="col-lg-5">
+    <div class="alert alert-warning mt-lg-5">
+      <h2 class="h6">Food safety</h2>
+      <p class="mb-0">This app can miss an allergen. Always read the label on the packet.
+        With a serious allergy, follow your doctor's advice, not this app.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

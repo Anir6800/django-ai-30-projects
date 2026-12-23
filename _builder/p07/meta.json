@@ -1,0 +1,10 @@
+{
+ "name": "Fake Product Review Detector",
+ "folder": "07-fake-review-detector",
+ "parts": 20,
+ "tagline": "Find suspicious signs in product reviews and explain every reason",
+ "app": "reviews",
+ "seed_line": "10 reviews",
+ "shell_code": "Review.objects.create(product=\"ZenBeat Earbuds\", text=\"Clear sound.\", rating=4)",
+ "vercel": "django-ai-07-fake-review-detector"
+}

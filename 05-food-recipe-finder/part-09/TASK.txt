@@ -1,0 +1,24 @@
+============================================================
+AI FOOD RECIPE FINDER
+DAY 9 OF 20: EDIT, DELETE AND VALIDATION
+============================================================
+
+GOAL
+Complete the CRUD features and check that every recipe has a real ingredient list.
+
+YOUR TASK
+1. Add an edit page for recipes.
+2. Add a delete page that asks for confirmation.
+3. Do not accept recipes with fewer than 2 ingredients.
+4. Show a success message after each action.
+
+YOU ARE DONE WHEN
+[ ] You can add, edit and delete a recipe
+[ ] A recipe with one ingredient is refused with a clear message
+
+EXTRA CHALLENGE (OPTIONAL)
+Do not allow a recipe title that has only numbers.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 9: Edit, delete and validation"

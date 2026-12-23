@@ -1,0 +1,15 @@
+{% extends "interview/base.html" %}
+
+{% block title %}Result | Mock Interview Room{% endblock %}
+
+{% block content %}
+<h1 class="h3">{{ interview }}</h1>
+{% for answer in answers %}
+<div class="card card-body mb-3">
+  <h2 class="h6">{{ answer }}</h2>
+  <p class="mb-0">{{ answer.text|default:"Skipped" }}</p>
+  {% if answer.by_voice %}<small class="text-secondary">Answered by voice</small>{% endif %}
+</div>
+{% endfor %}
+<a class="btn btn-brand" href="{% url 'interview_start' %}">Start a new interview</a>
+{% endblock %}

@@ -1,0 +1,24 @@
+============================================================
+AI TRAVEL DAY PLANNER
+DAY 5 OF 20: MODELS AND MIGRATIONS
+============================================================
+
+GOAL
+Create a database table for places, with their position, ticket price and opening hours.
+
+YOUR TASK
+1. Create a list of interests with TextChoices.
+2. Create a Place model with name, city, position, ticket, visit time and opening hours.
+3. Make and apply the migrations.
+4. Add three places of your own city using the Django shell.
+
+YOU ARE DONE WHEN
+[ ] The migration file exists
+[ ] Place.objects.count() returns 3
+
+EXTRA CHALLENGE (OPTIONAL)
+In the shell, find all free places with Place.objects.filter(ticket=0).
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 5: Models and migrations"

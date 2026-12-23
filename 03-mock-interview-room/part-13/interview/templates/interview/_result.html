@@ -1,0 +1,29 @@
+<div class="card card-body mb-3">
+  <div class="d-flex justify-content-between">
+    <span class="fw-semibold">Interview score</span>
+    <span class="fs-4 fw-bold">{{ result.score }}%</span>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Interview score"
+       aria-valuenow="{{ result.score }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: {{ result.score }}%; background: var(--brand)"></div>
+  </div>
+  <p class="small text-secondary mt-2 mb-0">
+    Each answer: 70 marks for key points, 20 for length, 10 for few filler words.
+  </p>
+</div>
+{% for answer in answers %}
+<div class="card card-body mb-3">
+  <div class="d-flex justify-content-between gap-3">
+    <h2 class="h6">{{ forloop.counter }}. {{ answer.question_text }}</h2>
+    <strong>{{ answer.score }}%</strong>
+  </div>
+  <p>{{ answer.text|default:"Skipped" }}</p>
+  <p class="mb-1">Found:
+    {% for p in answer.found %}<span class="badge text-bg-success me-1">{{ p }}</span>{% empty %}none{% endfor %}</p>
+  <p class="mb-1">Missed:
+    {% for p in answer.missed %}<span class="badge text-bg-danger me-1">{{ p }}</span>{% empty %}none{% endfor %}</p>
+  <small class="text-secondary">
+    {{ answer.words }} words | {{ answer.fillers }} filler words | {% if answer.by_voice %}Voice{% else %}Typed{% endif %}
+  </small>
+</div>
+{% endfor %}

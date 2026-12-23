@@ -1,0 +1,12 @@
+{% extends "interview/base.html" %}
+
+{% block title %}Result | Mock Interview Room{% endblock %}
+
+{% block content %}
+<a href="{% url 'interview_list' %}">Back to history</a>
+<h1 class="h3 mt-3">{{ interview }}</h1>
+<p class="text-secondary">{{ interview.finished_at|date:"d M Y, h:i A" }}</p>
+{% include "interview/_result.html" %}
+<a class="btn btn-brand" href="{% url 'interview_start' %}">Start a new interview</a>
+<a class="btn btn-outline-danger" href="{% url 'interview_delete' interview.pk %}">Delete</a>
+{% endblock %}

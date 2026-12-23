@@ -1,0 +1,25 @@
+============================================================
+AI FOOD RECIPE FINDER
+DAY 14 OF 20: CONNECT THE GEMINI AI
+============================================================
+
+GOAL
+Ask Gemini for a new recipe idea, check it with our own rules, and use a demo idea when there is no key.
+
+YOUR TASK
+1. Create a .env file and read it in settings.
+2. Ask Gemini for one recipe as JSON.
+3. Check the answer against the diet and allergies.
+4. Write a demo idea and show which one was used.
+
+YOU ARE DONE WHEN
+[ ] The page works without a key
+[ ] .env is listed in .gitignore
+[ ] An idea with a forbidden food is never shown
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a Save button that copies the idea into the user's own recipes.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Connect the Gemini AI"

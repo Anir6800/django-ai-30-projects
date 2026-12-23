@@ -1,0 +1,41 @@
+{% if result.not_known %}
+  <div class="alert alert-warning">We do not know these words: {{ result.not_known|join:", " }}. Check the spelling.</div>
+{% endif %}
+{% for item in result.results %}
+<div class="card card-body mb-2 py-2">
+  <div class="d-flex justify-content-between align-items-center">
+    <a class="fw-semibold" href="{% url 'recipe_detail' item.id %}">{{ item.title }}</a>
+    <span><small class="text-secondary me-2">{{ item.minutes }} min</small><strong class="score">{{ item.score }}%</strong></span>
+  </div>
+  <div class="progress my-1" style="height: 6px" role="progressbar" aria-label="Match"
+       aria-valuenow="{{ item.score }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: {{ item.score }}%; background: var(--brand)"></div>
+  </div>
+  <div>
+    {% for name in item.have %}<span class="badge text-bg-success me-1">{{ name }}</span>{% endfor %}
+    {% for name in item.missing %}<span class="badge text-bg-light border me-1">buy {{ name }}</span>{% endfor %}
+  </div>
+</div>
+{% empty %}
+<div class="alert alert-info">No recipe matches yet. Try more ingredients or a longer cooking time.</div>
+{% endfor %}
+<p class="text-secondary small mt-3">
+  Hidden for you: {{ result.hidden.diet }} by diet, {{ result.hidden.allergy }} by allergy,
+  {{ result.hidden.unknown }} that we could not check. Always read food labels.
+</p>
+<div class="card card-body mt-3">
+  <h2 class="h6">
+    New idea: {{ result.idea.title }}
+    <span class="badge text-bg-light border">
+      {% if result.idea_source == "gemini" %}Written by Gemini AI{% else %}Demo mode{% endif %}
+    </span>
+  </h2>
+  {% if result.idea.steps %}
+  <p class="mb-2">About {{ result.idea.minutes }} minutes. Uses: {{ result.idea.ingredients|join:", " }}</p>
+  <ol>{% for step in result.idea.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+  {% endif %}
+  <p class="small text-danger mb-0">
+    {% if result.idea_source == "gemini" %}AI can make mistakes.{% else %}This is a fixed text pattern, not a tested recipe.{% endif %}
+    Check every ingredient yourself if you have a food allergy.
+  </p>
+</div>

@@ -1,0 +1,25 @@
+{% extends "interview/base.html" %}
+
+{% block title %}History | Mock Interview Room{% endblock %}
+
+{% block content %}
+<h1 class="h3">My interviews</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Role</th><th>Score</th><th></th></tr></thead>
+    <tbody>
+      {% for interview in page %}
+      <tr>
+        <td>{{ interview.created_at|date:"d M Y" }}</td>
+        <td>{{ interview.role }}</td>
+        <td><strong>{% if interview.finished_at %}{{ interview.score }}%{% else %}Not finished{% endif %}</strong></td>
+        <td><a href="{% url 'interview_detail' interview.pk %}">{% if interview.finished_at %}Open{% else %}Continue{% endif %}</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">No interviews yet. <a href="{% url 'interview_start' %}">Start one</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "interview/_pagination.html" %}
+{% endblock %}

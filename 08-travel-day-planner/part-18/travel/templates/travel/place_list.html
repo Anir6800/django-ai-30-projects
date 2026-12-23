@@ -1,0 +1,51 @@
+{% extends "travel/base.html" %}
+
+{% block title %}Places to visit | Day Planner{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Places to visit</h1>
+  <a class="btn btn-brand" href="{% url 'place_create' %}">Add a place</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-6">
+    <input class="form-control" type="search" name="q" value="{{ query }}"
+           placeholder="Search by name, city or word" aria-label="Search places">
+  </div>
+  <div class="col-md-4">
+    <select class="form-select" name="interest" aria-label="Interest">
+      <option value="">All interests</option>
+      {% for value, label in interests %}
+      <option value="{{ value }}" {% if value == interest %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-brand w-100" type="submit">Search</button></div>
+</form>
+
+<div class="row g-3">
+  {% for place in page %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge {% if place.owner %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end">
+          {% if place.owner %}My place{% else %}Sample{% endif %}
+        </span>
+        <h2 class="h5 mb-1">{{ place.name }}</h2>
+        <p class="text-secondary">{{ place.city }}: {{ place.get_interest_display }}</p>
+        <p>{{ place.about|truncatewords:14 }}</p>
+        <p class="small mb-2">
+          {% if place.ticket %}Rs {{ place.ticket }}{% else %}Free{% endif %},
+          {{ place.visit_minutes }} minutes
+        </p>
+        <a href="{% url 'place_detail' place.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No places found.</p>
+  {% endfor %}
+</div>
+{% include "travel/_pagination.html" %}
+{% endblock %}

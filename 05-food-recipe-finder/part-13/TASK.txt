@@ -1,0 +1,24 @@
+============================================================
+AI FOOD RECIPE FINDER
+DAY 13 OF 20: MAIN LOGIC: MATCH FOOD WITH RECIPES
+============================================================
+
+GOAL
+Compare the food at home with every recipe, hide unsafe recipes and show the best matches first.
+
+YOUR TASK
+1. Split the typed text into clean ingredient names.
+2. Hide recipes that break the user's diet or allergies.
+3. Calculate the match percentage and the missing food.
+4. Sort by best match and show the list.
+
+YOU ARE DONE WHEN
+[ ] dahi matches a recipe with yogurt
+[ ] With a dairy allergy, Paneer Bhurji is not in the results
+
+EXTRA CHALLENGE (OPTIONAL)
+Show only recipes that need at most two more ingredients.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: match food with recipes"

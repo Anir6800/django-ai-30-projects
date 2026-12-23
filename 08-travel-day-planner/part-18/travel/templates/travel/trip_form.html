@@ -1,0 +1,35 @@
+{% extends "travel/base.html" %}
+
+{% block title %}Plan a trip | Day Planner{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Plan a day in {{ city }}</h1>
+  <form method="get" class="d-flex gap-2">
+    <select class="form-select" name="city" aria-label="City">
+      {% for name in cities %}
+      <option {% if name == city %}selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-outline-secondary" type="submit">Change</button>
+  </form>
+</div>
+<div class="row g-4">
+  <div class="col-lg-7 order-lg-2">
+    {% include "travel/_map.html" %}
+    <p class="small text-secondary mt-2">Click the map to choose where your day starts.</p>
+    <ol class="small two-columns">
+      {% for place in places %}
+      <li><a href="{% url 'place_detail' place.pk %}">{{ place.name }}</a> ({{ place.get_interest_display }})</li>
+      {% endfor %}
+    </ol>
+  </div>
+  <div class="col-lg-5 order-lg-1">
+    <form method="post" class="card card-body" id="trip-form">
+      {% csrf_token %}
+      {% include "travel/_fields.html" %}
+      <button class="btn btn-brand" type="submit">Save trip</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "lostfound/base.html" %}
+
+{% block title %}Suggested details | Lost-and-Found{% endblock %}
+
+{% block content %}
+<h1 class="h3">Suggested details
+  <span class="badge text-bg-light border fs-6">
+    {% if source == "gemini" %}Written by Gemini AI{% else %}Demo mode{% endif %}
+  </span>
+</h1>
+<p class="text-secondary">
+  {% if source == "gemini" %}AI can make mistakes.{% else %}Only the colour was read from the photo.{% endif %}
+  Check every field, correct it and save.
+</p>
+<div class="row g-4">
+  <div class="col-md-4">{% include "lostfound/_photo.html" %}</div>
+  <div class="col-md-8">
+    <form method="post" enctype="multipart/form-data" class="card card-body"
+          action="{% url 'item_update' item.pk %}">
+      {% csrf_token %}
+      {% include "lostfound/_fields.html" %}
+      <button class="btn btn-brand" type="submit">Save these details</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

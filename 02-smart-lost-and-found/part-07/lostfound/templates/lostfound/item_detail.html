@@ -1,0 +1,18 @@
+{% extends "lostfound/base.html" %}
+
+{% block title %}{{ item.title }} | Lost-and-Found{% endblock %}
+
+{% block content %}
+<a href="{% url 'item_list' %}">Back to items</a>
+<div class="card mt-3">
+  <div class="card-body">
+    {% include "lostfound/_kind.html" %}
+    <h1 class="h3 mt-2">{{ item.title }}</h1>
+    <p class="text-secondary">
+      {{ item.get_category_display }} | {{ item.get_colour_display }} |
+      {{ item.place }}, {{ item.place.area }} | {{ item.date|date:"d M Y" }}
+    </p>
+    {{ item.description|linebreaks }}
+  </div>
+</div>
+{% endblock %}

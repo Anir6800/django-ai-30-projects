@@ -1,0 +1,10 @@
+{
+ "name": "AI Mock Interview Room",
+ "folder": "03-mock-interview-room",
+ "parts": 20,
+ "tagline": "Practise interview answers by voice or typing and see what to improve",
+ "app": "interview",
+ "seed_line": "4 roles, 32 questions",
+ "shell_code": "Role.objects.create(name=\"Python Developer\")",
+ "vercel": "django-ai-03-mock-interview-room"
+}

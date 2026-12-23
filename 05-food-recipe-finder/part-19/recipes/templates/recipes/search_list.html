@@ -1,0 +1,34 @@
+{% extends "recipes/base.html" %}
+
+{% block title %}History | Recipe Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">My history</h1>
+<form class="d-flex gap-2 mb-3" method="get">
+  <select class="form-select w-auto" name="level" aria-label="Match filter">
+    <option value="">All matches</option>
+    <option value="high" {% if level == "high" %}selected{% endif %}>50% and above</option>
+    <option value="low" {% if level == "low" %}selected{% endif %}>Below 50%</option>
+  </select>
+  <button class="btn btn-brand" type="submit">Filter</button>
+</form>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Ingredients</th><th>Best recipe</th><th>Match</th><th></th></tr></thead>
+    <tbody>
+      {% for search in page %}
+      <tr>
+        <td>{{ search.created_at|date:"d M Y" }}</td>
+        <td>{{ search.ingredients|truncatechars:60 }}</td>
+        <td>{{ search.results.0.title|default:"No match" }}</td>
+        <td><strong>{{ search.best_score }}%</strong></td>
+        <td><a href="{% url 'search_detail' search.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No searches found. <a href="{% url 'find' %}">Find a recipe</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "recipes/_pagination.html" %}
+{% endblock %}

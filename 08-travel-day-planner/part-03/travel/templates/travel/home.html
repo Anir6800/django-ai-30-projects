@@ -1,0 +1,11 @@
+{% extends "travel/base.html" %}
+
+{% block content %}
+<h1>Plan a full day trip in one minute</h1>
+<p class="lead">Get a day plan that fits your time and budget.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

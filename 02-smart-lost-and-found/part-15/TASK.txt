@@ -1,0 +1,25 @@
+============================================================
+SMART LOST-AND-FOUND MATCHER
+DAY 15 OF 20: CLAIMS AND PRIVATE MESSAGES
+============================================================
+
+GOAL
+Let a user claim an item, talk with the other person and see the contact only after the claim is accepted.
+
+YOUR TASK
+1. Create a Claim model with a status.
+2. Let a user send a claim about another user's item.
+3. Let the item's owner accept or reject it.
+4. Show the contact only after the claim is accepted.
+5. Test with two browsers or one private window.
+
+YOU ARE DONE WHEN
+[ ] The contact is hidden before Accept and visible after it
+[ ] A third user gets a 404 for the claim page
+
+EXTRA CHALLENGE (OPTIONAL)
+Send an email to the owner when a new claim arrives. Use the console email backend.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Claims and private messages"

@@ -1,0 +1,24 @@
+============================================================
+AI FOOD RECIPE FINDER
+DAY 15 OF 20: SAVE RESULTS AND SHOW HISTORY
+============================================================
+
+GOAL
+Save every search, so users can open old results and ideas again.
+
+YOUR TASK
+1. Create a FoodSearch model that stores the results.
+2. Save every search automatically.
+3. Create a history page and a result page.
+4. Allow the owner to delete a result.
+
+YOU ARE DONE WHEN
+[ ] Two searches appear in the history
+[ ] Another user cannot open your result
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a Search again button that fills the form with the old ingredients.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Save results and show history"

@@ -1,0 +1,15 @@
+{% extends "interview/base.html" %}
+
+{% block title %}Question | Mock Interview Room{% endblock %}
+
+{% block content %}
+<a href="{% url 'question_list' %}">Back to questions</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <p class="text-secondary">{{ question.role }} | {{ question.get_level_display }}</p>
+    <h1 class="h4">{{ question.text }}</h1>
+    <h2 class="h6 mt-4">Key points of a good answer</h2>
+    <p>{{ question.key_points }}</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "recipes/base.html" %}
+
+{% block title %}Find recipes | Recipe Finder{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <h1 class="h3">Find recipes</h1>
+    <form method="post" class="card card-body">
+      {% csrf_token %}
+      {% include "recipes/_fields.html" %}
+      <button class="btn btn-brand" type="submit">Find recipes</button>
+    </form>
+    <p class="mt-3">Diet: {{ profile.get_diet_display }}. Allergies: {{ profile.allergies|join:", "|default:"none" }}.
+      <a href="{% url 'kitchen' %}">Change</a></p>
+  </div>
+</div>
+{% endblock %}

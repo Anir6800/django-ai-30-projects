@@ -1,0 +1,25 @@
+{% extends "recipes/base.html" %}
+
+{% block title %}History | Recipe Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">My history</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Ingredients</th><th>Best recipe</th><th>Match</th><th></th></tr></thead>
+    <tbody>
+      {% for search in searches %}
+      <tr>
+        <td>{{ search.created_at|date:"d M Y" }}</td>
+        <td>{{ search.ingredients|truncatechars:60 }}</td>
+        <td>{{ search.results.0.title|default:"No match" }}</td>
+        <td><strong>{{ search.best_score }}%</strong></td>
+        <td><a href="{% url 'search_detail' search.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No searches yet. <a href="{% url 'find' %}">Find a recipe</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

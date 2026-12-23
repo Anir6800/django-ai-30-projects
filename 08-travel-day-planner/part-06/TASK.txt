@@ -1,0 +1,24 @@
+============================================================
+AI TRAVEL DAY PLANNER
+DAY 6 OF 20: ADMIN PANEL AND SAMPLE DATA
+============================================================
+
+GOAL
+Manage the places in Django's admin panel and add 24 sample places with one command.
+
+YOUR TASK
+1. Register Place in the admin.
+2. Create a superuser and log in.
+3. Write a seed_demo command that adds sample places.
+4. Add one more place from the admin panel.
+
+YOU ARE DONE WHEN
+[ ] You can filter places by city in the admin
+[ ] Running seed_demo twice does not create duplicates
+
+EXTRA CHALLENGE (OPTIONAL)
+Add 5 places of your own city to the sample data.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 6: Admin panel and sample data"

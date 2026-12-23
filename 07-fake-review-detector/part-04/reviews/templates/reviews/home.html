@@ -1,0 +1,23 @@
+{% extends "reviews/base.html" %}
+
+{% block content %}
+<section class="hero mb-4">
+  <h1 class="display-6 fw-bold">Spot suspicious product reviews</h1>
+  <p class="lead">Check a review for warning signs, such as copied text or too many sales words, and see every reason.</p>
+  <a class="btn btn-brand btn-lg" href="{% url 'about' %}">How it works</a>
+</section>
+
+<div class="row g-3">
+  {% for step in steps %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="step-number mb-3">{{ forloop.counter }}</div>
+        <h2 class="h5">{{ step.title }}</h2>
+        <p class="mb-0 text-secondary">{{ step.text }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

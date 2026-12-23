@@ -1,0 +1,2 @@
+# Needed only for "python manage.py train_model". The website itself does not need it.
+scikit-learn>=1.5

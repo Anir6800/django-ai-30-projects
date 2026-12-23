@@ -1,0 +1,31 @@
+{% extends "lostfound/base.html" %}
+
+{% block title %}Items | Lost-and-Found{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Lost and found items</h1>
+  <a class="btn btn-brand" href="{% url 'item_create' %}">Report item</a>
+</div>
+
+<div class="row g-3">
+  {% for item in items %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100 overflow-hidden">
+      {% include "lostfound/_photo.html" %}
+      <div class="card-body">
+        {% include "lostfound/_kind.html" %}
+        {% if item.owner and item.owner == user %}<span class="badge text-bg-primary">My item</span>{% endif %}
+        {% if not item.owner %}<span class="badge text-bg-secondary">Sample</span>{% endif %}
+        <h2 class="h5 mt-2 mb-1">{{ item.title }}</h2>
+        <p class="text-secondary mb-2">{{ item.place }} | {{ item.date|date:"d M Y" }}</p>
+        <p>{{ item.description|truncatewords:12 }}</p>
+        <a href="{% url 'item_detail' item.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No items found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

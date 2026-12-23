@@ -1,0 +1,40 @@
+{% extends "lostfound/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Lost-and-Found{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-3"><div class="card card-body h-100">
+    <span class="text-secondary">Still lost</span><strong class="fs-2">{{ stats.lost }}</strong></div></div>
+  <div class="col-6 col-md-3"><div class="card card-body h-100">
+    <span class="text-secondary">Found, waiting for owner</span><strong class="fs-2">{{ stats.found }}</strong></div></div>
+  <div class="col-6 col-md-3"><div class="card card-body h-100">
+    <span class="text-secondary">Returned</span><strong class="fs-2">{{ stats.returned }}</strong></div></div>
+  <div class="col-6 col-md-3"><div class="card card-body h-100">
+    <span class="text-secondary">Claims to answer</span><strong class="fs-2">{{ stats.claims }}</strong></div></div>
+</div>
+
+{% if stats.lost or stats.found %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Places with the most open reports</h2>
+    <div class="chart-box"><canvas id="place-chart" role="img" aria-label="Bar chart of places"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Open reports by category</h2>
+    <div class="chart-box"><canvas id="category-chart" role="img" aria-label="Bar chart of categories"></canvas></div>
+  </div></div>
+</div>
+{{ stats.place_chart|json_script:"place-data" }}
+{{ stats.category_chart|json_script:"category-data" }}
+{% else %}
+<p>No open items. <a href="{% url 'item_create' %}">Report the first one</a>.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'lostfound/dashboard.js' %}"></script>
+{% endblock %}

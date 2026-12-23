@@ -1,0 +1,24 @@
+============================================================
+AI FOOD RECIPE FINDER
+DAY 8 OF 20: FORMS: ADD A RECIPE
+============================================================
+
+GOAL
+Let visitors add a recipe with a safe, checked form.
+
+YOUR TASK
+1. Create a ModelForm for Recipe.
+2. Write a view that shows the form and saves it.
+3. Redirect to the new recipe after saving.
+4. Show errors beside each field.
+
+YOU ARE DONE WHEN
+[ ] A new recipe appears in the list
+[ ] Refreshing the page does not add the recipe twice
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a photo link field and show the picture on the recipe page.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 8: Forms: add a recipe"

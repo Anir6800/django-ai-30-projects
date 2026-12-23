@@ -1,0 +1,26 @@
+{% extends "travel/base.html" %}
+
+{% block title %}My plans | Day Planner{% endblock %}
+
+{% block content %}
+<h1 class="h3">My plans</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Trip date</th><th>City</th><th>Stops</th><th>Cost</th><th>Distance</th><th></th></tr></thead>
+    <tbody>
+      {% for plan in plans %}
+      <tr>
+        <td>{{ plan.trip.date|date:"d M Y" }}</td>
+        <td>{{ plan.trip.city }}</td>
+        <td>{{ plan.stops|length }}</td>
+        <td>Rs {{ plan.total_cost }}</td>
+        <td>{{ plan.total_km }} km</td>
+        <td><a href="{% url 'plan_detail' plan.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">No plans yet. <a href="{% url 'trip_create' %}">Plan a trip</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

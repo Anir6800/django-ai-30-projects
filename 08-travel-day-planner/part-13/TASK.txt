@@ -1,0 +1,24 @@
+============================================================
+AI TRAVEL DAY PLANNER
+DAY 13 OF 20: MAIN LOGIC: BUILD THE DAY PLAN
+============================================================
+
+GOAL
+Plan a good order of places in plain Python, within the time, budget and opening hours.
+
+YOUR TASK
+1. Write a function for the distance between two points.
+2. Write a function that checks closing time, end time and money.
+3. Repeat: choose the place you can enter first.
+4. Show the stops, the total cost and the skipped places.
+
+YOU ARE DONE WHEN
+[ ] The total cost is never more than the budget
+[ ] The plan changes when you change the end time
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a 45-minute lunch break after 1 PM.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: build the day plan"

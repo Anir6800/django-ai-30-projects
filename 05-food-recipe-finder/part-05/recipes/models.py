@@ -1,0 +1,43 @@
+from django.db import models
+
+DIETS = [
+    ("vegan", "Vegan"),
+    ("veg", "Vegetarian"),
+    ("egg", "Vegetarian with egg"),
+    ("nonveg", "Non-vegetarian"),
+]
+
+
+class Ingredient(models.Model):
+    name = models.CharField(max_length=60, unique=True)
+    aliases = models.CharField(
+        max_length=200, blank=True,
+        help_text="Other names, separated by commas. Example: curd, dahi",
+    )
+    category = models.CharField(max_length=30, blank=True)
+    diet = models.CharField(max_length=10, choices=DIETS, default="vegan")
+    allergens = models.CharField(
+        max_length=100, blank=True, help_text="Example: gluten, soy",
+    )
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+
+class Recipe(models.Model):
+    title = models.CharField(max_length=120)
+    diet = models.CharField(max_length=10, choices=DIETS, default="veg")
+    minutes = models.PositiveSmallIntegerField(default=30)
+    servings = models.PositiveSmallIntegerField(default=2)
+    ingredients = models.TextField(help_text="One per line. Example: rice - 1 cup")
+    steps = models.TextField(help_text="One step per line")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["title", "id"]
+
+    def __str__(self):
+        return self.title

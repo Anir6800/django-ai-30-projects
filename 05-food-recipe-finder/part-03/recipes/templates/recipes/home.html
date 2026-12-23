@@ -1,0 +1,11 @@
+{% extends "recipes/base.html" %}
+
+{% block content %}
+<h1>Cook with the food you already have</h1>
+<p class="lead">Type your ingredients and get matching recipes.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

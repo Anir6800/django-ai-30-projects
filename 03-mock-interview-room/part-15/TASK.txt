@@ -1,0 +1,24 @@
+============================================================
+AI MOCK INTERVIEW ROOM
+DAY 15 OF 20: SAVE RESULTS AND SHOW HISTORY
+============================================================
+
+GOAL
+Save every interview with its marks, so students can open old results and see their progress.
+
+YOUR TASK
+1. Save the score and points of every answer.
+2. Save the feedback and the finish time.
+3. Create a history page with Open and Continue.
+4. Allow the owner to delete an interview.
+
+YOU ARE DONE WHEN
+[ ] Two interviews appear in the history
+[ ] Another user cannot open your result
+
+EXTRA CHALLENGE (OPTIONAL)
+Show the change in score compared with the previous interview for the same role.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Save results and show history"

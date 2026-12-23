@@ -1,0 +1,24 @@
+============================================================
+AI TRAVEL DAY PLANNER
+DAY 15 OF 20: SAVE PLANS AND SHOW HISTORY
+============================================================
+
+GOAL
+Save every plan, so students can open old plans and compare them.
+
+YOUR TASK
+1. Create a Plan model that stores the stops and totals.
+2. Save every plan automatically.
+3. Create a list page and a plan page.
+4. Allow the owner to delete a plan.
+
+YOU ARE DONE WHEN
+[ ] Two plans appear in My plans
+[ ] Another user cannot open your plan
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a Print button that hides the menu when printing.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Save plans and show history"

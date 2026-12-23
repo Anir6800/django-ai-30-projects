@@ -1,0 +1,24 @@
+============================================================
+SMART LOST-AND-FOUND MATCHER
+DAY 13 OF 20: MAIN LOGIC: THE MATCH SCORE
+============================================================
+
+GOAL
+Compare lost and found items with plain Python and show the best matches with reasons.
+
+YOUR TASK
+1. Write a function that compares the words of two items.
+2. Compare category, colour, place, date and photo.
+3. Join them into one score from 0 to 100.
+4. Show the five best matches with their reasons.
+
+YOU ARE DONE WHEN
+[ ] The two bottles have a high score
+[ ] The calculator is not in the results for the bottle
+
+EXTRA CHALLENGE (OPTIONAL)
+Change the weights and see how the order of the results changes.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: the match score"

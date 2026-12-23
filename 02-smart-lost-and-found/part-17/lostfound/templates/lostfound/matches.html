@@ -1,0 +1,37 @@
+{% extends "lostfound/base.html" %}
+
+{% block title %}Matches | Lost-and-Found{% endblock %}
+
+{% block content %}
+<a href="{% url 'item_detail' item.pk %}">Back to {{ item.title }}</a>
+<h1 class="h3 mt-3">Possible matches for "{{ item.title }}"</h1>
+<p class="text-secondary">The score compares both reports. It is a hint, not proof of who the owner is.</p>
+{% for match in matches %}
+<div class="card mb-3 overflow-hidden">
+  <div class="row g-0">
+    <div class="col-md-3">{% include "lostfound/_photo.html" with item=match.item %}</div>
+    <div class="col-md-9 card-body">
+      <div class="d-flex justify-content-between">
+        <h2 class="h5">{{ match.item.title }}</h2>
+        <span class="fs-4 fw-bold match-score">{{ match.score }}%</span>
+      </div>
+      <p class="text-secondary mb-2">{{ match.item.place }} | {{ match.item.date|date:"d M Y" }}</p>
+      <div class="row g-2 mb-3">
+        {% for reason in match.reasons %}
+        <div class="col-6 col-lg-2 small">
+          {{ reason.name }} {{ reason.percent }}%
+          <div class="progress" style="height: 6px" role="progressbar" aria-label="{{ reason.name }}"
+               aria-valuenow="{{ reason.percent }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: {{ reason.percent }}%; background: var(--brand)"></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <a href="{% url 'item_detail' match.item.pk %}">Open item</a>
+    </div>
+  </div>
+</div>
+{% empty %}
+<div class="alert alert-info">No good match yet. Check again tomorrow, because new items are added every day.</div>
+{% endfor %}
+{% endblock %}

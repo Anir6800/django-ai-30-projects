@@ -1,0 +1,35 @@
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card card-body h-100">
+      <p class="mb-2">
+        <strong>{{ result.stops|length }} stops</strong> | Rs {{ result.total_cost }} of Rs {{ trip.budget }}
+        | {{ result.total_km }} km
+      </p>
+      <ol class="timeline">
+        {% for stop in result.stops %}
+        <li>
+          <strong>{{ stop.enter }} to {{ stop.leave }}: {{ stop.name }}</strong>
+          <div class="small text-secondary">
+            {{ stop.km }} km, travel Rs {{ stop.fare }}, ticket Rs {{ stop.ticket }}
+            {% if stop.wait %}, wait {{ stop.wait }} minutes{% endif %}
+          </div>
+        </li>
+        {% empty %}
+        <li>No place fits. Try more time, more money or more interests.</li>
+        {% endfor %}
+      </ol>
+      {% if result.skipped %}
+      <h3 class="h6">Not in the plan</h3>
+      <ul class="small mb-0">
+        {% for place in result.skipped %}<li>{{ place.name }}: {{ place.reason }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-6">
+    {% include "travel/_map.html" %}
+    <p class="small text-secondary mt-2">
+      Lines are straight, and travel time and fare are estimates. Check timings before you go.
+    </p>
+  </div>
+</div>

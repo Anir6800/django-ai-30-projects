@@ -1,0 +1,27 @@
+<blockquote class="card card-body bg-light">
+  {{ result.review.text }}
+  <small class="text-secondary mt-1">Rating given: {{ result.review.rating }} / 5</small>
+</blockquote>
+<div class="card card-body mb-3">
+  <div class="d-flex justify-content-between">
+    <span class="fw-semibold">
+      {% if result.score >= 60 %}Many suspicious signs{% elif result.score >= 30 %}Some suspicious signs{% else %}Few suspicious signs{% endif %}
+    </span>
+    <span class="fs-4 fw-bold">{{ result.score }} / 100</span>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Suspicion score"
+       aria-valuenow="{{ result.score }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: {{ result.score }}%; background: var(--brand)"></div>
+  </div>
+  <small class="text-secondary mt-2">This is a hint, not proof. An honest review can also have these signs.</small>
+</div>
+<div class="card card-body">
+  <h3 class="h6">Why this score?</h3>
+  <ul class="mb-0">
+    {% for sign in result.signs %}
+      <li><strong>{{ sign.name }}</strong> (+{{ sign.points }}): {{ sign.reason }}</li>
+    {% empty %}
+      <li>No warning sign was found by the rules.</li>
+    {% endfor %}
+  </ul>
+</div>

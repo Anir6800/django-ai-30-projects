@@ -1,0 +1,10 @@
+{
+ "name": "Smart Lost-and-Found Matcher",
+ "folder": "02-smart-lost-and-found",
+ "parts": 20,
+ "tagline": "Match lost and found items by words, colour, place, date and photo",
+ "app": "lostfound",
+ "seed_line": "8 places, 10 items",
+ "shell_code": "Place.objects.create(name=\"Library\", area=\"Academic block\")",
+ "vercel": "django-ai-02-lost-and-found"
+}

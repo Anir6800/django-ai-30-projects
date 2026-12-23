@@ -1,0 +1,24 @@
+============================================================
+AI TRAVEL DAY PLANNER
+DAY 12 OF 20: TRIP FORM WITH A MAP
+============================================================
+
+GOAL
+Take the city, date, time, budget and interests, and let the user choose a start point on a map.
+
+YOUR TASK
+1. Create a Trip model that belongs to a user.
+2. Show the places of one city on a Leaflet map.
+3. Let the user click the map to choose a start point.
+4. Do not accept a date in the past.
+
+YOU ARE DONE WHEN
+[ ] Clicking the map changes latitude and longitude
+[ ] Another user cannot open your trip
+
+EXTRA CHALLENGE (OPTIONAL)
+Remember the last city the user planned and open it first next time.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Trip form with a map"

@@ -1,0 +1,24 @@
+============================================================
+AI MOCK INTERVIEW ROOM
+DAY 5 OF 20: MODELS AND MIGRATIONS
+============================================================
+
+GOAL
+Create database tables for job roles and interview questions using Python classes.
+
+YOUR TASK
+1. Create a Role model with a unique name.
+2. Create a Question model with role, level, text, key points and created date.
+3. Make and apply the migrations.
+4. Add three roles using the Django shell.
+
+YOU ARE DONE WHEN
+[ ] The migration file exists
+[ ] Role.objects.count() returns 3
+
+EXTRA CHALLENGE (OPTIONAL)
+In the shell, add one question to a role and print question.role.name.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 5: Models and migrations"

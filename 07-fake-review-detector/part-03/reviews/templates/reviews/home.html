@@ -1,0 +1,11 @@
+{% extends "reviews/base.html" %}
+
+{% block content %}
+<h1>Spot suspicious product reviews</h1>
+<p class="lead">Check a review and see every warning sign.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

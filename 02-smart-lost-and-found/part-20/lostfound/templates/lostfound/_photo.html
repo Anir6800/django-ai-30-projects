@@ -1,0 +1,7 @@
+{% if item.photo and user.is_authenticated %}
+  <img class="item-photo" src="{% url 'item_photo' item.pk %}" alt="Photo of {{ item.title }}">
+{% elif item.photo %}
+  <div class="item-photo no-photo">Login to see the photo</div>
+{% else %}
+  <div class="item-photo no-photo">No photo</div>
+{% endif %}

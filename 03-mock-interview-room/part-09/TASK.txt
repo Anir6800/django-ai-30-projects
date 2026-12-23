@@ -1,0 +1,24 @@
+============================================================
+AI MOCK INTERVIEW ROOM
+DAY 9 OF 20: EDIT, DELETE AND VALIDATION
+============================================================
+
+GOAL
+Complete the CRUD features and make sure every question has at least two key points.
+
+YOUR TASK
+1. Add an edit page for questions.
+2. Add a delete page that asks for confirmation.
+3. Do not accept fewer than 2 key points.
+4. Show a success message after each action.
+
+YOU ARE DONE WHEN
+[ ] You can add, edit and delete a question
+[ ] A question with one key point is refused with a clear message
+
+EXTRA CHALLENGE (OPTIONAL)
+Do not allow a question that has fewer than 10 letters.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 9: Edit, delete and validation"

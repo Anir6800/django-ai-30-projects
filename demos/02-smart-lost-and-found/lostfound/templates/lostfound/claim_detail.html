@@ -1,0 +1,44 @@
+{% extends "lostfound/base.html" %}
+
+{% block title %}Claim | Lost-and-Found{% endblock %}
+
+{% block content %}
+<a href="{% url 'claim_list' %}">Back to my claims</a>
+<div class="row g-4 mt-1">
+  <div class="col-lg-5">
+    <div class="card overflow-hidden">
+      {% include "lostfound/_photo.html" %}
+      <div class="card-body">
+        <h1 class="h4"><a href="{% url 'item_detail' item.pk %}">{{ item }}</a></h1>
+        <p>{% include "lostfound/_status.html" %}
+          {% if claim.score %}Match score: <strong>{{ claim.score }}%</strong>{% endif %}</p>
+        <p class="mb-0"><strong>Contact:</strong>
+          {% if show_contact %}{{ item.contact|default:"Not given" }}{% else %}Hidden until the claim is accepted{% endif %}</p>
+      </div>
+    </div>
+    {% if item.owner == user and claim.status == "pending" %}
+    <form method="post" action="{% url 'claim_answer' claim.pk %}" class="mt-3">
+      {% csrf_token %}
+      <button class="btn btn-success" name="answer" value="accept">Accept</button>
+      <button class="btn btn-outline-danger" name="answer" value="reject">Reject</button>
+      <div class="form-text">If you accept, {{ claim.claimant.username }} can see your contact details.</div>
+    </form>
+    {% endif %}
+  </div>
+  <div class="col-lg-7">
+    <h2 class="h5">Messages</h2>
+    <div class="card card-body mb-3">
+      <p><strong>{{ claim.claimant.username }}:</strong> {{ claim.message }}</p>
+      {% for message in claim.messages.all %}
+      <p><strong>{{ message.sender.username }}:</strong> {{ message.text }}</p>
+      {% endfor %}
+    </div>
+    <form method="post" class="card card-body">
+      {% csrf_token %}
+      {% include "lostfound/_fields.html" %}
+      <button class="btn btn-brand" type="submit">Send message</button>
+    </form>
+    <p class="text-secondary small mt-2">Meet in a public place on campus and check the item together.</p>
+  </div>
+</div>
+{% endblock %}

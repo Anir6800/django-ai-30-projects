@@ -1,0 +1,14 @@
+{% extends "travel/base.html" %}
+
+{% block title %}{{ trip }} | Day Planner{% endblock %}
+
+{% block content %}
+<a href="{% url 'plan_list' %}">Back to my plans</a>
+<h1 class="h3 mt-2">{{ trip }}</h1>
+<p class="text-secondary">
+  {{ trip.start_time|time:"h:i A" }} to {{ trip.end_time|time:"h:i A" }}
+  | <a href="{% url 'trip_detail' trip.pk %}">Trip details</a>
+</p>
+{% include "travel/_plan.html" %}
+<a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'plan_delete' result.pk %}">Delete plan</a>
+{% endblock %}

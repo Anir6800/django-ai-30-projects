@@ -1,0 +1,24 @@
+============================================================
+AI FOOD RECIPE FINDER
+DAY 16 OF 20: SEARCH, FILTERS AND PAGINATION
+============================================================
+
+GOAL
+Help users find a recipe quickly by word, diet and cooking time.
+
+YOUR TASK
+1. Add a search box to the recipes page.
+2. Add filters for diet and cooking time.
+3. Show 6 recipes on each page.
+4. Add a match filter to the history page.
+
+YOU ARE DONE WHEN
+[ ] ?q=paneer shows only recipes with paneer
+[ ] Search, filters and page number work together
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a dropdown to sort recipes by title or by cooking time.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 16: Search, filters and pagination"

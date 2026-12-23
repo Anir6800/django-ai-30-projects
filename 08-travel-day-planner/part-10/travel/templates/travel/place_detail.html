@@ -1,0 +1,24 @@
+{% extends "travel/base.html" %}
+
+{% block title %}{{ place }} | Day Planner{% endblock %}
+
+{% block content %}
+<a href="{% url 'place_list' %}">Back to the list</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ place.name }}</h1>
+    <p class="text-secondary">{{ place.city }} | {{ place.get_interest_display }}</p>
+    {{ place.about|linebreaks }}
+    <ul>
+      <li>Ticket: {% if place.ticket %}Rs {{ place.ticket }}{% else %}Free{% endif %}</li>
+      <li>Open: {{ place.opens|time:"h:i A" }} to {{ place.closes|time:"h:i A" }}</li>
+      <li>Usual visit: {{ place.visit_minutes }} minutes</li>
+    </ul>
+    <p class="small text-secondary">Prices and timings are approximate. Check them before you travel.</p>
+    {% if user.is_authenticated %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'place_update' place.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'place_delete' place.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

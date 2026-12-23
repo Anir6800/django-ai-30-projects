@@ -1,0 +1,24 @@
+============================================================
+SMART LOST-AND-FOUND MATCHER
+DAY 17 OF 20: DASHBOARD AND CHARTS
+============================================================
+
+GOAL
+Show what is happening on campus with four numbers and two charts.
+
+YOUR TASK
+1. Show the number of lost, found and returned items.
+2. Draw a bar chart of the places with the most reports.
+3. Draw a bar chart of the categories.
+4. Show a friendly message when there is no data.
+
+YOU ARE DONE WHEN
+[ ] Both charts are visible with the sample data
+[ ] Marking an item as returned changes the numbers
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a chart that shows how many items were reported in each of the last 7 days.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 17: Dashboard and charts"

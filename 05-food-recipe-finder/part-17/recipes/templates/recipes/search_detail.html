@@ -1,0 +1,15 @@
+{% extends "recipes/base.html" %}
+
+{% block title %}Result | Recipe Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'search_list' %}">Back to history</a>
+<h1 class="h3 mt-3">Recipes for: {{ result.ingredients }}</h1>
+<p class="text-secondary">
+  {{ result.created_at|date:"d M Y, h:i A" }} | Diet: {{ result.get_diet_display }} |
+  Allergies: {{ result.allergies|join:", "|default:"none" }}
+</p>
+{% include "recipes/_result.html" %}
+<a class="btn btn-brand btn-sm mt-3" href="{% url 'find' %}">New search</a>
+<a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'search_delete' result.pk %}">Delete</a>
+{% endblock %}

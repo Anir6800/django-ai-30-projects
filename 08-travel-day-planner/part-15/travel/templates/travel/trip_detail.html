@@ -1,0 +1,25 @@
+{% extends "travel/base.html" %}
+
+{% block title %}{{ trip }} | Day Planner{% endblock %}
+
+{% block content %}
+<h1 class="h3">{{ trip }}</h1>
+<p class="text-secondary">
+  {{ trip.start_time|time:"h:i A" }} to {{ trip.end_time|time:"h:i A" }} | Budget Rs {{ trip.budget }}
+</p>
+<form method="post" class="mb-3">
+  {% csrf_token %}
+  <button class="btn btn-brand" type="submit">Make my plan</button>
+</form>
+<div class="card card-body mt-3">
+  <h2 class="h5">Places that match your interests</h2>
+  <ul class="mb-0">
+    {% for place in places %}
+    <li>{{ place.name }} ({{ place.get_interest_display }})</li>
+    {% empty %}
+    <li>No place matches. Choose more interests.</li>
+    {% endfor %}
+  </ul>
+</div>
+<a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'trip_delete' trip.pk %}">Delete trip</a>
+{% endblock %}

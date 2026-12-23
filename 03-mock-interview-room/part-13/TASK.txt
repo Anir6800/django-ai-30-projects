@@ -1,0 +1,24 @@
+============================================================
+AI MOCK INTERVIEW ROOM
+DAY 13 OF 20: MAIN LOGIC: SCORE THE ANSWERS
+============================================================
+
+GOAL
+Mark every answer with simple Python rules and show which key points were missed.
+
+YOUR TASK
+1. Write a function that finds key points in an answer.
+2. Count words and filler words.
+3. Calculate marks out of 100.
+4. Show found points, missed points and the average score.
+
+YOU ARE DONE WHEN
+[ ] An empty answer gets 0
+[ ] An answer with all key points and 30 clear words gets 100
+
+EXTRA CHALLENGE (OPTIONAL)
+Take away marks when an answer is longer than 200 words.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: score the answers"

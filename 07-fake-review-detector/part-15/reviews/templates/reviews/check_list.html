@@ -1,0 +1,25 @@
+{% extends "reviews/base.html" %}
+
+{% block title %}History | Review Detector{% endblock %}
+
+{% block content %}
+<h1 class="h3">My history</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Review</th><th>Rating</th><th>Score</th><th></th></tr></thead>
+    <tbody>
+      {% for check in checks %}
+      <tr>
+        <td class="text-nowrap">{{ check.created_at|date:"d M Y" }}</td>
+        <td>{{ check.review.product }}: {{ check.review.text|truncatewords:8 }}</td>
+        <td>{{ check.review.rating }} / 5</td>
+        <td><strong>{{ check.score }}</strong></td>
+        <td><a href="{% url 'check_detail' check.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No results yet. <a href="{% url 'check_review' %}">Check a review</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

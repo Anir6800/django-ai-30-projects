@@ -1,0 +1,24 @@
+============================================================
+AI MOCK INTERVIEW ROOM
+DAY 6 OF 20: ADMIN PANEL AND SAMPLE DATA
+============================================================
+
+GOAL
+Manage your data in Django's admin panel and fill the database with one command.
+
+YOUR TASK
+1. Register Role and Question in the admin.
+2. Create a superuser and log in.
+3. Write a seed_demo command that adds roles and questions.
+4. Add one more question from the admin panel.
+
+YOU ARE DONE WHEN
+[ ] You can filter questions by role in the admin
+[ ] Running seed_demo twice does not create duplicates
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a new role from your own field with 5 questions.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 6: Admin panel and sample data"

@@ -1,0 +1,18 @@
+{% extends "reviews/base.html" %}
+
+{% block title %}Review | Review Detector{% endblock %}
+
+{% block content %}
+<a href="{% url 'review_list' %}">Back to reviews</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ review.product }}</h1>
+    <p class="text-secondary">
+      Rating: {{ review.rating }} / 5 | Added {{ review.created_at|date:"d M Y" }}
+    </p>
+    {{ review.text|linebreaks }}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'review_update' review.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'review_delete' review.pk %}">Delete</a>
+  </div>
+</div>
+{% endblock %}

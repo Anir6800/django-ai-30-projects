@@ -1,0 +1,11 @@
+{% extends "lostfound/base.html" %}
+
+{% block content %}
+<h1>Lost something? Find it faster</h1>
+<p class="lead">Report a lost or found item and see possible matches.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

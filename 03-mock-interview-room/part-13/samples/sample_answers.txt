@@ -1,0 +1,8 @@
+What is the difference between a list and a tuple? :: A list is mutable, so we can add or remove items after we make it. A tuple is immutable. A list uses square brackets and a tuple uses round brackets. I use a tuple for fixed data such as days of the week.
+What is a dictionary in Python and when do you use it? :: A dictionary stores data as a key and a value. I basically use it for student marks, where the roll number is the key and the marks are the value. Finding one item is very fast.
+What is a function and why do we use functions? :: A function is a small block of code with a name. We write it once with def and use it again many times. It can take an argument and return an answer.
+Explain exception handling in Python. :: We put risky code inside try. If an error happens, the except block runs, so the program does not stop. I used it in my calculator project to handle division by zero.
+What is a Django model? :: A Django model is a Python class that becomes a table in the database. Each field becomes one column. After changing it we run makemigrations and migrate.
+What is a virtual environment and why is it useful? :: Um, it is a private box for the packages of one project. It keeps projects separate, so one project can use an old version and another can use a new version.
+What is a decorator in Python? :: A decorator is a function that adds extra work to another function without changing its code. In my Django project I used login_required.
+What is the difference between GET and POST requests? :: GET is used to read a page and the data is visible in the URL. POST is used to save data. In Django a POST form also needs a csrf token.

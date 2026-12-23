@@ -7,7 +7,8 @@ NAMES = ["AI Resume Skill-Gap Analyzer", "Smart Lost-and-Found Matcher", "AI Moc
 rows = []
 for i, name in enumerate(NAMES, 1):
     m = HERE / f"p{i:02d}/meta.json"
-    if not m.exists():
+    complete = m.exists() and (REPO / json.loads(m.read_text())['folder'] / 'final-presentation.pptx').exists() and (REPO / 'demos' / json.loads(m.read_text())['folder']).exists()
+    if not complete:
         rows.append(f"| {i} | {name} | Coming soon | |"); continue
     meta = json.loads(m.read_text()); rows.append(f"| {i} | [{name}]({meta['folder']}/README.md) | Ready | {('[Open demo](' + meta['demo'] + ')') if meta.get('demo') else ''} |")
     o = [f"# {name}", "", meta["tagline"] + ".", "", f"![Finished project]({'part-%02d' % meta['parts']}/screenshot.png)", "",

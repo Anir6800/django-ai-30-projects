@@ -1,0 +1,11 @@
+{% extends "reviews/base.html" %}
+
+{% block title %}Result | Review Detector{% endblock %}
+
+{% block content %}
+<a href="{% url 'check_list' %}">Back to history</a>
+<h1 class="h3 mt-3">{{ result.review.product }}</h1>
+<p class="text-secondary">Checked on {{ result.created_at|date:"d M Y, h:i A" }}</p>
+{% include "reviews/_result.html" %}
+<a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'check_delete' result.pk %}">Delete</a>
+{% endblock %}

@@ -1,0 +1,24 @@
+============================================================
+AI FOOD RECIPE FINDER
+DAY 12 OF 20: DIET AND ALLERGY SETTINGS
+============================================================
+
+GOAL
+Let each user save a diet, allergies and food that is always at home.
+
+YOUR TASK
+1. Create a FoodProfile model linked one-to-one with the user.
+2. Show diet as a list and allergies as checkboxes.
+3. Save staples such as salt, water and oil.
+4. Write a clear food safety note on the page.
+
+YOU ARE DONE WHEN
+[ ] Ticked allergies are still there after a refresh
+[ ] Another user sees their own empty settings
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a Jain food choice that hides onion, garlic and potato.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Diet and allergy settings"

@@ -1,0 +1,38 @@
+{% extends "interview/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Mock Interview Room{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Interviews</span><strong class="fs-2">{{ stats.count }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Average score</span><strong class="fs-2">{{ stats.average }}%</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Best score</span><strong class="fs-2">{{ stats.best }}%</strong></div></div>
+</div>
+
+{% if stats.count %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Score of your last 10 interviews</h2>
+    <div class="chart-box"><canvas id="line-chart" role="img" aria-label="Line chart: Score of your last 10 interviews"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Key points you miss most often</h2>
+    <div class="chart-box"><canvas id="bar-chart" role="img" aria-label="Bar chart: Key points you miss most often"></canvas></div>
+  </div></div>
+</div>
+{{ stats.line_chart|json_script:"line-data" }}
+{{ stats.bar_chart|json_script:"bar-data" }}
+{% else %}
+<p>No finished interviews yet. <a href="{% url 'interview_start' %}">Start your first interview</a>.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'interview/dashboard.js' %}"></script>
+{% endblock %}

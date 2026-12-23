@@ -1,0 +1,27 @@
+{% extends "lostfound/base.html" %}
+
+{% block title %}Claims | Lost-and-Found{% endblock %}
+
+{% block content %}
+<h1 class="h3">My claims</h1>
+<p class="text-secondary">Claims you sent, and claims that others sent about your items.</p>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Item</th><th>Sent by</th><th>Match</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for claim in claims %}
+      <tr>
+        <td>{{ claim.created_at|date:"d M Y" }}</td>
+        <td>{{ claim.item }}</td>
+        <td>{% if claim.claimant == user %}You{% else %}{{ claim.claimant.username }}{% endif %}</td>
+        <td>{% if claim.score %}<strong>{{ claim.score }}%</strong>{% else %}-{% endif %}</td>
+        <td>{% include "lostfound/_status.html" %}</td>
+        <td><a href="{% url 'claim_detail' claim.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">No claims yet. Open an item and choose Contact the owner.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

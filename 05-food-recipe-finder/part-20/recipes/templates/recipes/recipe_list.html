@@ -1,0 +1,47 @@
+{% extends "recipes/base.html" %}
+
+{% block title %}Recipes | Recipe Finder{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Recipes</h1>
+  <a class="btn btn-brand" href="{% url 'recipe_create' %}">Add recipe</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md"><input class="form-control" type="search" name="q" value="{{ query }}"
+       placeholder="Search by title or ingredient" aria-label="Search recipes"></div>
+  <div class="col-6 col-md-auto"><select class="form-select" name="diet" aria-label="Diet">
+    <option value="">All diets</option>
+    {% for value, label in diets %}
+    <option value="{{ value }}" {% if value == diet %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select></div>
+  <div class="col-6 col-md-auto"><select class="form-select" name="minutes" aria-label="Cooking time">
+    <option value="">Any time</option>
+    <option value="15" {% if minutes == "15" %}selected{% endif %}>Up to 15 minutes</option>
+    <option value="30" {% if minutes == "30" %}selected{% endif %}>Up to 30 minutes</option>
+  </select></div>
+  <div class="col-md-auto"><button class="btn btn-brand w-100" type="submit">Search</button></div>
+</form>
+
+<div class="row g-3">
+  {% for recipe in page %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge {% if recipe.owner %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end">
+          {% if recipe.owner %}My recipe{% else %}Sample{% endif %}
+        </span>
+        <h2 class="h5 mb-1">{{ recipe.title }}</h2>
+        <p class="text-secondary mb-2">{{ recipe.get_diet_display }} | {{ recipe.minutes }} minutes</p>
+        <a href="{% url 'recipe_detail' recipe.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No recipes found.</p>
+  {% endfor %}
+</div>
+{% include "recipes/_pagination.html" %}
+{% endblock %}

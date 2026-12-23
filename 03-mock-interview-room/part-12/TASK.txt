@@ -1,0 +1,25 @@
+============================================================
+AI MOCK INTERVIEW ROOM
+DAY 12 OF 20: INTERVIEW SESSION WITH VOICE ANSWERS
+============================================================
+
+GOAL
+Ask five random questions, one by one, and accept each answer by voice or typing.
+
+YOUR TASK
+1. Create Interview and Answer models.
+2. Start an interview with 5 random questions of one role.
+3. Show one question at a time and save the answer.
+4. Add a Speak button, and a clear message when it does not work.
+
+YOU ARE DONE WHEN
+[ ] An interview works from start to end by typing only
+[ ] Another user cannot open your interview
+[ ] The page tells users where their voice may go
+
+EXTRA CHALLENGE (OPTIONAL)
+Show a timer that counts how many seconds the student has used.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Interview session with voice answers"

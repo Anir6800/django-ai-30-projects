@@ -1,0 +1,24 @@
+============================================================
+SMART LOST-AND-FOUND MATCHER
+DAY 18 OF 20: BUILD A REST API
+============================================================
+
+GOAL
+Offer the same features as JSON, so a mobile app or another website can use them.
+
+YOUR TASK
+1. Install Django REST Framework.
+2. Create read-only APIs for places and items.
+3. Create an API for the matches of one item.
+4. Create an API to list and send claims.
+
+YOU ARE DONE WHEN
+[ ] /api/items/ shows JSON after login
+[ ] No contact detail is in the JSON
+
+EXTRA CHALLENGE (OPTIONAL)
+Add token login, so the API can be tested from Postman.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 18: Build a REST API"
