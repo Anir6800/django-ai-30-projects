@@ -1,6 +1,6 @@
 # Part 09: Edit, delete and validation
 
-**Project:** AI Travel Day Planner | **Day 9 of 20** | Slides: `lesson-09.pptx` | Task: `TASK.txt`
+**Project:** AI Travel Day Planner | **Day 9 of 21** | Slides: `lesson-09.pptx` | Task: `TASK.txt`
 
 ## Goal
 

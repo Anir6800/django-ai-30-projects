@@ -1,0 +1,48 @@
+{% extends "movies/base.html" %}
+
+{% block title %}Films | Movie Mood{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Films</h1>
+  <a class="btn btn-brand" href="{% url 'movie_create' %}">Add film</a>
+</div>
+<p class="text-secondary">The sample films are invented for this course.</p>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-lg"><input class="form-control" type="search" name="q" value="{{ query }}"
+       placeholder="Search by title or story" aria-label="Search films"></div>
+  {% for name, all_label, choices, chosen in filters %}
+  <div class="col-sm-4 col-lg-auto"><select class="form-select" name="{{ name }}" aria-label="{{ name|title }}">
+    <option value="">{{ all_label }}</option>
+    {% for value, label in choices %}
+    <option value="{{ value }}" {% if value == chosen %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select></div>
+  {% endfor %}
+  <div class="col-lg-auto"><button class="btn btn-brand w-100" type="submit">Search</button></div>
+</form>
+
+<div class="row g-3">
+  {% for movie in page %}
+  <div class="col-sm-6 col-lg-3">
+    <div class="card h-100 poster genre-{{ movie.get_genre_display|slugify }}">
+      <div class="card-body">
+        <span class="badge {% if movie.owner %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end">
+          {% if movie.owner %}My film{% else %}Sample{% endif %}
+        </span>
+        <h2 class="h5 mb-1">{{ movie.title }}</h2>
+        <p>
+          {{ movie.get_genre_display }} | {{ movie.get_language_display }} | {{ movie.minutes }} min
+        </p>
+        <p>{{ movie.description|truncatewords:10 }}</p>
+        <a href="{% url 'movie_detail' movie.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No films found.</p>
+  {% endfor %}
+</div>
+{% include "movies/_pagination.html" %}
+{% endblock %}

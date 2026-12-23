@@ -1,6 +1,6 @@
 ============================================================
 MOVIE MOOD RECOMMENDATION APP
-DAY 16 OF 20: SEARCH, FILTERS AND PAGINATION
+DAY 16 OF 21: SEARCH, FILTERS AND PAGINATION
 ============================================================
 
 GOAL

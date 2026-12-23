@@ -1,6 +1,6 @@
 ============================================================
 AI RESUME SKILL-GAP ANALYZER
-DAY 2 OF 20: CREATE AN APP, URLS AND VIEWS
+DAY 2 OF 21: CREATE AN APP, URLS AND VIEWS
 ============================================================
 
 GOAL

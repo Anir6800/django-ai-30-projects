@@ -1,0 +1,107 @@
+/* The app looks like an airport: a black board for the menu and tickets for everything else. */
+:root {
+  --brand: #0b5cab;
+  --brand-dark: #0a2540;
+  --soft: #e3f1fb;
+  --sun: #ffd23f;
+  --sky: #bfe0f5;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(var(--sky), #f3faff 32rem) no-repeat #f3faff;
+  color: #12263a;
+  font-family: "Barlow", sans-serif;
+  font-size: 1.05rem;
+}
+
+h1, h2, h3, h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; }
+
+/* The departure board */
+.navbar { background: #111; border-bottom: 5px solid var(--sun); font-family: "Space Mono", monospace; }
+.navbar .navbar-brand { color: var(--sun); text-transform: uppercase; }
+.navbar .navbar-brand::before { content: "\2708  "; }
+.navbar .nav-link { color: #f5f5f5; text-transform: uppercase; font-size: .85rem; }
+.navbar .nav-link:hover { background: var(--sun); color: #111; }
+
+.btn-brand { background: var(--brand); color: white; font-weight: 600; }
+.btn-brand:hover { background: var(--brand-dark); color: white; }
+
+/* A ticket: the right part (stub) has a dashed line to tear */
+.ticket { display: flex; border-radius: 1rem; background: white; box-shadow: 0 12px 30px rgb(11 60 110 / 20%); }
+.ticket-main { flex: 1; padding: 2rem; }
+.ticket-stub {
+  position: relative; width: 15rem; padding: 2rem 1.5rem; border-left: 3px dashed #9db7cc;
+  border-radius: 0 1rem 1rem 0; background: var(--brand); color: white;
+}
+/* Two half circles that look like holes in the paper */
+.ticket-stub::before, .ticket-stub::after {
+  content: ""; position: absolute; left: -.95rem; width: 1.75rem; height: 1.75rem;
+  border-radius: 50%; background: #d3eaf8;
+}
+.ticket-stub::before { top: -.9rem; }
+.ticket-stub::after { bottom: -.9rem; }
+.ticket small { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
+.ticket-stub strong, .time { font-family: "Space Mono", monospace; }
+.barcode { height: 3rem; margin-top: 1rem; background: repeating-linear-gradient(90deg, white 0 3px, transparent 3px 5px, white 5px 6px, transparent 6px 11px); }
+
+.card { border: 0; border-top: 6px solid var(--brand); border-radius: .3rem .3rem 1rem 1rem; box-shadow: 0 4px 14px rgb(11 60 110 / 12%); }
+
+@media (max-width: 767px) {
+  .ticket { flex-direction: column; }
+  .ticket-stub { width: auto; border-left: 0; border-top: 3px dashed #9db7cc; border-radius: 0 0 1rem 1rem; }
+  .ticket-stub::before, .ticket-stub::after { display: none; }
+}
+
+/* Three steps on one flight route */
+.route { display: flex; margin: 3rem 0 1rem; padding: 0; list-style: none; }
+.route li { position: relative; flex: 1; padding: 1.8rem 1rem 0; border-top: 3px dashed var(--brand); }
+.route li::before {
+  content: ""; position: absolute; top: -.85rem; left: 1rem; width: 1.5rem; height: 1.5rem;
+  border: 5px solid var(--brand); border-radius: 50%; background: white;
+}
+.route li:last-child::before { background: var(--sun); }
+@media (max-width: 767px) { .route { flex-direction: column; gap: 1.5rem; } }
+
+.map-box { height: 340px; border-radius: .75rem; border: 1px solid #cbd5e1; background: #e2e8f0; z-index: 0; }
+
+.pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: var(--brand);
+  color: white;
+  font: bold 12px/26px sans-serif;
+  text-align: center;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+}
+.pin.me { background: #0f172a; font-size: 10px; }
+.pin.soft { background: #475569; }
+
+.two-columns { columns: 2; }
+
+/* The day as a route line: one dot for each stop */
+.timeline { margin: 0; padding: 0 0 0 1.4rem; list-style: none; counter-reset: stop; }
+.timeline li { position: relative; padding: 0 0 1.3rem 1.8rem; border-left: 3px dashed var(--brand); counter-increment: stop; }
+.timeline li:last-child { border-color: transparent; padding-bottom: 0; }
+.timeline li::before {
+  content: counter(stop); position: absolute; left: -1.05rem; top: 0; width: 2rem; height: 2rem;
+  border-radius: 50%; background: var(--brand); color: white; font-weight: 600; line-height: 2rem; text-align: center;
+}
+.time { color: var(--brand); }
+
+/* AI answers: the label and the "please wait" box */
+.ai-label { font-size: .75rem; font-weight: 700; padding: .2rem .6rem; border: 1px solid currentColor; border-radius: 1rem; white-space: nowrap; }
+.ai-label.gemini::before { content: "\2726  "; }
+.wait-box {
+  position: fixed; inset: 0; z-index: 2000; display: grid; place-content: center; justify-items: center;
+  gap: 1rem; background: rgb(0 0 0 / 65%); color: white; font-size: 1.25rem; font-weight: 700;
+}
+.wait-box::before {
+  content: ""; width: 3rem; height: 3rem; border: 4px solid rgb(255 255 255 / 30%);
+  border-top-color: white; border-radius: 50%; animation: turn 1s linear infinite;
+}
+@keyframes turn { to { transform: rotate(360deg); } }
+
+.chart-box { position: relative; height: 260px; }

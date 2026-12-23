@@ -47,14 +47,14 @@ require("./shotkit")(async (t) => {
     if (part >= 15) { await plan("Mumbai", 1200); await plan("Ahmedabad", 700, "23:00"); }
     await plan("Jaipur", 1000);
     console.log("part", part, await page.locator("main strong").first().innerText(), await page.locator(".timeline").innerText());
-    if (part >= 14) await see("Demo mode");
+    if (part >= 14) await see("Demo answer");
     await page.waitForTimeout(500);
   }
   if (part === 14) await page.getByText("Travel tips").scrollIntoViewIfNeeded();
   if (part === 15) await go("/plans/");
   if (part === 16) { await go("/plans/?city=Jaipur"); await see("Jaipur"); await go("/places/?q=jaipur"); await see("Amber Fort"); }
   if (part === 17 || part === 20) { await go("/dashboard/"); await see("Average cost"); await page.waitForTimeout(1200); }
-  if (part === 18) { await go("/api/plans/"); await see("tips_source"); await go("/api/places/"); await see("HTTP 200 OK"); }
+  if (part === 18) { await go("/api/plans/"); await see("source"); await go("/api/places/"); await see("HTTP 200 OK"); }
   if (part === 20) {
     await t.extra("dashboard");
     await go("/plans/1/"); await page.waitForTimeout(500); await t.extra("result");

@@ -17,4 +17,4 @@ class TripAdmin(admin.ModelAdmin):
 
 @admin.register(Plan)
 class PlanAdmin(admin.ModelAdmin):
-    list_display = ["trip", "total_cost", "total_km", "tips_source", "created_at"]
+    list_display = ["trip", "total_cost", "total_km", "source", "created_at"]

@@ -1,6 +1,6 @@
 # Part 19: Testing and error pages
 
-**Project:** AI Travel Day Planner | **Day 19 of 20** | Slides: `lesson-19.pptx` | Task: `TASK.txt`
+**Project:** AI Travel Day Planner | **Day 19 of 21** | Slides: `lesson-19.pptx` | Task: `TASK.txt`
 
 ## Goal
 
@@ -106,7 +106,7 @@ def test_other_users_data_is_hidden(self):
 def test_plan_is_saved(self):
     response = self.client.post(reverse("trip_detail", args=[self.trip.pk]), follow=True)
     self.assertContains(response, "Old Fort")
-    self.assertContains(response, "Demo mode")
+    self.assertContains(response, "Demo answer")
     self.assertEqual(len(Plan.objects.get().stops), 1)
 ```
 

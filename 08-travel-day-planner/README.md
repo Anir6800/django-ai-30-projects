@@ -2,11 +2,11 @@
 
 Plan one day in a city that fits your time, money and interests.
 
-![Finished project](part-20/screenshot.png)
+![Finished project](part-21/screenshot.png)
 
 **Live demo:** https://django-ai-30-projects.vercel.app/08-travel-day-planner/ (login: `demo` / `demo-pass-123`)
 
-## 20-day plan
+## 21-day plan
 
 Every folder is a complete project that runs on its own.
 
@@ -25,12 +25,13 @@ Every folder is a complete project that runs on its own.
 | 11 | [Private data for each user](part-11/README.md) | [PPT](part-11/lesson-11.pptx) | [Task](part-11/TASK.txt) |
 | 12 | [Trip form with a map](part-12/README.md) | [PPT](part-12/lesson-12.pptx) | [Task](part-12/TASK.txt) |
 | 13 | [Main logic: build the day plan](part-13/README.md) | [PPT](part-13/lesson-13.pptx) | [Task](part-13/TASK.txt) |
-| 14 | [Connect the Gemini AI](part-14/README.md) | [PPT](part-14/lesson-14.pptx) | [Task](part-14/TASK.txt) |
+| 14 | [Gemini makes the day plan](part-14/README.md) | [PPT](part-14/lesson-14.pptx) | [Task](part-14/TASK.txt) |
 | 15 | [Save plans and show history](part-15/README.md) | [PPT](part-15/lesson-15.pptx) | [Task](part-15/TASK.txt) |
 | 16 | [Search, filters and pagination](part-16/README.md) | [PPT](part-16/lesson-16.pptx) | [Task](part-16/TASK.txt) |
 | 17 | [Dashboard and charts](part-17/README.md) | [PPT](part-17/lesson-17.pptx) | [Task](part-17/TASK.txt) |
 | 18 | [Build a REST API](part-18/README.md) | [PPT](part-18/lesson-18.pptx) | [Task](part-18/TASK.txt) |
 | 19 | [Testing and error pages](part-19/README.md) | [PPT](part-19/lesson-19.pptx) | [Task](part-19/TASK.txt) |
 | 20 | [Deployment and final demo](part-20/README.md) | [PPT](part-20/lesson-20.pptx) | [Task](part-20/TASK.txt) |
+| 21 | [AI chat with Gemini](part-21/README.md) | [PPT](part-21/lesson-21.pptx) | [Task](part-21/TASK.txt) |
 
 For the last day: [final-presentation.pptx](final-presentation.pptx). Students add their own name and college.

@@ -1,16 +1,16 @@
 # Part 04: Static files and home page design
 
-**Project:** AI Travel Day Planner | **Day 4 of 20** | Slides: `lesson-04.pptx` | Task: `TASK.txt`
+**Project:** AI Travel Day Planner | **Day 4 of 21** | Slides: `lesson-04.pptx` | Task: `TASK.txt`
 
 ## Goal
 
-Add your own CSS file and turn the home page into a clean landing page.
+Add your own CSS file and make the app look like an airport with a boarding pass.
 
 After this part you can:
 
 - Store CSS as a static file
 - Load it in the base template
-- Build a hero section and cards
+- Design a boarding pass and a route line
 
 ## The idea in simple words
 
@@ -54,8 +54,9 @@ Open http://127.0.0.1:8000/ in your browser.
 
 1. Create `travel/static/travel/style.css`.
 2. Add `{% load static %}` at the top of `base.html`.
-3. Link the CSS after the Bootstrap link.
-4. Redesign `home.html` with a hero and three cards.
+3. Link the fonts and your CSS after the Bootstrap link.
+4. Style the menu like a black airport board.
+5. Redesign `home.html` with a boarding pass and a route line.
 
 ## Files in this part
 
@@ -68,64 +69,67 @@ Open http://127.0.0.1:8000/ in your browser.
 
 ## Code explained
 
-### Brand colours
+### Our colours
 
 `travel/static/travel/style.css`
 
 ```css
 :root {
-  --brand: #0369a1;
-  --brand-dark: #0c4a6e;
-  --soft: #f0f9ff;
+  --brand: #0b5cab;
+  --brand-dark: #0a2540;
+  --soft: #e3f1fb;
+  --sun: #ffd23f;
+  --sky: #bfe0f5;
 }
 ```
 
 - Colours are saved once in `:root`.
 - Use them anywhere with `var(--brand)`.
 
-### Richer data
+### The ticket
 
-`travel/views.py`
+`travel/static/travel/style.css`
 
-```python
-def home(request):
-    steps = [
-        {"title": "Choose a city", "text": "Start with 24 sample places."},
-        {"title": "Set time and budget", "text": "Add your interests too."},
-        {"title": "Follow the plan", "text": "See each stop on a map."},
-    ]
-    return render(request, "travel/home.html", {"steps": steps})
+```css
+.ticket-stub {
+  position: relative; width: 15rem; padding: 2rem 1.5rem; border-left: 3px dashed #9db7cc;
+  border-radius: 0 1rem 1rem 0; background: var(--brand); color: white;
+}
+/* Two half circles that look like holes in the paper */
+.ticket-stub::before, .ticket-stub::after {
+  content: ""; position: absolute; left: -.95rem; width: 1.75rem; height: 1.75rem;
+  border-radius: 50%; background: #d3eaf8;
+}
+.ticket-stub::before { top: -.9rem; }
+.ticket-stub::after { bottom: -.9rem; }
 ```
 
-- Each step is now a dictionary.
-- The template reads it with `step.title`.
+- A dashed line shows where to tear the ticket.
+- `::before` and `::after` draw two round holes without extra HTML.
 
-### One card per step
+### Steps on a flight route
 
 `travel/templates/travel/home.html`
 
 ```html
-{% for step in steps %}
-<div class="col-md-4">
-  <div class="card h-100">
-    <div class="card-body">
-      <div class="step-number mb-3">{{ forloop.counter }}</div>
-      <h2 class="h5">{{ step.title }}</h2>
-      <p class="mb-0 text-secondary">{{ step.text }}</p>
-    </div>
-  </div>
-</div>
-{% endfor %}
+<ol class="route">
+  {% for step in steps %}
+  <li>
+    <h2 class="h4">{{ step.title }}</h2>
+    <p class="mb-0">{{ step.text }}</p>
+  </li>
+  {% endfor %}
+</ol>
 ```
 
-- `forloop.counter` gives 1, 2, 3.
-- `h-100` makes all cards equal in height.
+- The loop makes one stop for each step.
+- CSS draws the dashed line and the circles.
 
 ## Expected output
 
-- The menu is dark blue
-- A light blue box shows the headline and button
-- Three numbered cards are side by side
+- The menu looks like a black airport board with a yellow line
+- The headline is on a boarding pass with a blue stub
+- Three steps are on one dashed route line
 
 ![Part 4 output](screenshot.png)
 

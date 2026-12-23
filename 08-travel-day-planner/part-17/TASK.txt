@@ -1,6 +1,6 @@
 ============================================================
 AI TRAVEL DAY PLANNER
-DAY 17 OF 20: DASHBOARD AND CHARTS
+DAY 17 OF 21: DASHBOARD AND CHARTS
 ============================================================
 
 GOAL

@@ -7,7 +7,7 @@
 <p class="text-secondary">
   {{ trip.start_time|time:"h:i A" }} to {{ trip.end_time|time:"h:i A" }} | Budget Rs {{ trip.budget }}
 </p>
-<form method="post" class="mb-3">
+<form method="post" class="mb-3" data-wait="Planning your day...">
   {% csrf_token %}
   <button class="btn btn-brand" type="submit">Make my plan</button>
 </form>

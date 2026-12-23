@@ -1,6 +1,6 @@
 # Part 09: Edit, delete and validation
 
-**Project:** AI Resume Skill-Gap Analyzer | **Day 9 of 20** | Slides: `lesson-09.pptx` | Task: `TASK.txt`
+**Project:** AI Resume Skill-Gap Analyzer | **Day 9 of 21** | Slides: `lesson-09.pptx` | Task: `TASK.txt`
 
 ## Goal
 

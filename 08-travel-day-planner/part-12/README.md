@@ -1,6 +1,6 @@
 # Part 12: Trip form with a map
 
-**Project:** AI Travel Day Planner | **Day 12 of 20** | Slides: `lesson-12.pptx` | Task: `TASK.txt`
+**Project:** AI Travel Day Planner | **Day 12 of 21** | Slides: `lesson-12.pptx` | Task: `TASK.txt`
 
 ## Goal
 

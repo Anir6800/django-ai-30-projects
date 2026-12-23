@@ -1,7 +1,7 @@
 {
  "name": "AI Resume Skill-Gap Analyzer",
  "folder": "01-resume-skill-gap-analyzer",
- "parts": 20,
+ "parts": 21,
  "tagline": "Compare a resume with a job description and find the missing skills",
  "app": "analyzer",
  "seed_line": "41 skills, 5 jobs",

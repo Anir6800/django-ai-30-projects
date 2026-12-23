@@ -25,17 +25,17 @@
 
 <div class="row g-3">
   {% for movie in page %}
-  <div class="col-md-6">
-    <div class="card h-100">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card h-100 poster genre-{{ movie.get_genre_display|slugify }}">
       <div class="card-body">
         <span class="badge {% if movie.owner %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end">
           {% if movie.owner %}My film{% else %}Sample{% endif %}
         </span>
         <h2 class="h5 mb-1">{{ movie.title }}</h2>
-        <p class="text-secondary mb-2">
+        <p>
           {{ movie.get_genre_display }} | {{ movie.get_language_display }} | {{ movie.minutes }} min
         </p>
-        <p>{{ movie.description|truncatewords:18 }}</p>
+        <p>{{ movie.description|truncatewords:10 }}</p>
         <a href="{% url 'movie_detail' movie.pk %}">Read more</a>
       </div>
     </div>

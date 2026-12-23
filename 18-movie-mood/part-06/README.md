@@ -1,6 +1,6 @@
 # Part 06: Admin panel and sample data
 
-**Project:** Movie Mood Recommendation App | **Day 6 of 20** | Slides: `lesson-06.pptx` | Task: `TASK.txt`
+**Project:** Movie Mood Recommendation App | **Day 6 of 21** | Slides: `lesson-06.pptx` | Task: `TASK.txt`
 
 ## Goal
 

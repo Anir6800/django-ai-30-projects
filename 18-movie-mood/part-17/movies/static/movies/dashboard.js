@@ -1,4 +1,6 @@
-const BRAND = "#be123c";
+const BRAND = "#ffcf56";
+Chart.defaults.color = "#f3e9e0"; // light text on the dark page
+Chart.defaults.borderColor = "#46343a";
 
 function drawChart(canvasId, dataId, type, options) {
   const element = document.getElementById(dataId);

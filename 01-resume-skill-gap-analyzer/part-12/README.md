@@ -1,6 +1,6 @@
 # Part 12: Upload a resume and read its text
 
-**Project:** AI Resume Skill-Gap Analyzer | **Day 12 of 20** | Slides: `lesson-12.pptx` | Task: `TASK.txt`
+**Project:** AI Resume Skill-Gap Analyzer | **Day 12 of 21** | Slides: `lesson-12.pptx` | Task: `TASK.txt`
 
 ## Goal
 

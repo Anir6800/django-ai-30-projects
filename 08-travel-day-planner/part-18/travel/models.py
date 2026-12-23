@@ -82,7 +82,7 @@ class Plan(models.Model):
     total_cost = models.PositiveIntegerField(default=0)
     total_km = models.FloatField(default=0)
     tips = models.TextField(blank=True)
-    tips_source = models.CharField(max_length=10, default="demo")
+    source = models.CharField(max_length=10, default="demo")
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

@@ -50,6 +50,23 @@ def plan_day(places, start, budget, start_time, end_time):
     return summary(stops, options, money, budget, end)
 
 
+def follow_order(trip, places):
+    """Walks through the places in this order. A stop that breaks a limit is left out."""
+    here, now = (trip.start_lat, trip.start_lng), to_minutes(trip.start_time)
+    money, end = trip.budget, to_minutes(trip.end_time)
+    stops, skipped = [], []
+    for place in places:
+        stop = visit(place, here, now)
+        reason = problem(stop, money, end)
+        if reason:
+            skipped.append({"name": place.name, "reason": reason})
+            continue
+        stops.append(stop)
+        here, now = (place.lat, place.lng), stop["leave"]
+        money -= stop["cost"]
+    return {**summary(stops, [], money, trip.budget, end), "skipped": skipped}
+
+
 def summary(stops, not_visited, money, budget, end):
     return {
         "stops": [describe(stop) for stop in stops],
@@ -68,6 +85,7 @@ def describe(stop):
         "lat": place.lat, "lng": place.lng, "km": round(stop["km"], 1),
         "enter": to_text(stop["enter"]), "leave": to_text(stop["leave"]),
         "wait": stop["enter"] - stop["arrive"], "ticket": place.ticket, "fare": stop["fare"],
+        "why": getattr(place, "why", "The first place you can enter from here"),
     }
 
 

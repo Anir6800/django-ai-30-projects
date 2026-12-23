@@ -82,7 +82,7 @@ class Plan(models.Model):
     total_cost = models.PositiveIntegerField(default=0)
     total_km = models.FloatField(default=0)
     tips = models.TextField(blank=True)
-    tips_source = models.CharField(max_length=10, default="demo")
+    source = models.CharField(max_length=10, default="demo")
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -90,3 +90,19 @@ class Plan(models.Model):
 
     def __str__(self):
         return f"Plan for {self.trip}"
+
+
+class ChatMessage(models.Model):
+    """One question to the AI chat and its answer."""
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="chat_messages"
+    )
+    question = models.TextField(blank=True)
+    answer = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at", "id"]
+
+    def __str__(self):
+        return f"Chat message {self.pk}"

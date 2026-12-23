@@ -1,6 +1,6 @@
 ============================================================
 AI TRAVEL DAY PLANNER
-DAY 7 OF 20: LIST AND DETAIL PAGES
+DAY 7 OF 21: LIST AND DETAIL PAGES
 ============================================================
 
 GOAL

@@ -2,11 +2,11 @@
 
 Compare a resume with a job description and find the missing skills.
 
-![Finished project](part-20/screenshot.png)
+![Finished project](part-21/screenshot.png)
 
 **Live demo:** https://django-ai-30-projects.vercel.app/01-resume-skill-gap-analyzer/ (login: `demo` / `demo-pass-123`)
 
-## 20-day plan
+## 21-day plan
 
 Every folder is a complete project that runs on its own.
 
@@ -32,5 +32,6 @@ Every folder is a complete project that runs on its own.
 | 18 | [Build a REST API](part-18/README.md) | [PPT](part-18/lesson-18.pptx) | [Task](part-18/TASK.txt) |
 | 19 | [Testing and error pages](part-19/README.md) | [PPT](part-19/lesson-19.pptx) | [Task](part-19/TASK.txt) |
 | 20 | [Deployment and final demo](part-20/README.md) | [PPT](part-20/lesson-20.pptx) | [Task](part-20/TASK.txt) |
+| 21 | [AI chat with Gemini](part-21/README.md) | [PPT](part-21/lesson-21.pptx) | [Task](part-21/TASK.txt) |
 
 For the last day: [final-presentation.pptx](final-presentation.pptx). Students add their own name and college.

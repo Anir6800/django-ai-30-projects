@@ -1,6 +1,6 @@
 # Part 19: Testing and error pages
 
-**Project:** Movie Mood Recommendation App | **Day 19 of 20** | Slides: `lesson-19.pptx` | Task: `TASK.txt`
+**Project:** Movie Mood Recommendation App | **Day 19 of 21** | Slides: `lesson-19.pptx` | Task: `TASK.txt`
 
 ## Goal
 

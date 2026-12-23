@@ -1,6 +1,6 @@
 ============================================================
 AI RESUME SKILL-GAP ANALYZER
-DAY 13 OF 20: MAIN LOGIC: FIND THE SKILL GAP
+DAY 13 OF 21: MAIN LOGIC: FIND THE SKILL GAP
 ============================================================
 
 GOAL
@@ -10,7 +10,7 @@ YOUR TASK
 1. Write a function that finds skills in a text.
 2. Compare resume skills with job skills using sets.
 3. Calculate the match score as a percentage.
-4. Show matched, missing and extra skills as badges.
+4. Show matched, missing and extra skills in clear lists.
 
 YOU ARE DONE WHEN
 [ ] Java is not found in a text that only says JavaScript

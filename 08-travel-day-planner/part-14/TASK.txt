@@ -1,25 +1,26 @@
 ============================================================
 AI TRAVEL DAY PLANNER
-DAY 14 OF 20: CONNECT THE GEMINI AI
+DAY 14 OF 21: GEMINI MAKES THE DAY PLAN
 ============================================================
 
 GOAL
-Ask Gemini for travel tips, and use ready-made tips when there is no key or internet.
+Let Gemini choose the places and their order, and check every stop with our own planner.
 
 YOUR TASK
 1. Create a .env file and read it in settings.
-2. Write a function that asks Gemini for travel tips.
-3. Write ready-made tips for when there is no key.
-4. Show on the page which one was used.
+2. Ask Gemini to choose places and give a reason for each one.
+3. Check time and money for every stop in Python.
+4. Use your own planner when there is no key.
+5. Show on the page which one was used.
 
 YOU ARE DONE WHEN
 [ ] The page works without a key
 [ ] .env is listed in .gitignore
-[ ] Turning off the internet does not crash the page
+[ ] A wrong AI answer never breaks the budget
 
 EXTRA CHALLENGE (OPTIONAL)
-Change the prompt so the tips also suggest one local dish.
+Ask Gemini to also suggest one local dish for the day.
 
 SUBMIT
 - A screenshot of the working page or terminal
-- Your code, committed with the message "Day 14: Connect the Gemini AI"
+- Your code, committed with the message "Day 14: Gemini makes the day plan"

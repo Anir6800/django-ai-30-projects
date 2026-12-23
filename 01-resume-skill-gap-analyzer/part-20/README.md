@@ -1,6 +1,6 @@
 # Part 20: Deployment and final demo
 
-**Project:** AI Resume Skill-Gap Analyzer | **Day 20 of 20** | Slides: `lesson-20.pptx` | Task: `TASK.txt`
+**Project:** AI Resume Skill-Gap Analyzer | **Day 20 of 21** | Slides: `lesson-20.pptx` | Task: `TASK.txt`
 
 ## Goal
 
@@ -149,4 +149,4 @@ release: python manage.py migrate
 
 ---
 
-This is the finished project. Well done!
+Next: [Part 21](../part-21/README.md)

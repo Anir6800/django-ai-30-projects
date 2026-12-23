@@ -1,0 +1,32 @@
+{% extends "analyzer/base.html" %}
+
+{% block content %}
+<div class="row gy-4 gx-lg-5">
+  <div class="col-md-7">
+    <p class="text-uppercase fw-bold mb-2" style="color: var(--brand)">For students and freshers</p>
+    <h1 class="display-6">Find the skills missing from your resume</h1>
+    <p class="lead">Compare your resume with any job description and know what to learn next.</p>
+    <a class="btn btn-brand btn-lg mb-4" href="{% url 'job_list' %}">Browse jobs</a>
+
+    <h2 class="cv-title mb-3">Three steps</h2>
+    <ol class="history">
+      {% for step in steps %}
+      <li>
+        <strong>{{ step.title }}</strong>
+        <div>{{ step.text }}</div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  <div class="col-md-5">
+    <h2 class="cv-title mb-3">Skills <small class="text-secondary">(example)</small></h2>
+    {% for name, level in example %}
+    <div class="skill-row">
+      <span>{{ name }}</span>
+      <span class="{% if level %}have{% else %}learn{% endif %}">{% if level %}on your resume{% else %}to learn{% endif %}</span>
+    </div>
+    {% endfor %}
+    <div class="stamp mt-4">Skill match<strong>3 of 5</strong></div>
+  </div>
+</div>
+{% endblock %}

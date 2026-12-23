@@ -1,7 +1,7 @@
 {
  "name": "AI Travel Day Planner",
  "folder": "08-travel-day-planner",
- "parts": 20,
+ "parts": 21,
  "tagline": "Plan one day in a city that fits your time, money and interests",
  "app": "travel",
  "seed_line": "24 places in 3 cities",

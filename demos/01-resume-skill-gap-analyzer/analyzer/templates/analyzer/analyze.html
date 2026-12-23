@@ -6,7 +6,7 @@
 <div class="row justify-content-center">
   <div class="col-lg-6">
     <h1 class="h3">Analyze</h1>
-    <form method="post" class="card card-body">
+    <form method="post" class="card card-body" data-wait="Reading your resume and making a plan...">
       {% csrf_token %}
       {% include "analyzer/_fields.html" %}
       <button class="btn btn-brand" type="submit">Find my skill gap</button>

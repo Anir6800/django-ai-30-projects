@@ -1,6 +1,6 @@
 # Part 07: List and detail pages
 
-**Project:** AI Travel Day Planner | **Day 7 of 20** | Slides: `lesson-07.pptx` | Task: `TASK.txt`
+**Project:** AI Travel Day Planner | **Day 7 of 21** | Slides: `lesson-07.pptx` | Task: `TASK.txt`
 
 ## Goal
 

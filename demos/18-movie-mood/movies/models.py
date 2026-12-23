@@ -103,3 +103,19 @@ class Pick(models.Model):
 
     def __str__(self):
         return f"Films of {self.created_at:%d %b %Y}"
+
+
+class ChatMessage(models.Model):
+    """One question to the AI chat and its answer."""
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="chat_messages"
+    )
+    question = models.TextField(blank=True)
+    answer = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at", "id"]
+
+    def __str__(self):
+        return f"Chat message {self.pk}"

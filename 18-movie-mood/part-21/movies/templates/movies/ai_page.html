@@ -1,0 +1,36 @@
+{% extends "movies/base.html" %}
+
+{% block title %}How we use AI | Movie Mood{% endblock %}
+
+{% block content %}
+<h1 class="h3">How we use AI</h1>
+<p>Gemini is an AI service from Google. Our server asks it a question, checks the answer and then shows it.
+  {% if chat_ready %}<strong>A key is set, so Gemini is on.</strong>
+  {% else %}<strong>No key is set, so Gemini is off now.</strong>{% endif %}</p>
+
+<div class="row g-3">
+  {% for feature in features %}
+  <div class="col-md-6">
+    <div class="card card-body h-100">
+      <h2 class="h5">{{ feature.name }}</h2>
+      <ul class="mb-0">
+        <li><strong>We send:</strong> {{ feature.sends }}</li>
+        <li><strong>We never send:</strong> {{ feature.never }}</li>
+        <li><strong>We check:</strong> {{ feature.checks }}</li>
+      </ul>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<h2 class="h5 mt-4">The way of one chat question</h2>
+<ol>
+  <li>The browser sends the question to our Django server.</li>
+  <li>Django checks the login, the length and the daily limit.</li>
+  <li>Django adds the rules below and the secret key, and asks Gemini.</li>
+  <li>The answer comes back as text. The page shows it as plain text.</li>
+</ol>
+<h2 class="h5">What Django sends to Gemini</h2>
+<p>This is a real request for one sample question. The key goes in a separate header and is never shown.</p>
+<pre class="code-box">{{ example }}</pre>
+{% endblock %}

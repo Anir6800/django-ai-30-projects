@@ -10,5 +10,9 @@
   | <a href="{% url 'trip_detail' trip.pk %}">Trip details</a>
 </p>
 {% include "travel/_plan.html" %}
+<form method="post" action="{% url 'trip_detail' trip.pk %}" class="d-inline" data-wait="Planning your day...">
+  {% csrf_token %}
+  <button class="btn btn-brand btn-sm mt-3" type="submit">Make a new plan</button>
+</form>
 <a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'plan_delete' result.pk %}">Delete plan</a>
 {% endblock %}

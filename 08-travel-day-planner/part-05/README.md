@@ -1,6 +1,6 @@
 # Part 05: Models and migrations
 
-**Project:** AI Travel Day Planner | **Day 5 of 20** | Slides: `lesson-05.pptx` | Task: `TASK.txt`
+**Project:** AI Travel Day Planner | **Day 5 of 21** | Slides: `lesson-05.pptx` | Task: `TASK.txt`
 
 ## Goal
 

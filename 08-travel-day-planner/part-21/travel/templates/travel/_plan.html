@@ -1,0 +1,58 @@
+<section class="ticket mb-4">
+  <div class="ticket-main">
+    <small>Day pass</small>
+    <h2 class="display-6 mb-3">{{ trip.city }}</h2>
+    <div class="row row-cols-auto g-4">
+      <div class="col"><small>Date</small><span class="time fs-5">{{ trip.date|date:"d M Y" }}</span></div>
+      <div class="col"><small>Start</small><span class="time fs-5">{{ trip.start_time|time:"H:i" }}</span></div>
+      <div class="col"><small>End</small><span class="time fs-5">{{ trip.end_time|time:"H:i" }}</span></div>
+      <div class="col"><small>Distance</small><span class="time fs-5">{{ result.total_km }} km</span></div>
+    </div>
+  </div>
+  <div class="ticket-stub">
+    <strong class="fs-4">{{ result.stops|length }} stops</strong>
+    <small class="mt-2">Cost</small>Rs {{ result.total_cost }} of Rs {{ trip.budget }}
+    <div class="barcode" aria-hidden="true"></div>
+  </div>
+</section>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card card-body h-100">
+      <h3 class="h5 mb-3 d-flex justify-content-between">Your route
+      <span class="ai-label {{ result.source }}">{% if result.source == "gemini" %}Gemini answer{% else %}Demo answer{% endif %}</span></h3>
+      <ol class="timeline">
+        {% for stop in result.stops %}
+        <li>
+          <span class="time">{{ stop.enter }} - {{ stop.leave }}</span>
+          <h4 class="h6 mb-0">{{ stop.name }}</h4>
+          {% if stop.why %}<div>{{ stop.why }}</div>{% endif %}
+          <div class="small text-secondary">
+            {{ stop.km }} km, travel Rs {{ stop.fare }}, ticket Rs {{ stop.ticket }}
+            {% if stop.wait %}, wait {{ stop.wait }} minutes{% endif %}
+          </div>
+        </li>
+        {% empty %}
+        <li>No place fits. Try more time, more money or more interests.</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    {% include "travel/_map.html" %}
+    <p class="small text-secondary mt-2">
+      Lines are straight, and travel time and fare are estimates. Check timings before you go.
+    </p>
+    {% if result.skipped %}
+    <h3 class="h6">Not in the plan</h3>
+    <ul class="small">
+      {% for place in result.skipped %}<li>{{ place.name }}: {{ place.reason }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</div>
+<section class="card card-body mt-4">
+  <h3 class="h5">Travel tips</h3>
+  <ul class="mb-0">
+    {% for tip in result.tips.splitlines %}<li>{{ tip }}</li>{% endfor %}
+  </ul>
+</section>

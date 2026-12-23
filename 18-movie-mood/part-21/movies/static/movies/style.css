@@ -1,0 +1,83 @@
+/* The app is a dark cinema hall: red curtain, warm lights and posters on the wall. */
+:root {
+  --brand: #c1121f;
+  --brand-dark: #6a040f;
+  --soft: #2a1a1d;
+  --light: #ffcf56;
+  --hall: #120d10;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 0, #4a1016, var(--hall) 40rem) no-repeat var(--hall);
+  color: #f3e9e0;
+  font-family: "Poppins", sans-serif;
+}
+
+h1, h2, h3, .navbar-brand { font-family: "Bebas Neue", sans-serif; letter-spacing: .04em; }
+a { color: var(--light); }
+
+/* The menu hangs under a red curtain */
+.navbar {
+  border-top: 16px solid var(--brand);
+  border-image: repeating-linear-gradient(90deg, #7d0a14 0 14px, #c1121f 14px 34px) 16;
+}
+.navbar .navbar-brand { color: var(--light); font-size: 1.9rem; }
+
+.btn-brand { background: var(--brand); color: white; }
+.btn-brand:hover { background: #e01e2d; color: white; }
+
+.card { background: #211a1e; border: 1px solid #46343a; border-radius: .5rem; }
+.table.bg-white { background: #211a1e !important; }
+.text-secondary { color: #c4b2aa !important; }
+.text-danger, .btn-outline-danger { color: #ff8a8a !important; }
+
+/* The lit sign above the cinema door */
+.marquee {
+  padding: 3rem 2rem; border: 10px dotted var(--light); border-radius: 1rem;
+  background: #fff8e7; color: #1b1215; text-align: center;
+  box-shadow: 0 0 60px rgb(255 207 86 / 35%);
+}
+
+/* Three steps on one strip of film */
+.film {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2.5rem 0 0; padding: 2.2rem 1rem; list-style: none;
+  background: repeating-linear-gradient(90deg, #f3e9e0 0 16px, transparent 16px 34px) 0 .6rem / 100% 12px repeat-x,
+    repeating-linear-gradient(90deg, #f3e9e0 0 16px, transparent 16px 34px) 0 calc(100% - .6rem) / 100% 12px repeat-x, black;
+}
+.film li { padding: 1.5rem 1rem; background: #2b2024; }
+@media (max-width: 767px) { .film { grid-template-columns: 1fr; } }
+
+/* A poster drawn only with CSS. The genre decides the colours. */
+.poster {
+  --one: #8d99ae; --two: #2b2d42;
+  min-height: 21rem; overflow: hidden; border: 5px solid #0a0708; color: white; text-shadow: 0 1px 4px black;
+  background: radial-gradient(circle at 75% 18%, var(--one) 0 4.2rem, transparent 4.3rem), linear-gradient(160deg, var(--one), var(--two) 65%);
+}
+.poster .card-body { display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(transparent 15%, rgb(0 0 0 / 80%) 60%); }
+.poster h2 { font-size: 2rem; line-height: 1; }
+.poster p { font-size: .85rem; margin-bottom: .4rem; }
+.poster .badge { align-self: flex-start; margin-bottom: auto; }
+.genre-action { --one: #f77f00; --two: #6a040f; }
+.genre-adventure { --one: #e9c46a; --two: #1b4332; }
+.genre-animation { --one: #f72585; --two: #3a0ca3; }
+.genre-comedy { --one: #ffb703; --two: #9d0208; }
+.genre-drama { --one: #778da9; --two: #0d1b2a; }
+.genre-family { --one: #80ed99; --two: #1d3557; }
+.genre-horror { --one: #6c757d; --two: #100000; }
+.genre-music { --one: #c77dff; --two: #240046; }
+.genre-mystery { --one: #457b9d; --two: #10002b; }
+.genre-romance { --one: #ff8fa3; --two: #590d22; }
+.genre-science-fiction { --one: #00f5d4; --two: #03045e; }
+
+div.choice-list { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+
+/* One result row: a small poster, the reasons and the score like a big cinema ticket number */
+.pick-row { flex-direction: row; gap: 1.25rem; align-items: stretch; }
+.pick-row .poster { width: 5.5rem; min-height: 8rem; flex-shrink: 0; }
+.pick-row .poster { background: radial-gradient(circle at 70% 25%, var(--one) 0 1.3rem, transparent 1.4rem), linear-gradient(160deg, var(--one), var(--two) 65%); }
+.score { color: var(--light); font: 400 2.8rem/1 "Bebas Neue", sans-serif; }
+.pick-row:first-of-type { border-color: var(--light); }
+@media (max-width: 575px) { .pick-row { gap: .75rem; } .pick-row .poster { width: 3rem; } }
+
+.chart-box { position: relative; height: 260px; }

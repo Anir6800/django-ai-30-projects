@@ -1,6 +1,6 @@
 # Part 02: Create an app, URLs and views
 
-**Project:** AI Resume Skill-Gap Analyzer | **Day 2 of 20** | Slides: `lesson-02.pptx` | Task: `TASK.txt`
+**Project:** AI Resume Skill-Gap Analyzer | **Day 2 of 21** | Slides: `lesson-02.pptx` | Task: `TASK.txt`
 
 ## Goal
 

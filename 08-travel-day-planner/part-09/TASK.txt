@@ -1,6 +1,6 @@
 ============================================================
 AI TRAVEL DAY PLANNER
-DAY 9 OF 20: EDIT, DELETE AND VALIDATION
+DAY 9 OF 21: EDIT, DELETE AND VALIDATION
 ============================================================
 
 GOAL

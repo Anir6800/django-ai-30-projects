@@ -1,6 +1,6 @@
 # Part 07: List and detail pages
 
-**Project:** Movie Mood Recommendation App | **Day 7 of 20** | Slides: `lesson-07.pptx` | Task: `TASK.txt`
+**Project:** Movie Mood Recommendation App | **Day 7 of 21** | Slides: `lesson-07.pptx` | Task: `TASK.txt`
 
 ## Goal
 
@@ -62,6 +62,7 @@ Open http://127.0.0.1:8000/movies/ in your browser.
 
 | File | Status |
 |---|---|
+| `movies/static/movies/style.css` | changed |
 | `movies/templates/movies/base.html` | changed |
 | `movies/templates/movies/home.html` | changed |
 | `movies/templates/movies/movie_detail.html` | new |

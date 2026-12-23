@@ -9,5 +9,9 @@
   Resume: {{ result.resume.title }} | {{ result.created_at|date:"d M Y, h:i A" }}
 </p>
 {% include "analyzer/_result.html" %}
+<form method="post" action="{% url 'analysis_renew' result.pk %}" class="d-inline" data-wait="Asking Gemini again...">
+  {% csrf_token %}
+  <button class="btn btn-brand btn-sm mt-3" type="submit">Try again with Gemini</button>
+</form>
 <a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'analysis_delete' result.pk %}">Delete</a>
 {% endblock %}

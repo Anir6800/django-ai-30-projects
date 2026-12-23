@@ -13,7 +13,7 @@ class Plan(models.Model):
     total_cost = models.PositiveIntegerField(default=0)
     total_km = models.FloatField(default=0)
     tips = models.TextField(blank=True)
-    tips_source = models.CharField(max_length=10, default="demo")
+    source = models.CharField(max_length=10, default="demo")
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -27,22 +27,19 @@ class Plan(models.Model):
 """Makes one full plan and saves it."""
 from travel.models import Plan
 
-from .ai import get_tips
-from .planner import plan_trip
+from .ai import make_plan
 
 
 def save_plan(trip):
-    result = plan_trip(trip)
-    tips, source = get_tips(trip.city, result["stops"])
-    return Plan.objects.create(trip=trip, tips=tips, tips_source=source, **result)
+    plan, source = make_plan(trip)
+    return Plan.objects.create(trip=trip, source=source, **plan)
 ''')
-    o.replace(V, "import Place, Trip\nfrom .services.ai import get_tips\n", "import Place, Plan, Trip\n")
-    o.replace(V, "from .services.planner import plan_trip\n", "from .services.planning import save_plan\n")
+    o.replace(V, "import Place, Trip\nfrom .services.ai import make_plan\n", "import Place, Plan, Trip\n")
+    o.replace(V, "import city_center, place_marker, route_map\n", "import city_center, place_marker, route_map\nfrom .services.planning import save_plan\n")
     o.replace(V, '''    context = {"trip": trip, "places": trip.places()}
     if request.method == "POST":
-        plan = plan_trip(trip)
-        tips, source = get_tips(trip.city, plan["stops"])
-        context["result"] = {**plan, "tips": tips, "tips_source": source}
+        plan, source = make_plan(trip)
+        context["result"] = {**plan, "source": source}
         context["map_data"] = route_map(trip, plan["stops"])
     return render(request, "travel/trip_detail.html", context)
 ''', '''    if request.method == "POST":
@@ -125,7 +122,7 @@ def plan_delete(request, pk):
 
 @admin.register(Plan)
 class PlanAdmin(admin.ModelAdmin):
-    list_display = ["trip", "total_cost", "total_km", "tips_source", "created_at"]
+    list_display = ["trip", "total_cost", "total_km", "source", "created_at"]
 ''')
 
 LESSON = k.t(dict(
@@ -136,7 +133,7 @@ LESSON = k.t(dict(
     concepts=[("JSONField", "Here it keeps the full list of stops, exactly as it was planned."),
               ("Service function", "One function that does the full work, used by pages and later by the API."),
               ("select_related", "Reads linked rows in one database query.")],
-    code=[("travel/services/planning.py", "def save_plan", 4, "One function for everything", ["Plan, get tips, save.", "`**result` fills stops, skipped, cost and distance."]),
+    code=[("travel/services/planning.py", "def save_plan", 3, "One function for everything", ["Make the plan and save it.", "`**plan` fills stops, skipped, cost, distance and tips."]),
           ("travel/views.py", "def trip_detail", 7, "A very short view", ["GET shows the trip. POST makes a plan.", "Then we open the saved plan."]),
           ("travel/views.py", "def plan_detail", 5, "Check the owner", ["`trip__owner` means: go to the trip, then to its owner.", "Other users get a 404 page."])],
     run=kit.SERVE, open="http://127.0.0.1:8000/plans/",

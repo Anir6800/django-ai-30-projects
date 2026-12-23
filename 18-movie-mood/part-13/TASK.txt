@@ -1,6 +1,6 @@
 ============================================================
 MOVIE MOOD RECOMMENDATION APP
-DAY 13 OF 20: MAIN LOGIC: SCORE THE FILMS
+DAY 13 OF 21: MAIN LOGIC: SCORE THE FILMS
 ============================================================
 
 GOAL

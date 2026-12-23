@@ -1,6 +1,6 @@
 # Part 15: Save results and show history
 
-**Project:** Movie Mood Recommendation App | **Day 15 of 20** | Slides: `lesson-15.pptx` | Task: `TASK.txt`
+**Project:** Movie Mood Recommendation App | **Day 15 of 21** | Slides: `lesson-15.pptx` | Task: `TASK.txt`
 
 ## Goal
 

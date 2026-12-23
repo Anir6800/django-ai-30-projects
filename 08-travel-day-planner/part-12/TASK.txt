@@ -1,6 +1,6 @@
 ============================================================
 AI TRAVEL DAY PLANNER
-DAY 12 OF 20: TRIP FORM WITH A MAP
+DAY 12 OF 21: TRIP FORM WITH A MAP
 ============================================================
 
 GOAL

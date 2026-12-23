@@ -1,6 +1,6 @@
 ============================================================
 MOVIE MOOD RECOMMENDATION APP
-DAY 12 OF 20: WATCHLIST AND RATINGS
+DAY 12 OF 21: WATCHLIST AND RATINGS
 ============================================================
 
 GOAL

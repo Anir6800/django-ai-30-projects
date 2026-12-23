@@ -1,6 +1,6 @@
 # Part 13: Main logic: build the day plan
 
-**Project:** AI Travel Day Planner | **Day 13 of 20** | Slides: `lesson-13.pptx` | Task: `TASK.txt`
+**Project:** AI Travel Day Planner | **Day 13 of 21** | Slides: `lesson-13.pptx` | Task: `TASK.txt`
 
 ## Goal
 

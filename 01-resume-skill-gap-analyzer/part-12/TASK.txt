@@ -1,6 +1,6 @@
 ============================================================
 AI RESUME SKILL-GAP ANALYZER
-DAY 12 OF 20: UPLOAD A RESUME AND READ ITS TEXT
+DAY 12 OF 21: UPLOAD A RESUME AND READ ITS TEXT
 ============================================================
 
 GOAL

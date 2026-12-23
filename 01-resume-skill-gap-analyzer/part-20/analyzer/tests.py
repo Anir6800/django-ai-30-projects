@@ -31,6 +31,9 @@ class MatcherTests(SimpleTestCase):
         self.assertEqual(compare("Python", "Nice person", [Skill(name="Python")])["score"], 0)
 
 
+PLAN = "Week 1: Models\nWeek 2: Views\nWeek 3: Forms\nWeek 4: Login"
+
+
 @override_settings(GEMINI_API_KEY="")
 class AdviceTests(SimpleTestCase):
     def test_demo_mode_without_key(self):
@@ -42,9 +45,9 @@ class AdviceTests(SimpleTestCase):
     @patch("analyzer.services.ai.requests.post")
     def test_gemini_answer_is_read(self, post):
         post.return_value.json.return_value = {"steps": [
-            {"type": "model_output", "content": [{"type": "text", "text": "Learn Django"}]}
+            {"type": "model_output", "content": [{"type": "text", "text": PLAN}]}
         ]}
-        self.assertEqual(ai.get_advice("Developer", RESULT), ("Learn Django", "gemini"))
+        self.assertEqual(ai.get_advice("Developer", RESULT), (PLAN, "gemini"))
 
     @override_settings(GEMINI_API_KEY="test-key")
     @patch("analyzer.services.ai.requests.post", side_effect=requests.ConnectionError)

@@ -1,6 +1,6 @@
 ============================================================
 MOVIE MOOD RECOMMENDATION APP
-DAY 3 OF 20: TEMPLATES AND BOOTSTRAP LAYOUT
+DAY 3 OF 21: TEMPLATES AND BOOTSTRAP LAYOUT
 ============================================================
 
 GOAL

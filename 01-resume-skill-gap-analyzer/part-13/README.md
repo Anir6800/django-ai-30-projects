@@ -1,6 +1,6 @@
 # Part 13: Main logic: find the skill gap
 
-**Project:** AI Resume Skill-Gap Analyzer | **Day 13 of 20** | Slides: `lesson-13.pptx` | Task: `TASK.txt`
+**Project:** AI Resume Skill-Gap Analyzer | **Day 13 of 21** | Slides: `lesson-13.pptx` | Task: `TASK.txt`
 
 ## Goal
 
@@ -65,6 +65,7 @@ Open http://127.0.0.1:8000/analyze/ in your browser.
 |---|---|
 | `analyzer/forms.py` | changed |
 | `analyzer/services/matcher.py` | new |
+| `analyzer/static/analyzer/style.css` | changed |
 | `analyzer/templates/analyzer/_result.html` | new |
 | `analyzer/templates/analyzer/analyze.html` | new |
 | `analyzer/templates/analyzer/base.html` | changed |
@@ -139,8 +140,8 @@ class AnalyzeForm(BootstrapMixin, forms.Form):
 ## Expected output
 
 - The sample resume scores 60% for Python Django Developer
-- Green badges are skills you have
-- Red badges are Django, Docker, Linux and other missing skills
+- A round meter shows the score
+- The left list has your skills. The right list has Django, Docker, Linux and other missing skills
 
 ![Part 13 output](screenshot.png)
 

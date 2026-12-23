@@ -1,6 +1,6 @@
 ============================================================
 AI TRAVEL DAY PLANNER
-DAY 15 OF 20: SAVE PLANS AND SHOW HISTORY
+DAY 15 OF 21: SAVE PLANS AND SHOW HISTORY
 ============================================================
 
 GOAL

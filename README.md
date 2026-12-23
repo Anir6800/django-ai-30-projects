@@ -1,6 +1,6 @@
 # 30 Django AI Projects for a One-Month Internship
 
-Each project is taught in 20 parts, one for each working day, from setup to the final presentation.
+Each project is taught in 20 or 21 parts, one for each working day, from setup to going online. Part 21 adds an AI chat.
 
 | No. | Project | Status | Live demo |
 |---|---|---|---|
@@ -44,6 +44,8 @@ Each project is taught in 20 parts, one for each working day, from setup to the 
 
 **All live demos are on one website: https://django-ai-30-projects.vercel.app** They share one public login (`demo` / `demo-pass-123`) and reset often. Never enter real personal details.
 
-**Needs:** Python 3.10 or newer. AI keys are optional because every AI feature has a demo mode.
+**AI:** projects with 21 parts have an AI chat and a page called How we use AI. Add a free Gemini key as `GEMINI_API_KEY` in `.env` to switch it on.
+
+**Needs:** Python 3.10 or newer. Without a key, AI features show demo answers and the chat asks for a key.
 
 The `_builder` folder is only for the author. It creates the part folders and slides. Students can ignore it.

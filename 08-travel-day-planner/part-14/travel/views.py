@@ -8,9 +8,8 @@ from django.utils import timezone
 
 from .forms import PlaceForm, SignUpForm, TripForm
 from .models import Place, Trip
-from .services.ai import get_tips
+from .services.ai import make_plan
 from .services.maps import city_center, place_marker, route_map
-from .services.planner import plan_trip
 
 
 def home(request):
@@ -116,9 +115,8 @@ def trip_detail(request, pk):
     trip = get_object_or_404(Trip, pk=pk, owner=request.user)
     context = {"trip": trip, "places": trip.places()}
     if request.method == "POST":
-        plan = plan_trip(trip)
-        tips, source = get_tips(trip.city, plan["stops"])
-        context["result"] = {**plan, "tips": tips, "tips_source": source}
+        plan, source = make_plan(trip)
+        context["result"] = {**plan, "source": source}
         context["map_data"] = route_map(trip, plan["stops"])
     return render(request, "travel/trip_detail.html", context)
 

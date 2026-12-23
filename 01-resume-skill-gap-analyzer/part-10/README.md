@@ -1,6 +1,6 @@
 # Part 10: Signup, login and logout
 
-**Project:** AI Resume Skill-Gap Analyzer | **Day 10 of 20** | Slides: `lesson-10.pptx` | Task: `TASK.txt`
+**Project:** AI Resume Skill-Gap Analyzer | **Day 10 of 21** | Slides: `lesson-10.pptx` | Task: `TASK.txt`
 
 ## Goal
 

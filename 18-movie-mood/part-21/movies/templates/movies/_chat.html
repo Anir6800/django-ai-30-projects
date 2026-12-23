@@ -1,0 +1,35 @@
+<button class="chat-button" id="chat-button" type="button" aria-expanded="false" aria-controls="chat-panel">
+  <span aria-hidden="true">&#10022;</span> Ask AI
+</button>
+<section class="chat-panel" id="chat-panel" aria-label="AI chat" hidden
+         data-history="{% url 'chat_history' %}" data-send="{% url 'chat_send' %}" data-clear="{% url 'chat_clear' %}">
+  <header>
+    <strong>Film friend</strong>
+    <button class="btn-close btn-close-white" id="chat-close" type="button" aria-label="Close chat"></button>
+  </header>
+  {% if not user.is_authenticated %}
+    <p class="chat-note">Please <a href="{% url 'login' %}">log in</a> to chat.</p>
+  {% elif not chat_ready %}
+    <p class="chat-note"><strong>Add a key to use chat.</strong><br>
+      Put a free Gemini key in the <code>.env</code> file as <code>GEMINI_API_KEY</code> and restart the server.</p>
+  {% else %}
+    <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+    <div class="chat-ideas" id="chat-ideas">
+      <button type="button">How does the film score work?</button>
+      <button type="button">What kind of film is good after a long day?</button>
+      <button type="button">What is the difference between mystery and horror?</button>
+    </div>
+    <form id="chat-form">
+      {% csrf_token %}
+      <label class="chat-share"><input type="checkbox" name="share" value="yes">
+        Let the chat use my saved data (titles, status and ratings of your watchlist). It is sent to Google.</label>
+      <div class="input-group">
+        <input class="form-control" name="question" maxlength="500" autocomplete="off" required
+               placeholder="Write your question" aria-label="Your question">
+        <button class="btn btn-brand" type="submit">Send</button>
+      </div>
+      <small><span id="chat-left"></span> <button class="btn btn-link btn-sm p-0" id="chat-clear" type="button">Clear chat</button></small>
+    </form>
+  {% endif %}
+  <footer>AI can make mistakes. Do not write private details. <a href="{% url 'ai_page' %}">How we use AI</a></footer>
+</section>

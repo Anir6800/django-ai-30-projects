@@ -1,6 +1,6 @@
 # Part 12: Watchlist and ratings
 
-**Project:** Movie Mood Recommendation App | **Day 12 of 20** | Slides: `lesson-12.pptx` | Task: `TASK.txt`
+**Project:** Movie Mood Recommendation App | **Day 12 of 21** | Slides: `lesson-12.pptx` | Task: `TASK.txt`
 
 ## Goal
 

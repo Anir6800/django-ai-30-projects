@@ -73,7 +73,7 @@ const expect = (ok, what) => { if (!ok) throw new Error(`part ${part}: ${what}`)
   if (part >= 13 && part !== 19) {
     // The list is newest first, so the last job is "Python Django Developer".
     for (const i of part >= 15 ? [2, 3, 1, 4, 5] : [5]) await analyze(i);
-    if (part >= 14) await see("Demo mode");
+    if (part >= 14) await see("Demo answer");
     console.log(`part ${part} score`, (await page.locator(".fs-4").innerText()));
   }
   if (part === 15) await go("/history/");

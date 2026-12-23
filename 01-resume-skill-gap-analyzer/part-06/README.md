@@ -1,6 +1,6 @@
 # Part 06: Admin panel and sample data
 
-**Project:** AI Resume Skill-Gap Analyzer | **Day 6 of 20** | Slides: `lesson-06.pptx` | Task: `TASK.txt`
+**Project:** AI Resume Skill-Gap Analyzer | **Day 6 of 21** | Slides: `lesson-06.pptx` | Task: `TASK.txt`
 
 ## Goal
 

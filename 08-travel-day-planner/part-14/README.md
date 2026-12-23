@@ -1,24 +1,24 @@
-# Part 14: Connect the Gemini AI
+# Part 14: Gemini makes the day plan
 
-**Project:** AI Travel Day Planner | **Day 14 of 20** | Slides: `lesson-14.pptx` | Task: `TASK.txt`
+**Project:** AI Travel Day Planner | **Day 14 of 21** | Slides: `lesson-14.pptx` | Task: `TASK.txt`
 
 ## Goal
 
-Ask Gemini for travel tips, and use ready-made tips when there is no key or internet.
+Let Gemini choose the places and their order, and check every stop with our own planner.
 
 After this part you can:
 
-- Keep an API key secret in .env
-- Call an AI API from Python
-- Handle errors with a fallback
+- Send a clear prompt and get JSON back
+- Check an AI answer before you use it
+- Fall back to our own planner without a key
 
 ## The idea in simple words
 
-Calling an API is like phoning a friend who lives in that city. If nobody picks up, you open your own notes, which is our demo mode.
+Gemini is like a clever friend who suggests a day out. You still look at the clock, the ticket prices and your wallet before you say yes.
 
-- **API key:** A password for a service. Never put it in code or on GitHub.
-- **Prompt:** The instruction we send to the AI. Clear prompts give better answers.
-- **Fallback:** A second plan that keeps the app working when the first one fails.
+- **Structured output:** We send a schema, so the AI answers with JSON and not with a long text.
+- **Validation:** Checking the answer. An AI can make mistakes with time and money.
+- **Fallback:** Our planner from Part 13 makes the plan when there is no key or no internet.
 
 ## Run this part
 
@@ -57,9 +57,10 @@ Open http://127.0.0.1:8000/trips/add/ in your browser.
 2. Copy `.env.example` to `.env`.
 3. Optional: get a free key from https://aistudio.google.com/ and paste it after `GEMINI_API_KEY=`.
 4. Load `.env` in settings.
-5. Write `services/ai.py`.
-6. Show the tips in `_plan.html`.
-7. Privacy: on the free plan, Google may use what you send to improve its products. Never send real personal details.
+5. Write `services/ai.py` with the prompt and the schema.
+6. Add `follow_order` to `services/planner.py`.
+7. Show the reasons and tips in `_plan.html`.
+8. Privacy: on the free plan, Google may use what you send to improve its products. Never send real personal details.
 
 ## Files in this part
 
@@ -69,75 +70,90 @@ Open http://127.0.0.1:8000/trips/add/ in your browser.
 | `config/settings.py` | changed |
 | `requirements.txt` | changed |
 | `travel/services/ai.py` | new |
+| `travel/services/planner.py` | changed |
+| `travel/static/travel/style.css` | changed |
+| `travel/static/travel/wait.js` | new |
 | `travel/templates/travel/_plan.html` | changed |
+| `travel/templates/travel/base.html` | changed |
+| `travel/templates/travel/trip_detail.html` | changed |
 | `travel/views.py` | changed |
 
 ## Code explained
 
-### Try Gemini, then demo
+### Ask, read, check
 
 `travel/services/ai.py`
 
 ```python
-def get_tips(city, stops):
-    """Returns (tips, source). Source is "gemini" or "demo"."""
-    if settings.GEMINI_API_KEY:
-        try:
-            return ask_gemini(build_prompt(city, stops)), "gemini"
-        except (requests.RequestException, ValueError) as error:
-            # Log only the error type, so private data never reaches the logs.
-            logger.warning("Gemini failed: %s", type(error).__name__)
-    return demo_tips(city, stops), "demo"
+def ask_for_plan(trip):
+    places = list(trip.places())
+    if not places:
+        raise ValueError("There is no place to choose from")
+    answer = json.loads(ask_gemini(build_prompt(trip, places)))
+    order, tips = read_plan(answer, places)
+    plan = follow_order(trip, order)
+    if not plan["stops"]:
+        raise ValueError("No stop of this plan is possible")
+    chosen = {place.pk for place in order}
+    plan["skipped"] += [{"name": place.name, "reason": "Gemini did not choose it"}
+                        for place in places if place.pk not in chosen]
+    return {**plan, "tips": tips}
 ```
 
-- No key means demo mode.
-- Any network or answer problem also ends in demo mode.
-- The page never crashes because of the AI.
+- Gemini gives the order. `follow_order` does the real time and money sums.
+- If no stop is possible, we use our own planner.
 
-### The API call
+### Never trust the answer
 
 `travel/services/ai.py`
 
 ```python
-def ask_gemini(prompt):
-    response = requests.post(
-        API_URL,
-        headers={"x-goog-api-key": settings.GEMINI_API_KEY},
-        json={"model": settings.GEMINI_MODEL, "input": prompt, "store": False},
-        timeout=30,
-    )
-    response.raise_for_status()
-    return read_answer(response.json())
+def read_plan(answer, places):
+    """Never trust an AI answer: unknown and repeated places are left out."""
+    left = {place.pk: place for place in places}
+    order = []
+    try:
+        for stop in answer["stops"]:
+            place = left.pop(stop["place"], None)
+            if place:
+                place.why = str(stop["why"])[:200]
+                order.append(place)
+        tips = [str(tip)[:300] for tip in answer["tips"]][:4]
+    except (KeyError, TypeError) as error:
 ```
 
-- The key goes in a header, not in the address.
-- `timeout` stops us from waiting forever.
-- `store: False` asks Google not to keep the chat for later use.
+- `pop` allows each place only once.
+- A place that is not in our list is ignored.
 
-### A clear and private prompt
+### Check every stop
 
-`travel/services/ai.py`
+`travel/services/planner.py`
 
 ```python
-def build_prompt(city, stops):
-    # We send place names and times. We never send the user's name, date or start point.
-    lines = [f"{stop['enter']} to {stop['leave']}: {stop['name']}" for stop in stops]
-    return (
-        f"You are a friendly local guide in {city}, India.\n"
-        "Here is a one-day plan:\n" + "\n".join(lines) + "\n"
-        "Give 4 short, practical tips in simple English, under 120 words. "
-        "Do not invent prices or timings. Use plain text without Markdown."
-    )
+def follow_order(trip, places):
+    """Walks through the places in this order. A stop that breaks a limit is left out."""
+    here, now = (trip.start_lat, trip.start_lng), to_minutes(trip.start_time)
+    money, end = trip.budget, to_minutes(trip.end_time)
+    stops, skipped = [], []
+    for place in places:
+        stop = visit(place, here, now)
+        reason = problem(stop, money, end)
+        if reason:
+            skipped.append({"name": place.name, "reason": reason})
+            continue
+        stops.append(stop)
+        here, now = (place.lat, place.lng), stop["leave"]
+        money -= stop["cost"]
 ```
 
-- We send only place names and times.
-- We ask the AI not to invent prices.
+- The same three limits as before: closing time, end time and money.
+- A stop that breaks a limit is left out with a reason.
 
 ## Expected output
 
-- Without a key: ready-made tips with a Demo mode badge
-- With a key: tips with a Written by Gemini AI badge
-- The page works even when the internet is off
+- Without a key: a plan from our own planner with the label Demo answer
+- With a key: a plan with the label Gemini answer and a reason for every stop
+- The cost never goes over the budget, even if the AI makes a mistake
 
 ![Part 14 output](screenshot.png)
 
@@ -145,19 +161,19 @@ def build_prompt(city, stops):
 
 | Problem | Fix |
 |---|---|
-| Demo mode is still showing with a key | The file must be named `.env`, not `.env.txt`. Restart the server and read the terminal. |
+| Demo answer is still showing with a key | The file must be named `.env`, not `.env.txt`. Restart the server and read the terminal. |
 | `404` from Gemini | The model name is old. Choose a current one and change `GEMINI_MODEL` in `.env`. |
 | The key was uploaded to GitHub | Delete that key in Google AI Studio immediately and make a new one. |
 
 ## Quick quiz
 
-1. Why is the key in .env?
+1. Why do we check the plan again in Python?
 
-   <details><summary>Answer</summary>To keep it out of the code and GitHub.</details>
+   <details><summary>Answer</summary>An AI can make mistakes with time and money.</details>
 
-2. What is a fallback?
+2. What does the schema do?
 
-   <details><summary>Answer</summary>A second plan used when the first one fails.</details>
+   <details><summary>Answer</summary>It tells the AI the exact shape of the JSON answer.</details>
 
 3. Why do we not send the start point to the AI?
 

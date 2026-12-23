@@ -1,6 +1,6 @@
 # Part 16: Search, filters and pagination
 
-**Project:** AI Resume Skill-Gap Analyzer | **Day 16 of 20** | Slides: `lesson-16.pptx` | Task: `TASK.txt`
+**Project:** AI Resume Skill-Gap Analyzer | **Day 16 of 21** | Slides: `lesson-16.pptx` | Task: `TASK.txt`
 
 ## Goal
 

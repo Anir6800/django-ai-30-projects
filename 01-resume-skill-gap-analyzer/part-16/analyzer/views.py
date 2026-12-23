@@ -4,10 +4,11 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from .forms import AnalyzeForm, JobForm, ResumeForm, SignUpForm
 from .models import Analysis, JobDescription, Resume
-from .services.analysis import run_analysis
+from .services.analysis import renew_advice, run_analysis
 
 
 def home(request):
@@ -147,6 +148,17 @@ def analysis_list(request):
 def analysis_detail(request, pk):
     analysis = get_object_or_404(Analysis, pk=pk, owner=request.user)
     return render(request, "analyzer/analysis_detail.html", {"result": analysis})
+
+
+@login_required
+@require_POST
+def analysis_renew(request, pk):
+    analysis = get_object_or_404(Analysis, pk=pk, owner=request.user)
+    if renew_advice(analysis):
+        messages.success(request, "Gemini wrote a new plan.")
+    else:
+        messages.info(request, "Gemini is not available. Add a key in .env or try again later.")
+    return redirect("analysis_detail", pk=analysis.pk)
 
 
 @login_required

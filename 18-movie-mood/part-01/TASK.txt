@@ -1,6 +1,6 @@
 ============================================================
 MOVIE MOOD RECOMMENDATION APP
-DAY 1 OF 20: SET UP PYTHON AND DJANGO
+DAY 1 OF 21: SET UP PYTHON AND DJANGO
 ============================================================
 
 GOAL

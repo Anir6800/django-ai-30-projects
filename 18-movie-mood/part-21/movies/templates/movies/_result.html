@@ -1,0 +1,24 @@
+{% if result.source == "tmdb" %}
+<p><span class="badge text-bg-light border">Real films from TMDB</span>
+  <small class="text-secondary d-block mt-1">
+    This product uses the TMDB API but is not endorsed or certified by TMDB.</small></p>
+{% else %}
+<p><span class="badge text-bg-light border">Demo mode</span>
+  <small class="text-secondary">These films are invented or added by you.</small></p>
+{% endif %}
+{% for item in result.items %}
+<div class="card card-body mb-3 pick-row">
+  <div class="poster genre-{{ item.genre|slugify }}" aria-hidden="true"></div>
+  <div class="flex-grow-1">
+    <a class="fw-semibold fs-5" href="{% if item.link %}{{ item.link }}{% else %}{% url 'movie_detail' item.id %}{% endif %}">{{ item.title }}</a>
+    <div class="small">
+          {{ item.genre }} | {{ item.language }} {% if item.minutes %}| {{ item.minutes }} min{% endif %}
+          {% if item.link %}| {{ item.year|default:'' }}{% endif %}
+    </div>
+    <ul class="small mb-0 mt-2">{% for reason in item.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+  </div>
+  <strong class="score" aria-label="Score {{ item.score }} percent">{{ item.score }}%</strong>
+</div>
+{% empty %}
+<div class="alert alert-info">No film fits. Choose another mood, genre or language.</div>
+{% endfor %}

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Usage: check_part.sh p01 7   Runs one part from a clean copy with a new database, then takes its screenshot.
 set -eo pipefail
-HERE="$(cd "$(dirname "$0")" && pwd)"; N=$(printf %02d "$2"); PORT=$((8100 + 10#${1#p} * 20 + 10#$N)); PY="${PY:-python}"
+HERE="$(cd "$(dirname "$0")" && pwd)"; N=$(printf %02d "$2"); PORT=$((8100 + 10#${1#p} * 25 + 10#$N)); PY="${PY:-python}"
 meta() { "$PY" -c "import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]])" "$HERE/$1/meta.json" "$2"; }
 SEED="$(meta $1 seed_line)"; APP="$(meta $1 app)"; SHELL_CODE="$(meta $1 shell_code)"
 SRC="$HERE/../$("$PY" -c "import json,sys;print(json.load(open(sys.argv[1]))['folder'])" "$HERE/$1/meta.json")/part-$N"
@@ -21,4 +21,11 @@ if [ "$2" -ge 19 ]; then
 fi
 "$PY" manage.py runserver --noreload $PORT > server.log 2>&1 & PID=$!
 for i in $(seq 40); do curl -s -o /dev/null "127.0.0.1:$PORT/" && break; sleep .25; done
+if [ "$2" -eq 21 ]; then
+  FP=$((PORT + 1000)); PY_ABS="$(command -v "$PY")"; "$PY_ABS" "$HERE/fake_gemini.py" runserver --noreload $FP > fake.log 2>&1 & FAKE=$!
+  trap 'kill $PID $FAKE 2>/dev/null || true; rm -rf "$T"' EXIT
+  for i in $(seq 40); do curl -s -o /dev/null "127.0.0.1:$FP/" && break; sleep .25; done
+  node "$HERE/chatshot.js" $PORT $FP "$SRC/screenshot.png" || { tail -20 fake.log; exit 1; }
+  exit 0
+fi
 PART_DIR="$T" TERMINAL="$T/term.txt" node "$HERE/$1/shots.js" "$2" $PORT "$SRC/screenshot.png" || { tail -20 server.log; exit 1; }

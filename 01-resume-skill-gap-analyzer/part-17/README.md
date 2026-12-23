@@ -1,6 +1,6 @@
 # Part 17: Dashboard and charts
 
-**Project:** AI Resume Skill-Gap Analyzer | **Day 17 of 20** | Slides: `lesson-17.pptx` | Task: `TASK.txt`
+**Project:** AI Resume Skill-Gap Analyzer | **Day 17 of 21** | Slides: `lesson-17.pptx` | Task: `TASK.txt`
 
 ## Goal
 

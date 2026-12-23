@@ -1,6 +1,6 @@
 # Part 08: Forms: add a job
 
-**Project:** AI Resume Skill-Gap Analyzer | **Day 8 of 20** | Slides: `lesson-08.pptx` | Task: `TASK.txt`
+**Project:** AI Resume Skill-Gap Analyzer | **Day 8 of 21** | Slides: `lesson-08.pptx` | Task: `TASK.txt`
 
 ## Goal
 

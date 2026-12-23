@@ -1,6 +1,6 @@
 # Part 13: Main logic: score the films
 
-**Project:** Movie Mood Recommendation App | **Day 13 of 20** | Slides: `lesson-13.pptx` | Task: `TASK.txt`
+**Project:** Movie Mood Recommendation App | **Day 13 of 21** | Slides: `lesson-13.pptx` | Task: `TASK.txt`
 
 ## Goal
 
@@ -67,6 +67,7 @@ Open http://127.0.0.1:8000/pick/ in your browser.
 | `movies/forms.py` | changed |
 | `movies/services/__init__.py` | new |
 | `movies/services/picker.py` | new |
+| `movies/static/movies/style.css` | changed |
 | `movies/templates/movies/_result.html` | new |
 | `movies/templates/movies/base.html` | changed |
 | `movies/templates/movies/home.html` | changed |

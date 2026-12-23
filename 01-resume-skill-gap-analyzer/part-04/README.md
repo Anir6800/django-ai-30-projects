@@ -1,16 +1,16 @@
 # Part 04: Static files and home page design
 
-**Project:** AI Resume Skill-Gap Analyzer | **Day 4 of 20** | Slides: `lesson-04.pptx` | Task: `TASK.txt`
+**Project:** AI Resume Skill-Gap Analyzer | **Day 4 of 21** | Slides: `lesson-04.pptx` | Task: `TASK.txt`
 
 ## Goal
 
-Add your own CSS file and turn the home page into a clean landing page.
+Add your own CSS file and make the app look like a printed CV.
 
 After this part you can:
 
 - Store CSS as a static file
 - Load it in the base template
-- Build a hero section and cards
+- Design a CV page with a side column
 
 ## The idea in simple words
 
@@ -54,8 +54,9 @@ Open http://127.0.0.1:8000/ in your browser.
 
 1. Create `analyzer/static/analyzer/style.css`.
 2. Add `{% load static %}` at the top of `base.html`.
-3. Link the CSS after the Bootstrap link.
-4. Redesign `home.html` with a hero and three cards.
+3. Link the fonts and your CSS after the Bootstrap link.
+4. Put the menu and the page inside `<div class="sheet">`.
+5. Redesign `home.html` with steps on the left and skills on the right.
 
 ## Files in this part
 
@@ -68,64 +69,66 @@ Open http://127.0.0.1:8000/ in your browser.
 
 ## Code explained
 
-### Brand colours
+### Our colours
 
 `analyzer/static/analyzer/style.css`
 
 ```css
 :root {
-  --brand: #0f766e;
-  --brand-dark: #134e4a;
-  --soft: #f0fdfa;
+  --brand: #b45309;
+  --brand-dark: #1e2a3a;
+  --soft: #fdf6ec;
+  --ink: #26303b;
+  --line: #d9d2c5;
 }
 ```
 
 - Colours are saved once in `:root`.
 - Use them anywhere with `var(--brand)`.
 
-### Richer data
+### The side column
 
-`analyzer/views.py`
+`analyzer/static/analyzer/style.css`
 
-```python
-def home(request):
-    steps = [
-        {"title": "Upload your resume", "text": "PDF or text file."},
-        {"title": "Choose a job", "text": "Use a sample or add your own."},
-        {"title": "See the gap", "text": "Get a score and missing skills."},
-    ]
-    return render(request, "analyzer/home.html", {"steps": steps})
+```css
+@media (min-width: 992px) {
+  .sheet { display: grid; grid-template-columns: 250px 1fr; }
+  .navbar { padding: 2.2rem 1rem; }
+  .navbar > .container,
+  .navbar .navbar-collapse { display: block !important; padding: 0; }
+  .navbar .navbar-nav { flex-direction: column; margin: 1.5rem 0; }
+  .site-footer { grid-column: 2; }
+  .navbar-nav .nav-link { padding: .5rem .6rem; border-left: 3px solid transparent; }
+  .navbar-nav .nav-link:hover { border-color: #f59e0b; background: #33425a; }
+  main { padding: 2.5rem 3rem !important; }
 ```
 
-- Each step is now a dictionary.
-- The template reads it with `step.title`.
+- On a wide screen, `grid` puts the menu on the left and the page on the right.
+- On a phone, the normal Bootstrap menu stays.
 
-### One card per step
+### Steps like a work history
 
 `analyzer/templates/analyzer/home.html`
 
 ```html
-{% for step in steps %}
-<div class="col-md-4">
-  <div class="card h-100">
-    <div class="card-body">
-      <div class="step-number mb-3">{{ forloop.counter }}</div>
-      <h2 class="h5">{{ step.title }}</h2>
-      <p class="mb-0 text-secondary">{{ step.text }}</p>
-    </div>
-  </div>
-</div>
-{% endfor %}
+<ol class="history">
+  {% for step in steps %}
+  <li>
+    <strong>{{ step.title }}</strong>
+    <div>{{ step.text }}</div>
+  </li>
+  {% endfor %}
+</ol>
 ```
 
-- `forloop.counter` gives 1, 2, 3.
-- `h-100` makes all cards equal in height.
+- The loop makes one list item for each step.
+- CSS adds the line and the small circles.
 
 ## Expected output
 
-- The menu is dark teal
-- A light teal box shows the headline and button
-- Three numbered cards are side by side
+- The app looks like a white CV page on a desk
+- The menu is a dark column on the left
+- An example skill list and a stamp are on the right
 
 ![Part 4 output](screenshot.png)
 

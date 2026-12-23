@@ -4,8 +4,10 @@
 
 {% block content %}
 <a href="{% url 'movie_list' %}">Back to films</a>
-<div class="card mt-3">
-  <div class="card-body">
+<div class="row g-4 mt-1">
+  <div class="col-md-4"><div class="card poster genre-{{ movie.get_genre_display|slugify }}"><div class="card-body">
+    <h2>{{ movie.title }}</h2></div></div></div>
+  <div class="col-md-8">
     <h1 class="h3">{{ movie.title }}</h1>
     <p class="text-secondary">
       {{ movie.get_genre_display }} | {{ movie.get_language_display }}

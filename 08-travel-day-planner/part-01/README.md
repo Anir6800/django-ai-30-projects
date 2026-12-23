@@ -1,6 +1,6 @@
 # Part 01: Set up Python and Django
 
-**Project:** AI Travel Day Planner | **Day 1 of 20** | Slides: `lesson-01.pptx` | Task: `TASK.txt`
+**Project:** AI Travel Day Planner | **Day 1 of 21** | Slides: `lesson-01.pptx` | Task: `TASK.txt`
 
 ## Goal
 

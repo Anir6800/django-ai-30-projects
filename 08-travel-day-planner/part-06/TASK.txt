@@ -1,6 +1,6 @@
 ============================================================
 AI TRAVEL DAY PLANNER
-DAY 6 OF 20: ADMIN PANEL AND SAMPLE DATA
+DAY 6 OF 21: ADMIN PANEL AND SAMPLE DATA
 ============================================================
 
 GOAL

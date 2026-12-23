@@ -1,6 +1,6 @@
 # Part 08: Forms: add a place
 
-**Project:** AI Travel Day Planner | **Day 8 of 20** | Slides: `lesson-08.pptx` | Task: `TASK.txt`
+**Project:** AI Travel Day Planner | **Day 8 of 21** | Slides: `lesson-08.pptx` | Task: `TASK.txt`
 
 ## Goal
 

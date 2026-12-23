@@ -19,5 +19,6 @@ urlpatterns = [
     path("analyze/", views.analyze, name="analyze"),
     path("history/", views.analysis_list, name="analysis_list"),
     path("history/<int:pk>/", views.analysis_detail, name="analysis_detail"),
+    path("history/<int:pk>/renew/", views.analysis_renew, name="analysis_renew"),
     path("history/<int:pk>/delete/", views.analysis_delete, name="analysis_delete"),
 ]

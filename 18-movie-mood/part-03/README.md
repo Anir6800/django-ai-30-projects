@@ -1,6 +1,6 @@
 # Part 03: Templates and Bootstrap layout
 
-**Project:** Movie Mood Recommendation App | **Day 3 of 20** | Slides: `lesson-03.pptx` | Task: `TASK.txt`
+**Project:** Movie Mood Recommendation App | **Day 3 of 21** | Slides: `lesson-03.pptx` | Task: `TASK.txt`
 
 ## Goal
 

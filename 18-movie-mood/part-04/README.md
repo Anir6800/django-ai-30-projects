@@ -1,16 +1,16 @@
 # Part 04: Static files and home page design
 
-**Project:** Movie Mood Recommendation App | **Day 4 of 20** | Slides: `lesson-04.pptx` | Task: `TASK.txt`
+**Project:** Movie Mood Recommendation App | **Day 4 of 21** | Slides: `lesson-04.pptx` | Task: `TASK.txt`
 
 ## Goal
 
-Add your own CSS file and turn the home page into a clean landing page.
+Add your own CSS file and make the app look like a dark cinema.
 
 After this part you can:
 
 - Store CSS as a static file
 - Load it in the base template
-- Build a hero section and cards
+- Design a cinema sign and a strip of film
 
 ## The idea in simple words
 
@@ -54,8 +54,9 @@ Open http://127.0.0.1:8000/ in your browser.
 
 1. Create `movies/static/movies/style.css`.
 2. Add `{% load static %}` at the top of `base.html`.
-3. Link the CSS after the Bootstrap link.
-4. Redesign `home.html` with a hero and three cards.
+3. Add `data-bs-theme="dark"` to the html tag, so Bootstrap uses dark colours.
+4. Link the fonts and your CSS after the Bootstrap link.
+5. Redesign `home.html` with a lit sign and a strip of film.
 
 ## Files in this part
 
@@ -68,64 +69,61 @@ Open http://127.0.0.1:8000/ in your browser.
 
 ## Code explained
 
-### Brand colours
+### Our colours
 
 `movies/static/movies/style.css`
 
 ```css
 :root {
-  --brand: #be123c;
-  --brand-dark: #881337;
-  --soft: #fff1f2;
+  --brand: #c1121f;
+  --brand-dark: #6a040f;
+  --soft: #2a1a1d;
+  --light: #ffcf56;
+  --hall: #120d10;
 }
 ```
 
 - Colours are saved once in `:root`.
 - Use them anywhere with `var(--brand)`.
 
-### Richer data
+### The sign with lights
 
-`movies/views.py`
+`movies/static/movies/style.css`
 
-```python
-def home(request):
-    steps = [
-        {"title": "Choose a mood", "text": "Funny, exciting, relaxing or more."},
-        {"title": "Set your limits", "text": "Genre, language and free time."},
-        {"title": "Get films", "text": "See a score and the reasons."},
-    ]
-    return render(request, "movies/home.html", {"steps": steps})
+```css
+.marquee {
+  padding: 3rem 2rem; border: 10px dotted var(--light); border-radius: 1rem;
+  background: #fff8e7; color: #1b1215; text-align: center;
+  box-shadow: 0 0 60px rgb(255 207 86 / 35%);
+}
 ```
 
-- Each step is now a dictionary.
-- The template reads it with `step.title`.
+- A thick dotted border looks like small light bulbs.
+- `box-shadow` makes the warm light around the sign.
 
-### One card per step
+### Steps on a strip of film
 
 `movies/templates/movies/home.html`
 
 ```html
-{% for step in steps %}
-<div class="col-md-4">
-  <div class="card h-100">
-    <div class="card-body">
-      <div class="step-number mb-3">{{ forloop.counter }}</div>
-      <h2 class="h5">{{ step.title }}</h2>
-      <p class="mb-0 text-secondary">{{ step.text }}</p>
-    </div>
-  </div>
-</div>
-{% endfor %}
+<ol class="film">
+  {% for step in steps %}
+  <li>
+    <h2 class="h3">Scene {{ forloop.counter }}: {{ step.title }}</h2>
+    <p class="mb-0">{{ step.text }}</p>
+  </li>
+  {% endfor %}
+</ol>
 ```
 
-- `forloop.counter` gives 1, 2, 3.
-- `h-100` makes all cards equal in height.
+- `forloop.counter` gives 1, 2, 3 for the scene number.
+- CSS draws the holes of the film strip.
 
 ## Expected output
 
-- The menu is dark red
-- A light pink box shows the headline and button
-- Three numbered cards are side by side
+- The page is dark, with a red curtain above the menu
+- The headline is on a cinema sign with yellow lights
+- Three scenes are on one strip of film
 
 ![Part 4 output](screenshot.png)
 

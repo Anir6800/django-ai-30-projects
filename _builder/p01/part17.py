@@ -29,7 +29,7 @@ def dashboard_stats(user):
         },
     }
 ''')
-    o.replace(V, "import run_analysis\n", "import run_analysis\nfrom .services.stats import dashboard_stats\n")
+    o.replace(V, "run_analysis\n", "run_analysis\nfrom .services.stats import dashboard_stats\n")
     o.append(V, '''
 
 @login_required

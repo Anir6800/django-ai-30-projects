@@ -1,6 +1,6 @@
 # Part 15: Save results and show history
 
-**Project:** AI Resume Skill-Gap Analyzer | **Day 15 of 20** | Slides: `lesson-15.pptx` | Task: `TASK.txt`
+**Project:** AI Resume Skill-Gap Analyzer | **Day 15 of 21** | Slides: `lesson-15.pptx` | Task: `TASK.txt`
 
 ## Goal
 

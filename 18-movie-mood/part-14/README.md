@@ -1,6 +1,6 @@
 # Part 14: Connect real films from TMDB
 
-**Project:** Movie Mood Recommendation App | **Day 14 of 20** | Slides: `lesson-14.pptx` | Task: `TASK.txt`
+**Project:** Movie Mood Recommendation App | **Day 14 of 21** | Slides: `lesson-14.pptx` | Task: `TASK.txt`
 
 ## Goal
 

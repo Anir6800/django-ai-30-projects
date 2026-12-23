@@ -31,8 +31,8 @@ class PlanSerializer(serializers.ModelSerializer):
     class Meta:
         model = Plan
         fields = ["id", "trip", "stops", "skipped", "total_cost", "total_km",
-                  "tips", "tips_source", "created_at"]
-        read_only_fields = ["stops", "skipped", "total_cost", "total_km", "tips", "tips_source"]
+                  "tips", "source", "created_at"]
+        read_only_fields = ["stops", "skipped", "total_cost", "total_km", "tips", "source"]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

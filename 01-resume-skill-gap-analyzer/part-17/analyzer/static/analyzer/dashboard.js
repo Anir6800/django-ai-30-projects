@@ -1,4 +1,4 @@
-const BRAND = "#0f766e";
+const BRAND = "#b45309";
 
 function readData(id) {
   const element = document.getElementById(id);

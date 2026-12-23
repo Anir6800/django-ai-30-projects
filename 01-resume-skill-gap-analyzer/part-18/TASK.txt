@@ -1,6 +1,6 @@
 ============================================================
 AI RESUME SKILL-GAP ANALYZER
-DAY 18 OF 20: BUILD A REST API
+DAY 18 OF 21: BUILD A REST API
 ============================================================
 
 GOAL

@@ -1,0 +1,15 @@
+Asha Sample
+Computer Engineering student (this is a made-up person)
+
+SKILLS
+Python, HTML5, CSS, Bootstrap, JavaScript, SQL, Git, Excel
+
+PROJECTS
+College Event Website: built with HTML, CSS and Bootstrap.
+Library Fine Calculator: a Python program that uses SQLite.
+
+EDUCATION
+B.E. in Computer Engineering, 2027
+
+STRENGTHS
+Teamwork, communication

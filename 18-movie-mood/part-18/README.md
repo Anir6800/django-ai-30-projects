@@ -1,6 +1,6 @@
 # Part 18: Build a REST API
 
-**Project:** Movie Mood Recommendation App | **Day 18 of 20** | Slides: `lesson-18.pptx` | Task: `TASK.txt`
+**Project:** Movie Mood Recommendation App | **Day 18 of 21** | Slides: `lesson-18.pptx` | Task: `TASK.txt`
 
 ## Goal
 

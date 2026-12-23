@@ -1,6 +1,6 @@
 # Part 15: Save plans and show history
 
-**Project:** AI Travel Day Planner | **Day 15 of 20** | Slides: `lesson-15.pptx` | Task: `TASK.txt`
+**Project:** AI Travel Day Planner | **Day 15 of 21** | Slides: `lesson-15.pptx` | Task: `TASK.txt`
 
 ## Goal
 
@@ -82,13 +82,12 @@ Open http://127.0.0.1:8000/plans/ in your browser.
 
 ```python
 def save_plan(trip):
-    result = plan_trip(trip)
-    tips, source = get_tips(trip.city, result["stops"])
-    return Plan.objects.create(trip=trip, tips=tips, tips_source=source, **result)
+    plan, source = make_plan(trip)
+    return Plan.objects.create(trip=trip, source=source, **plan)
 ```
 
-- Plan, get tips, save.
-- `**result` fills stops, skipped, cost and distance.
+- Make the plan and save it.
+- `**plan` fills stops, skipped, cost, distance and tips.
 
 ### A very short view
 

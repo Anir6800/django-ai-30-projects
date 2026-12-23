@@ -1,0 +1,27 @@
+============================================================
+AI RESUME SKILL-GAP ANALYZER
+DAY 21 OF 21: AI CHAT WITH GEMINI
+============================================================
+
+GOAL
+Add a chat button to every page, so users can ask an AI about Skill-Gap Analyzer and its topic.
+
+YOUR TASK
+1. Add a chat button and a chat box to every page.
+2. Send the question to your own Django server, not directly to Gemini.
+3. Give the AI rules, so it talks only about your project's topic.
+4. Allow only logged-in users and 20 messages a day.
+5. Show a clear message when there is no key.
+
+YOU ARE DONE WHEN
+[ ] The key is not in the page source or in GitHub
+[ ] The chat refuses a question about another topic
+[ ] The chat works on a mobile screen
+[ ] All tests pass
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a Copy button to every answer.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 21: AI chat with Gemini"

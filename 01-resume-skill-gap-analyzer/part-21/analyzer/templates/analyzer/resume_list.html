@@ -1,0 +1,21 @@
+{% extends "analyzer/base.html" %}
+
+{% block title %}My resumes | Skill-Gap Analyzer{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">My resumes</h1>
+  <a class="btn btn-brand" href="{% url 'resume_upload' %}">Upload resume</a>
+</div>
+<div class="list-group">
+  {% for resume in resumes %}
+  <a class="list-group-item list-group-item-action d-flex justify-content-between"
+     href="{% url 'resume_detail' resume.pk %}">
+    <span>{{ resume.title }}</span>
+    <small class="text-secondary">{{ resume.uploaded_at|date:"d M Y" }}</small>
+  </a>
+  {% empty %}
+  <p>You have not uploaded a resume yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

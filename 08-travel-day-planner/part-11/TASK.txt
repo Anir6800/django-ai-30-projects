@@ -1,6 +1,6 @@
 ============================================================
 AI TRAVEL DAY PLANNER
-DAY 11 OF 20: PRIVATE DATA FOR EACH USER
+DAY 11 OF 21: PRIVATE DATA FOR EACH USER
 ============================================================
 
 GOAL

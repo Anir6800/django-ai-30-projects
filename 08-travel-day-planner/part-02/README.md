@@ -1,6 +1,6 @@
 # Part 02: Create an app, URLs and views
 
-**Project:** AI Travel Day Planner | **Day 2 of 20** | Slides: `lesson-02.pptx` | Task: `TASK.txt`
+**Project:** AI Travel Day Planner | **Day 2 of 21** | Slides: `lesson-02.pptx` | Task: `TASK.txt`
 
 ## Goal
 

@@ -4,6 +4,7 @@ from text import k
 def code(o):
     o = k.ops(o)
     o.write("travel/tests.py", '''
+import json
 from datetime import time, timedelta
 from unittest.mock import patch
 
@@ -19,7 +20,6 @@ from .services.distance import distance_km
 from .services.planner import plan_day
 
 START = (23.00, 72.50)
-STOPS = [{"name": "Old Fort", "interest": "History", "enter": "09:10", "leave": "10:10"}]
 
 
 def make_place(name, lat=23.01, **details):
@@ -56,7 +56,6 @@ class PlannerTests(SimpleTestCase):
         self.assertGreater(stop["wait"], 0)
 
 
-''' + kit.ai_tests('ai.get_tips("Testpur", STOPS)', "Old Fort").lstrip() + '''
 
 class DemoData:
     """Two users, two places and one trip for the tests below."""
@@ -98,7 +97,7 @@ class PageTests(DemoData, TestCase):
     def test_plan_is_saved(self):
         response = self.client.post(reverse("trip_detail", args=[self.trip.pk]), follow=True)
         self.assertContains(response, "Old Fort")
-        self.assertContains(response, "Demo mode")
+        self.assertContains(response, "Demo answer")
         self.assertEqual(len(Plan.objects.get().stops), 1)
 
     def test_past_date_is_refused(self):
@@ -112,6 +111,39 @@ class PageTests(DemoData, TestCase):
     def test_search(self):
         self.assertContains(self.client.get(reverse("place_list"), {"q": "fort"}), "Old Fort")
         self.assertContains(self.client.get(reverse("place_list"), {"q": "beach"}), "No places found.")
+
+
+@override_settings(GEMINI_API_KEY="test-key")
+class AiTests(DemoData, TestCase):
+    def fake(self, post, stops):
+        text = json.dumps({"stops": stops, "tips": ["Carry water"]})
+        post.return_value.json.return_value = {"steps": [
+            {"type": "model_output", "content": [{"type": "text", "text": text}]}]}
+
+    @patch("travel.services.ai.requests.post")
+    def test_gemini_plan_is_checked(self, post):
+        costly = make_place("Costly Museum", ticket=5000)
+        costly.save()
+        # The answer has a place that is too costly, an unknown place and a repeated place.
+        self.fake(post, [{"place": n, "why": "Nice"} for n in [costly.pk, self.fort.pk, 999, self.fort.pk]])
+        plan, source = ai.make_plan(self.trip)
+        self.assertEqual(source, "gemini")
+        self.assertEqual([stop["name"] for stop in plan["stops"]], ["Old Fort"])
+        self.assertEqual(plan["skipped"], [
+            {"name": "Costly Museum", "reason": "Not enough money left"}])
+        self.assertLessEqual(plan["total_cost"], self.trip.budget)
+
+    @patch("travel.services.ai.requests.post")
+    def test_wrong_answer_uses_demo(self, post):
+        self.fake(post, "no list here")
+        with self.assertLogs("travel.services.ai", "WARNING"):
+            self.assertEqual(ai.make_plan(self.trip)[1], "demo")
+
+    @patch("travel.services.ai.requests.post", side_effect=requests.ConnectionError)
+    def test_no_internet_uses_demo(self, post):
+        with self.assertLogs("travel.services.ai", "WARNING"):
+            plan, source = ai.make_plan(self.trip)
+        self.assertEqual((plan["stops"][0]["name"], source), ("Old Fort", "demo"))
 
 
 @override_settings(GEMINI_API_KEY="")

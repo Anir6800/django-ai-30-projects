@@ -10,7 +10,7 @@
 {% if result %}
   {% include "travel/_plan.html" %}
 {% else %}
-<form method="post" class="mb-3">
+<form method="post" class="mb-3" data-wait="Planning your day...">
   {% csrf_token %}
   <button class="btn btn-brand" type="submit">Make my plan</button>
 </form>

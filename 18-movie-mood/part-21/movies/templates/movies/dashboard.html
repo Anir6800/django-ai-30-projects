@@ -1,0 +1,40 @@
+{% extends "movies/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Movie Mood{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="card card-body h-100">
+    <span class="text-secondary">Films watched</span><strong class="fs-2">{{ stats.watched }}</strong></div></div>
+  <div class="col-md-3"><div class="card card-body h-100">
+    <span class="text-secondary">Hours watched</span><strong class="fs-2">{{ stats.hours }}</strong></div></div>
+  <div class="col-md-3"><div class="card card-body h-100">
+    <span class="text-secondary">Average rating</span><strong class="fs-2">{{ stats.average }}</strong></div></div>
+  <div class="col-md-3"><div class="card card-body h-100">
+    <span class="text-secondary">Want to watch</span><strong class="fs-2">{{ stats.waiting }}</strong></div></div>
+</div>
+
+{% if stats.watched %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Watched films by genre</h2>
+    <div class="chart-box"><canvas id="genre-chart" role="img" aria-label="Bar chart of genres"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Moods you ask for</h2>
+    <div class="chart-box"><canvas id="mood-chart" role="img" aria-label="Bar chart of moods"></canvas></div>
+  </div></div>
+</div>
+{{ stats.genre_chart|json_script:"genre-data" }}
+{{ stats.mood_chart|json_script:"mood-data" }}
+{% else %}
+<p>No watched films yet. <a href="{% url 'movie_list' %}">Choose a film and mark it as watched</a>.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'movies/dashboard.js' %}"></script>
+{% endblock %}

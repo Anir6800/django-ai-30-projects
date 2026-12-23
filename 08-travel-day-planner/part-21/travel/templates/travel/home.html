@@ -1,0 +1,27 @@
+{% extends "travel/base.html" %}
+
+{% block content %}
+<section class="ticket mt-3">
+  <div class="ticket-main">
+    <small>Day pass</small>
+    <h1 class="display-4 mb-2">Plan a full day trip in one minute</h1>
+    <p class="lead">Tell us your city, time and budget, and get a day plan with a map.</p>
+    <a class="btn btn-brand btn-lg" href="{% url 'place_list' %}">Browse places</a>
+  </div>
+  <div class="ticket-stub">
+    <small>From</small><strong>Your home</strong>
+    <small class="mt-2">To</small><strong>Any city</strong>
+    <small class="mt-2">Boarding</small><strong>09:00</strong>
+    <div class="barcode" aria-hidden="true"></div>
+  </div>
+</section>
+
+<ol class="route">
+  {% for step in steps %}
+  <li>
+    <h2 class="h4">{{ step.title }}</h2>
+    <p class="mb-0">{{ step.text }}</p>
+  </li>
+  {% endfor %}
+</ol>
+{% endblock %}

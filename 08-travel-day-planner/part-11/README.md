@@ -1,6 +1,6 @@
 # Part 11: Private data for each user
 
-**Project:** AI Travel Day Planner | **Day 11 of 20** | Slides: `lesson-11.pptx` | Task: `TASK.txt`
+**Project:** AI Travel Day Planner | **Day 11 of 21** | Slides: `lesson-11.pptx` | Task: `TASK.txt`
 
 ## Goal
 

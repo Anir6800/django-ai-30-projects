@@ -121,6 +121,7 @@ def main(pid):
     state = work / "state"
     state.mkdir(parents=True)
     decks = []
+    design = importlib.import_module("design") if (src / "design.py").exists() else None  # the project's own look
     for n in range(1, meta["parts"] + 1):
         f = src / f"part{n:02d}.py"
         if not f.exists():
@@ -129,11 +130,15 @@ def main(pid):
         mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
         ops = Ops(state)
         mod.code(ops)
+        if design:
+            design.apply(n, ops)
         subprocess.run([sys.executable, "manage.py", "check"], cwd=state, check=True, capture_output=True)
         r = subprocess.run([sys.executable, "manage.py", "makemigrations", "--check", "--dry-run"],
                            cwd=state, capture_output=True, text=True)
         assert r.returncode == 0, f"part {n}: missing migration\n{r.stdout}{r.stderr}"
         L = dict(mod.LESSON)
+        if design:
+            L.update(design.LESSONS.get(n, {}))
         L["snips"] = [dict(file=p, title=t, notes=notes, code=snippet(state, p, s, c))
                       for p, s, c, t, notes in L["code"]]
         dest = out / f"part-{n:02d}"

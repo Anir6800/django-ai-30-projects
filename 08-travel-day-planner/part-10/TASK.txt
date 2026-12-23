@@ -1,6 +1,6 @@
 ============================================================
 AI TRAVEL DAY PLANNER
-DAY 10 OF 20: SIGNUP, LOGIN AND LOGOUT
+DAY 10 OF 21: SIGNUP, LOGIN AND LOGOUT
 ============================================================
 
 GOAL

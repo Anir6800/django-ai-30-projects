@@ -1,0 +1,18 @@
+{% extends "movies/base.html" %}
+
+{% block content %}
+<section class="marquee mt-3">
+  <h1 class="display-2 mb-1">The right film for your mood</h1>
+  <p class="lead">Say how you feel and how much time you have. Get films with a clear reason for each one.</p>
+  <a class="btn btn-brand btn-lg" href="{% url 'pick' %}">Pick a film</a>
+</section>
+
+<ol class="film">
+  {% for step in steps %}
+  <li>
+    <h2 class="h3">Scene {{ forloop.counter }}: {{ step.title }}</h2>
+    <p class="mb-0">{{ step.text }}</p>
+  </li>
+  {% endfor %}
+</ol>
+{% endblock %}

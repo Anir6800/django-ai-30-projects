@@ -1,32 +1,64 @@
+/* The app looks like an airport: a black board for the menu and tickets for everything else. */
 :root {
-  --brand: #0369a1;
-  --brand-dark: #0c4a6e;
-  --soft: #f0f9ff;
+  --brand: #0b5cab;
+  --brand-dark: #0a2540;
+  --soft: #e3f1fb;
+  --sun: #ffd23f;
+  --sky: #bfe0f5;
 }
 
-body { background: #f8fafc; }
+body {
+  min-height: 100vh;
+  background: linear-gradient(var(--sky), #f3faff 32rem) no-repeat #f3faff;
+  color: #12263a;
+  font-family: "Barlow", sans-serif;
+  font-size: 1.05rem;
+}
 
-.navbar { background: var(--brand-dark); }
+h1, h2, h3, h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; }
 
-.btn-brand { background: var(--brand); color: white; }
+/* The departure board */
+.navbar { background: #111; border-bottom: 5px solid var(--sun); font-family: "Space Mono", monospace; }
+.navbar .navbar-brand { color: var(--sun); text-transform: uppercase; }
+.navbar .navbar-brand::before { content: "\2708  "; }
+.navbar .nav-link { color: #f5f5f5; text-transform: uppercase; font-size: .85rem; }
+.navbar .nav-link:hover { background: var(--sun); color: #111; }
+
+.btn-brand { background: var(--brand); color: white; font-weight: 600; }
 .btn-brand:hover { background: var(--brand-dark); color: white; }
 
-.hero {
-  background: var(--soft);
-  border: 1px solid #bae6fd;
-  border-radius: 1rem;
-  padding: 3rem 2rem;
+/* A ticket: the right part (stub) has a dashed line to tear */
+.ticket { display: flex; border-radius: 1rem; background: white; box-shadow: 0 12px 30px rgb(11 60 110 / 20%); }
+.ticket-main { flex: 1; padding: 2rem; }
+.ticket-stub {
+  position: relative; width: 15rem; padding: 2rem 1.5rem; border-left: 3px dashed #9db7cc;
+  border-radius: 0 1rem 1rem 0; background: var(--brand); color: white;
+}
+/* Two half circles that look like holes in the paper */
+.ticket-stub::before, .ticket-stub::after {
+  content: ""; position: absolute; left: -.95rem; width: 1.75rem; height: 1.75rem;
+  border-radius: 50%; background: #d3eaf8;
+}
+.ticket-stub::before { top: -.9rem; }
+.ticket-stub::after { bottom: -.9rem; }
+.ticket small { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
+.ticket-stub strong, .time { font-family: "Space Mono", monospace; }
+.barcode { height: 3rem; margin-top: 1rem; background: repeating-linear-gradient(90deg, white 0 3px, transparent 3px 5px, white 5px 6px, transparent 6px 11px); }
+
+.card { border: 0; border-top: 6px solid var(--brand); border-radius: .3rem .3rem 1rem 1rem; box-shadow: 0 4px 14px rgb(11 60 110 / 12%); }
+
+@media (max-width: 767px) {
+  .ticket { flex-direction: column; }
+  .ticket-stub { width: auto; border-left: 0; border-top: 3px dashed #9db7cc; border-radius: 0 0 1rem 1rem; }
+  .ticket-stub::before, .ticket-stub::after { display: none; }
 }
 
-.step-number {
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: var(--brand);
-  color: white;
-  display: grid;
-  place-items: center;
-  font-weight: bold;
+/* Three steps on one flight route */
+.route { display: flex; margin: 3rem 0 1rem; padding: 0; list-style: none; }
+.route li { position: relative; flex: 1; padding: 1.8rem 1rem 0; border-top: 3px dashed var(--brand); }
+.route li::before {
+  content: ""; position: absolute; top: -.85rem; left: 1rem; width: 1.5rem; height: 1.5rem;
+  border: 5px solid var(--brand); border-radius: 50%; background: white;
 }
-
-.card { border-color: #e2e8f0; border-radius: .75rem; }
+.route li:last-child::before { background: var(--sun); }
+@media (max-width: 767px) { .route { flex-direction: column; gap: 1.5rem; } }

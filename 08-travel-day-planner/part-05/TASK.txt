@@ -1,6 +1,6 @@
 ============================================================
 AI TRAVEL DAY PLANNER
-DAY 5 OF 20: MODELS AND MIGRATIONS
+DAY 5 OF 21: MODELS AND MIGRATIONS
 ============================================================
 
 GOAL

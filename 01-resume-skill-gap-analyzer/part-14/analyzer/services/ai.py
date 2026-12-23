@@ -12,11 +12,19 @@ def get_advice(job_title, result):
     """Returns (advice text, source). Source is "gemini" or "demo"."""
     if settings.GEMINI_API_KEY:
         try:
-            return ask_gemini(build_prompt(job_title, result)), "gemini"
+            return check_plan(ask_gemini(build_prompt(job_title, result))), "gemini"
         except (requests.RequestException, ValueError) as error:
             # Log only the error type, so private data never reaches the logs.
             logger.warning("Gemini failed: %s", type(error).__name__)
     return demo_advice(job_title, result), "demo"
+
+
+def check_plan(text):
+    """The page shows one line per week, so we want the four weeks and nothing else."""
+    weeks = [line.strip() for line in text.splitlines() if line.strip().startswith("Week ")]
+    if len(weeks) != 4:
+        raise ValueError("The plan does not have four weeks")
+    return "\n".join(weeks)
 
 
 def build_prompt(job_title, result):
@@ -26,7 +34,9 @@ def build_prompt(job_title, result):
         f"Target job: {job_title}\n"
         f"Skills the student has: {', '.join(result['matched']) or 'none'}\n"
         f"Missing skills: {', '.join(result['missing']) or 'none'}\n"
-        "Write a 4-week learning plan in simple English, under 150 words. "
+        "Write a 4-week learning plan in simple English. Write exactly 4 lines. "
+        "Start them with Week 1:, Week 2:, Week 3: and Week 4:. In each line "
+        "name one skill, what to learn and one small thing to build. "
         "Use plain text without Markdown."
     )
 

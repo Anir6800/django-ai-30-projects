@@ -1,6 +1,6 @@
 # Part 14: Connect the Gemini AI
 
-**Project:** AI Resume Skill-Gap Analyzer | **Day 14 of 20** | Slides: `lesson-14.pptx` | Task: `TASK.txt`
+**Project:** AI Resume Skill-Gap Analyzer | **Day 14 of 21** | Slides: `lesson-14.pptx` | Task: `TASK.txt`
 
 ## Goal
 
@@ -67,7 +67,11 @@ Open http://127.0.0.1:8000/analyze/ in your browser.
 |---|---|
 | `.env.example` | new |
 | `analyzer/services/ai.py` | new |
+| `analyzer/static/analyzer/style.css` | changed |
+| `analyzer/static/analyzer/wait.js` | new |
 | `analyzer/templates/analyzer/_result.html` | changed |
+| `analyzer/templates/analyzer/analyze.html` | changed |
+| `analyzer/templates/analyzer/base.html` | changed |
 | `analyzer/views.py` | changed |
 | `config/settings.py` | changed |
 | `requirements.txt` | changed |
@@ -83,7 +87,7 @@ def get_advice(job_title, result):
     """Returns (advice text, source). Source is "gemini" or "demo"."""
     if settings.GEMINI_API_KEY:
         try:
-            return ask_gemini(build_prompt(job_title, result)), "gemini"
+            return check_plan(ask_gemini(build_prompt(job_title, result))), "gemini"
         except (requests.RequestException, ValueError) as error:
             # Log only the error type, so private data never reaches the logs.
             logger.warning("Gemini failed: %s", type(error).__name__)
@@ -126,18 +130,20 @@ def build_prompt(job_title, result):
         f"Target job: {job_title}\n"
         f"Skills the student has: {', '.join(result['matched']) or 'none'}\n"
         f"Missing skills: {', '.join(result['missing']) or 'none'}\n"
-        "Write a 4-week learning plan in simple English, under 150 words. "
+        "Write a 4-week learning plan in simple English. Write exactly 4 lines. "
+        "Start them with Week 1:, Week 2:, Week 3: and Week 4:. In each line "
+        "name one skill, what to learn and one small thing to build. "
         "Use plain text without Markdown."
     )
 ```
 
 - We send skill names, not the resume.
-- We set the length, language and format.
+- We ask for exactly four lines, so `check_plan` can test the answer.
 
 ## Expected output
 
-- Without a key: a week-by-week plan with a Demo mode badge
-- With a key: a plan with a Written by Gemini AI badge
+- Without a key: a week-by-week plan with the label Demo answer
+- With a key: a plan with the label Gemini answer
 - The page works even when the internet is off
 
 ![Part 14 output](screenshot.png)
@@ -146,7 +152,7 @@ def build_prompt(job_title, result):
 
 | Problem | Fix |
 |---|---|
-| Demo mode is still showing with a key | The file must be named `.env`, not `.env.txt`. Restart the server and read the terminal. |
+| Demo answer is still showing with a key | The file must be named `.env`, not `.env.txt`. Restart the server and read the terminal. |
 | `404` from Gemini | The model name is old. Choose a current one and change `GEMINI_MODEL` in `.env`. |
 | The key was uploaded to GitHub | Delete that key in Google AI Studio immediately and make a new one. |
 
