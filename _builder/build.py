@@ -113,6 +113,7 @@ def task(meta, n, L):
 
 def main(pid):
     src = HERE / pid
+    sys.path[:0] = [str(HERE), str(src)]
     meta = json.loads((src / "meta.json").read_text())
     out = REPO / meta["folder"]
     work = Path(os.environ.get("WORK", "/tmp/django30")) / pid

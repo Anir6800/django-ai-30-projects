@@ -4,6 +4,8 @@ Compare a resume with a job description and find the missing skills.
 
 ![Finished project](part-20/screenshot.png)
 
+**Live demo:** https://django-ai-01-resume-skill-gap.vercel.app (login: `demo` / `demo-pass-123`)
+
 ## 20-day plan
 
 Every folder is a complete project that runs on its own.

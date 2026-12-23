@@ -8,9 +8,10 @@ rows = []
 for i, name in enumerate(NAMES, 1):
     m = HERE / f"p{i:02d}/meta.json"
     if not m.exists():
-        rows.append(f"| {i} | {name} | Coming soon |"); continue
-    meta = json.loads(m.read_text()); rows.append(f"| {i} | [{name}]({meta['folder']}/README.md) | Ready |")
+        rows.append(f"| {i} | {name} | Coming soon | |"); continue
+    meta = json.loads(m.read_text()); rows.append(f"| {i} | [{name}]({meta['folder']}/README.md) | Ready | {('[Open demo](' + meta['demo'] + ')') if meta.get('demo') else ''} |")
     o = [f"# {name}", "", meta["tagline"] + ".", "", f"![Finished project]({'part-%02d' % meta['parts']}/screenshot.png)", "",
+         *([f"**Live demo:** {meta['demo']} (login: `demo` / `demo-pass-123`)", ""] if meta.get("demo") else []),
          "## 20-day plan", "", "Every folder is a complete project that runs on its own.", "", "| Day | Lesson | Slides | Task |", "|---|---|---|---|"]
     for n in range(1, meta["parts"] + 1):
         spec = importlib.util.spec_from_file_location("x", HERE / f"p{i:02d}/part{n:02d}.py"); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
@@ -19,9 +20,10 @@ for i, name in enumerate(NAMES, 1):
     (REPO / meta["folder"] / "README.md").write_text("\n".join(o))
 (REPO / "README.md").write_text("\n".join(["# 30 Django AI Projects for a One-Month Internship", "",
  "Each project is taught in 20 parts, one for each working day, from setup to the final presentation.", "",
- "| No. | Project | Status |", "|---|---|---|", *rows, "", "## How to use", "",
+ "| No. | Project | Status | Live demo |", "|---|---|---|---|", *rows, "", "## How to use", "",
  "1. Teach with the day's `lesson-XX.pptx`. Teaching notes and quiz answers are in the speaker notes.",
  "2. Give students the day's `TASK.txt`. It has no solution.", "3. Compare their work with the code in that day's folder.",
  "4. `README.md` in each part explains the code in simple English.", "",
+ "**Live demos** share one public login (`demo` / `demo-pass-123`) and reset often. Never enter real personal details.", "",
  "**Needs:** Python 3.10 or newer. AI keys are optional because every AI feature has a demo mode.", "",
  "The `_builder` folder is only for the author. It creates the part folders and slides. Students can ignore it.", ""]))

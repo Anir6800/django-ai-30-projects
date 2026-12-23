@@ -22,8 +22,9 @@ SECURE_SSL_REDIRECT = False
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = bool(os.getenv('VERCEL'))
 SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
 WHITENOISE_USE_FINDERS = True
-MEDIA_ROOT = Path('/tmp/media')
-DEMO_DB = Path('/tmp/demo.sqlite3')
+TMP = Path(os.getenv('DEMO_TMP', '/tmp'))
+MEDIA_ROOT = TMP / 'media'
+DEMO_DB = TMP / 'demo.sqlite3'
 if not DEMO_DB.exists():
     shutil.copy(BASE_DIR / 'demo.sqlite3', DEMO_DB)
     DEMO_DB.chmod(0o600)

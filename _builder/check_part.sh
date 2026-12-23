@@ -1,17 +1,20 @@
 #!/bin/bash
 # Usage: check_part.sh p01 7   Runs one part from a clean copy with a new database, then takes its screenshot.
 set -eo pipefail
-HERE="$(cd "$(dirname "$0")" && pwd)"; N=$(printf %02d "$2"); PORT=$((8100 + 10#$N)); PY="${PY:-python}"
+HERE="$(cd "$(dirname "$0")" && pwd)"; N=$(printf %02d "$2"); PORT=$((8100 + 10#${1#p} * 20 + 10#$N)); PY="${PY:-python}"
+meta() { "$PY" -c "import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]])" "$HERE/$1/meta.json" "$2"; }
+SEED="$(meta $1 seed_line)"; APP="$(meta $1 app)"; SHELL_CODE="$(meta $1 shell_code)"
 SRC="$HERE/../$("$PY" -c "import json,sys;print(json.load(open(sys.argv[1]))['folder'])" "$HERE/$1/meta.json")/part-$N"
 T=$(mktemp -d); trap 'kill $PID 2>/dev/null || true; rm -rf "$T"' EXIT
 cp -r "$SRC/." "$T"; cd "$T"
 "$PY" manage.py migrate > mig.txt
-[ "$2" -ge 6 ] && { "$PY" manage.py seed_demo > seed.txt; grep -q "41 skills, 5 jobs" seed.txt; "$PY" manage.py seed_demo | grep -q "41 skills, 5 jobs"; }
+[ "$2" -ge 6 ] && { "$PY" manage.py seed_demo > seed.txt; grep -q "$SEED" seed.txt; "$PY" manage.py seed_demo | grep -q "$SEED"; }
 [ "$2" -eq 6 ] && DJANGO_SUPERUSER_PASSWORD=learn-django-42 "$PY" manage.py createsuperuser --noinput --username teacher --email t@example.com
 if [ "$2" -eq 5 ]; then
-  { echo '$ python manage.py migrate'; grep analyzer mig.txt; echo; echo '$ python manage.py shell'
-    echo '>>> Skill.objects.create(name="Python")'; "$PY" manage.py shell -v 0 -c 'from analyzer.models import Skill; print(repr(Skill.objects.create(name="Python")))'
-    echo '>>> Skill.objects.all()'; "$PY" manage.py shell -v 0 -c 'from analyzer.models import Skill; print(Skill.objects.all())'; } > term.txt
+  { echo '$ python manage.py migrate'; grep "$APP" mig.txt; echo; echo '$ python manage.py shell'
+    M="${SHELL_CODE%%.*}"
+    echo ">>> $SHELL_CODE"; "$PY" manage.py shell -v 0 -c "from $APP.models import *; print(repr($SHELL_CODE))"
+    echo ">>> $M.objects.all()"; "$PY" manage.py shell -v 0 -c "from $APP.models import *; print($M.objects.all())"; } > term.txt
 fi
 if [ "$2" -ge 19 ]; then
   { echo '$ python manage.py test'; "$PY" -W ignore manage.py test 2>&1 | grep -v "pdf header\|EOF marker"; } > term.txt; grep -q "^OK" term.txt
