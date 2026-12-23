@@ -1,0 +1,26 @@
+from django.shortcuts import get_object_or_404, render
+
+from .models import JobDescription
+
+
+def home(request):
+    steps = [
+        {"title": "Upload your resume", "text": "PDF or text file."},
+        {"title": "Choose a job", "text": "Use a sample or add your own."},
+        {"title": "See the gap", "text": "Get a score and missing skills."},
+    ]
+    return render(request, "analyzer/home.html", {"steps": steps})
+
+
+def about(request):
+    return render(request, "analyzer/about.html")
+
+
+def job_list(request):
+    jobs = JobDescription.objects.all()
+    return render(request, "analyzer/job_list.html", {"jobs": jobs})
+
+
+def job_detail(request, pk):
+    job = get_object_or_404(JobDescription, pk=pk)
+    return render(request, "analyzer/job_detail.html", {"job": job})

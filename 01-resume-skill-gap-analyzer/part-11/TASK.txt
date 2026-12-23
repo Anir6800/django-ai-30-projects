@@ -1,0 +1,24 @@
+============================================================
+AI RESUME SKILL-GAP ANALYZER
+DAY 11 OF 20: PRIVATE DATA FOR EACH USER
+============================================================
+
+GOAL
+Connect every job to its owner, so users can see and change only their own data.
+
+YOUR TASK
+1. Add an owner to each job.
+2. Show users only sample jobs and their own jobs.
+3. Allow only the owner to edit or delete.
+4. Test with two different accounts.
+
+YOU ARE DONE WHEN
+[ ] User B gets a 404 when opening user A's job
+[ ] Sample jobs cannot be edited by normal users
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a My jobs page that shows only the user's own jobs.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 11: Private data for each user"

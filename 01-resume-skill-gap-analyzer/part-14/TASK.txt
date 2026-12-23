@@ -1,0 +1,25 @@
+============================================================
+AI RESUME SKILL-GAP ANALYZER
+DAY 14 OF 20: CONNECT THE GEMINI AI
+============================================================
+
+GOAL
+Ask Gemini for a learning plan, and use a demo answer when there is no key or internet.
+
+YOUR TASK
+1. Create a .env file and read it in settings.
+2. Write a function that asks Gemini for a learning plan.
+3. Write a demo answer for when there is no key.
+4. Show on the page which one was used.
+
+YOU ARE DONE WHEN
+[ ] The page works without a key
+[ ] .env is listed in .gitignore
+[ ] Turning off the internet does not crash the page
+
+EXTRA CHALLENGE (OPTIONAL)
+Change the prompt so the plan also suggests one mini project.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Connect the Gemini AI"

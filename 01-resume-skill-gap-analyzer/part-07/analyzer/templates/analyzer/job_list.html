@@ -1,0 +1,26 @@
+{% extends "analyzer/base.html" %}
+
+{% block title %}Jobs | Skill-Gap Analyzer{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Job descriptions</h1>
+</div>
+
+<div class="row g-3">
+  {% for job in jobs %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5 mb-1">{{ job.title }}</h2>
+        <p class="text-secondary mb-2">{{ job.company|default:"Company not given" }}</p>
+        <p>{{ job.description|truncatewords:18 }}</p>
+        <a href="{% url 'job_detail' job.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No jobs found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

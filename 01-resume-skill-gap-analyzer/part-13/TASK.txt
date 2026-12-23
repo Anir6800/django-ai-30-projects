@@ -1,0 +1,24 @@
+============================================================
+AI RESUME SKILL-GAP ANALYZER
+DAY 13 OF 20: MAIN LOGIC: FIND THE SKILL GAP
+============================================================
+
+GOAL
+Compare the resume with the job using plain Python and show a match score.
+
+YOUR TASK
+1. Write a function that finds skills in a text.
+2. Compare resume skills with job skills using sets.
+3. Calculate the match score as a percentage.
+4. Show matched, missing and extra skills as badges.
+
+YOU ARE DONE WHEN
+[ ] Java is not found in a text that only says JavaScript
+[ ] The sample resume gives a score and missing skills
+
+EXTRA CHALLENGE (OPTIONAL)
+Show a different progress bar colour for scores below 40, 40-70 and above 70.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: find the skill gap"

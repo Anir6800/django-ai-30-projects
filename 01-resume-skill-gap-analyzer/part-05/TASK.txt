@@ -1,0 +1,24 @@
+============================================================
+AI RESUME SKILL-GAP ANALYZER
+DAY 5 OF 20: MODELS AND MIGRATIONS
+============================================================
+
+GOAL
+Create database tables for skills and job descriptions using Python classes.
+
+YOUR TASK
+1. Create a Skill model with name, category and aliases.
+2. Create a JobDescription model with title, company, description and created date.
+3. Make and apply the migrations.
+4. Add three skills using the Django shell.
+
+YOU ARE DONE WHEN
+[ ] The migration file exists
+[ ] Skill.objects.count() returns 3
+
+EXTRA CHALLENGE (OPTIONAL)
+In the shell, find all skills whose name starts with P using name__startswith.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 5: Models and migrations"

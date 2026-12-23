@@ -1,0 +1,56 @@
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .forms import JobForm
+from .models import JobDescription
+
+
+def home(request):
+    steps = [
+        {"title": "Upload your resume", "text": "PDF or text file."},
+        {"title": "Choose a job", "text": "Use a sample or add your own."},
+        {"title": "See the gap", "text": "Get a score and missing skills."},
+    ]
+    return render(request, "analyzer/home.html", {"steps": steps})
+
+
+def about(request):
+    return render(request, "analyzer/about.html")
+
+
+def job_list(request):
+    jobs = JobDescription.objects.all()
+    return render(request, "analyzer/job_list.html", {"jobs": jobs})
+
+
+def job_detail(request, pk):
+    job = get_object_or_404(JobDescription, pk=pk)
+    return render(request, "analyzer/job_detail.html", {"job": job})
+
+
+def job_create(request):
+    form = JobForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        job = form.save()
+        messages.success(request, "Job added.")
+        return redirect("job_detail", pk=job.pk)
+    return render(request, "analyzer/form.html", {"form": form, "heading": "Add a job"})
+
+
+def job_update(request, pk):
+    job = get_object_or_404(JobDescription, pk=pk)
+    form = JobForm(request.POST or None, instance=job)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Job updated.")
+        return redirect("job_detail", pk=job.pk)
+    return render(request, "analyzer/form.html", {"form": form, "heading": "Edit job"})
+
+
+def job_delete(request, pk):
+    job = get_object_or_404(JobDescription, pk=pk)
+    if request.method == "POST":
+        job.delete()
+        messages.success(request, "Job deleted.")
+        return redirect("job_list")
+    return render(request, "analyzer/confirm_delete.html", {"object": job})

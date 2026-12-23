@@ -1,0 +1,11 @@
+{% extends "analyzer/base.html" %}
+
+{% block content %}
+<h1>Find the skills missing from your resume</h1>
+<p class="lead">Compare your resume with any job description.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

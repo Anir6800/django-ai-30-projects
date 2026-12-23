@@ -1,0 +1,24 @@
+============================================================
+AI RESUME SKILL-GAP ANALYZER
+DAY 15 OF 20: SAVE RESULTS AND SHOW HISTORY
+============================================================
+
+GOAL
+Save every analysis so students can open old results and see their progress.
+
+YOUR TASK
+1. Create an Analysis model that stores the score and skill lists.
+2. Save every analysis automatically.
+3. Create a history page and a result page.
+4. Allow the owner to delete a result.
+
+YOU ARE DONE WHEN
+[ ] Two analyses appear in the history
+[ ] Another user cannot open your result
+
+EXTRA CHALLENGE (OPTIONAL)
+Show the change in score compared with the previous analysis of the same job.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Save results and show history"

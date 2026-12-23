@@ -1,0 +1,16 @@
+{% extends "analyzer/base.html" %}
+
+{% block title %}{{ job.title }} | Skill-Gap Analyzer{% endblock %}
+
+{% block content %}
+<a href="{% url 'job_list' %}">Back to jobs</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ job.title }}</h1>
+    <p class="text-secondary">
+      {{ job.company|default:"Company not given" }} | Added {{ job.created_at|date:"d M Y" }}
+    </p>
+    {{ job.description|linebreaks }}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "analyzer/base.html" %}
+
+{% block title %}{{ resume.title }} | Skill-Gap Analyzer{% endblock %}
+
+{% block content %}
+<a href="{% url 'resume_list' %}">Back to my resumes</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ resume.title }}</h1>
+    <p class="text-secondary">This is the text the app can read from your file:</p>
+    <div class="bg-light rounded p-3">{{ resume.text|linebreaksbr }}</div>
+    <a class="btn btn-outline-danger btn-sm mt-3" href="{% url 'resume_delete' resume.pk %}">Delete</a>
+  </div>
+</div>
+{% endblock %}

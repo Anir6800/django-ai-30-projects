@@ -1,0 +1,25 @@
+{% extends "analyzer/base.html" %}
+
+{% block title %}History | Skill-Gap Analyzer{% endblock %}
+
+{% block content %}
+<h1 class="h3">My history</h1>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Job</th><th>Resume</th><th>Score</th><th></th></tr></thead>
+    <tbody>
+      {% for analysis in analyses %}
+      <tr>
+        <td>{{ analysis.created_at|date:"d M Y" }}</td>
+        <td>{{ analysis.job }}</td>
+        <td>{{ analysis.resume.title }}</td>
+        <td><strong>{{ analysis.score }}%</strong></td>
+        <td><a href="{% url 'analysis_detail' analysis.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No results yet. <a href="{% url 'analyze' %}">Start an analysis</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

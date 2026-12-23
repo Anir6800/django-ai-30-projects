@@ -1,0 +1,35 @@
+{% extends "analyzer/base.html" %}
+
+{% block title %}History | Skill-Gap Analyzer{% endblock %}
+
+{% block content %}
+<h1 class="h3">My history</h1>
+<form class="d-flex gap-2 mb-3" method="get">
+  <select class="form-select w-auto" name="level" aria-label="Score filter">
+    <option value="">All scores</option>
+    <option value="low" {% if level == "low" %}selected{% endif %}>Below 40%</option>
+    <option value="medium" {% if level == "medium" %}selected{% endif %}>40% to 69%</option>
+    <option value="high" {% if level == "high" %}selected{% endif %}>70% and above</option>
+  </select>
+  <button class="btn btn-brand" type="submit">Filter</button>
+</form>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Job</th><th>Resume</th><th>Score</th><th></th></tr></thead>
+    <tbody>
+      {% for analysis in page %}
+      <tr>
+        <td>{{ analysis.created_at|date:"d M Y" }}</td>
+        <td>{{ analysis.job }}</td>
+        <td>{{ analysis.resume.title }}</td>
+        <td><strong>{{ analysis.score }}%</strong></td>
+        <td><a href="{% url 'analysis_detail' analysis.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No results found. <a href="{% url 'analyze' %}">Start an analysis</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "analyzer/_pagination.html" %}
+{% endblock %}
