@@ -1,0 +1,24 @@
+============================================================
+SMART PARKING SLOT FINDER
+DAY 19 OF 20: TESTING AND ERROR PAGES
+============================================================
+
+GOAL
+Write automatic tests for the main features and add friendly error pages.
+
+YOUR TASK
+1. Write 3 tests for the overlap rule and the prediction.
+2. Test that guests are sent to the login page.
+3. Test that the last slot can be booked only once.
+4. Create your own 404 and 500 pages.
+
+YOU ARE DONE WHEN
+[ ] python manage.py test ends with OK
+[ ] If you change `<` to `<=` in overlaps, a test fails
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a test for a booking that is more than 30 days away.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 19: Testing and error pages"

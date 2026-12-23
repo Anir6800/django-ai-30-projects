@@ -25,13 +25,13 @@ Each project is taught in 20 parts, one for each working day, from setup to the 
 | 19 | [Smart Document Summarizer](19-document-summarizer/README.md) | Ready |  |
 | 20 | [AI Email Reply Generator](20-email-reply-generator/README.md) | Ready |  |
 | 21 | Blood Donor Finder | Coming soon | |
-| 22 | Second-Hand Product Marketplace | Coming soon | |
+| 22 | [Second-Hand Product Marketplace](22-second-hand-marketplace/README.md) | Ready |  |
 | 23 | Local Service Finder | Coming soon | |
 | 24 | Pet Care Assistant | Coming soon | |
 | 25 | [Digital Recipe Notebook](25-digital-recipe-notebook/README.md) | Ready |  |
 | 26 | [Online Skill Exchange](26-online-skill-exchange/README.md) | Ready |  |
 | 27 | [AI Language Pronunciation Assistant](27-pronunciation-assistant/README.md) | Ready |  |
-| 28 | Smart Parking Slot Finder | Coming soon | |
+| 28 | [Smart Parking Slot Finder](28-parking-slot-finder/README.md) | Ready |  |
 | 29 | [Image-Based Plant Identifier](29-image-based-plant-identifier/README.md) | Ready |  |
 | 30 | [AI News Summary and Bias Detector](30-news-bias-detector/README.md) | Ready |  |
 

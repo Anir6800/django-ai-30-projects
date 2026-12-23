@@ -1,0 +1,25 @@
+============================================================
+SECOND-HAND PRODUCT MARKETPLACE
+DAY 11 OF 20: SELLERS AND PERMISSIONS
+============================================================
+
+GOAL
+Connect every product to its seller, so everyone can see it but only the seller can change it.
+
+YOUR TASK
+1. Add an owner to each product.
+2. Allow only the owner to edit or delete.
+3. Create a My products page.
+4. Show the seller on the product page.
+5. Test with two different accounts.
+
+YOU ARE DONE WHEN
+[ ] User B gets a 404 for the edit page of user A
+[ ] My products shows only your own products
+
+EXTRA CHALLENGE (OPTIONAL)
+Create a public page that shows all products of one seller.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 11: Sellers and permissions"

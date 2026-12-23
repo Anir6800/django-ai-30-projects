@@ -1,0 +1,5 @@
+{% if fair %}
+<span class="badge {% if fair.verdict == 'fair' %}text-bg-success{% elif fair.verdict == 'low' %}text-bg-primary{% else %}text-bg-warning{% endif %}">
+  {% if fair.verdict == "fair" %}Fair price{% elif fair.verdict == "low" %}Low price{% else %}High price{% endif %}
+</span>
+{% else %}<span class="badge text-bg-secondary">Not enough items</span>{% endif %}

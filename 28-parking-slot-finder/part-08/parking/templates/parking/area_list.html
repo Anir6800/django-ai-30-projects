@@ -1,0 +1,28 @@
+{% extends "parking/base.html" %}
+
+{% block title %}Parking areas | Parking Finder{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Parking areas</h1>
+  <a class="btn btn-brand" href="{% url 'area_create' %}">Add a parking area</a>
+</div>
+
+<div class="row g-3">
+  {% for area in areas %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5 mb-1">{{ area.name }}</h2>
+        <p class="text-secondary mb-2">{{ area.address }}</p>
+        <p class="mb-1">{{ area.car_slots }} car slots, {{ area.bike_slots }} bike slots</p>
+        <p class="mb-2"><strong>Rs {{ area.price_per_hour }}</strong> per hour</p>
+        <a href="{% url 'area_detail' area.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No parking areas found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

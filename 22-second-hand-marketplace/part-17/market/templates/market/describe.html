@@ -1,0 +1,27 @@
+{% extends "market/base.html" %}
+
+{% block title %}New description | Campus Bazaar{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h1 class="h3">New description
+      <span class="badge text-bg-light border fs-6">
+        {% if source == "gemini" %}Written by Gemini AI{% else %}Demo mode{% endif %}
+      </span>
+    </h1>
+    <form method="post" action="{% url 'product_update' product.pk %}" class="card card-body">
+      {% csrf_token %}
+      <p>Read the text, correct it and save. {% if source == "gemini" %}AI can make mistakes.{% endif %}
+        You are responsible for what you sell.</p>
+      <label class="form-label fw-semibold" for="{{ form.description.id_for_label }}">Description</label>
+      {{ form.description }}
+      {% for field in form %}{% if field.name != "description" %}{{ field.as_hidden }}{% endif %}{% endfor %}
+      <div class="mt-3">
+        <button class="btn btn-brand" type="submit">Save description</button>
+        <a class="btn btn-outline-secondary" href="{% url 'product_detail' product.pk %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

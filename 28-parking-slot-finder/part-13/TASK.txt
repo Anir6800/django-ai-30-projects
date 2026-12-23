@@ -1,0 +1,24 @@
+============================================================
+SMART PARKING SLOT FINDER
+DAY 13 OF 20: MAIN LOGIC: FREE SLOTS AND SAFE BOOKING
+============================================================
+
+GOAL
+Find the slots that are free at the arrival time, and never book one slot for two people.
+
+YOUR TASK
+1. Write a function that checks if two periods overlap.
+2. Find the free slots of one area for a chosen time.
+3. Book the first free slot inside a transaction.
+4. Show a ticket after the booking.
+
+YOU ARE DONE WHEN
+[ ] The same slot cannot be booked twice for the same time
+[ ] A booking from 12:00 is allowed after one that ends at 12:00
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the user choose one of the free slots.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: free slots and safe booking"

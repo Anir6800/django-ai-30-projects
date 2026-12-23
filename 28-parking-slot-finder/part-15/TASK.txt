@@ -1,0 +1,24 @@
+============================================================
+SMART PARKING SLOT FINDER
+DAY 15 OF 20: BOOKING HISTORY AND CANCELLING
+============================================================
+
+GOAL
+Show each user's bookings, allow cancelling before the start, and give the owner a list for today.
+
+YOUR TASK
+1. Show a list of the user's own bookings.
+2. Show Coming, Now, Finished or Cancelled.
+3. Allow cancelling only before the start.
+4. Show today's bookings to the area owner.
+
+YOU ARE DONE WHEN
+[ ] After cancelling, the slot is free in the search
+[ ] User B gets a 404 on user A's booking
+
+EXTRA CHALLENGE (OPTIONAL)
+Send an email when a booking is cancelled (use Django's console email).
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Booking history and cancelling"

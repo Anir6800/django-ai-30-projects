@@ -1,0 +1,24 @@
+============================================================
+SMART PARKING SLOT FINDER
+DAY 9 OF 20: EDIT, DELETE AND VALIDATION
+============================================================
+
+GOAL
+Complete the CRUD features and check the price and the number of slots.
+
+YOUR TASK
+1. Add an edit page for parking areas.
+2. Add a delete page that asks for confirmation.
+3. Check the price and the number of slots.
+4. Show a success message after each action.
+
+YOU ARE DONE WHEN
+[ ] You can add, edit and delete a parking area
+[ ] Changing 6 car slots to 5 is refused with a clear message
+
+EXTRA CHALLENGE (OPTIONAL)
+Check that latitude is between -90 and 90.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 9: Edit, delete and validation"

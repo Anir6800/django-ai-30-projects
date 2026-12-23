@@ -1,0 +1,24 @@
+============================================================
+SMART PARKING SLOT FINDER
+DAY 12 OF 20: FIND PARKING ON A MAP
+============================================================
+
+GOAL
+Let users choose their place on a map and see parking areas sorted by distance.
+
+YOUR TASK
+1. Write a function for the distance between two points.
+2. Create a search form with vehicle, distance and position.
+3. Show the results on a Leaflet map.
+4. Show the same results in a list, nearest first.
+
+YOU ARE DONE WHEN
+[ ] A 2 km search shows fewer areas than 10 km
+[ ] Clicking the map and searching changes the order
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a maximum price to the search form.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Find parking on a map"

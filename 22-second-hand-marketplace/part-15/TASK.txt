@@ -1,0 +1,25 @@
+============================================================
+SECOND-HAND PRODUCT MARKETPLACE
+DAY 15 OF 20: OFFERS, COUNTER-OFFERS AND PRACTICE PAYMENT
+============================================================
+
+GOAL
+Let buyer and seller agree on a price with offers, and finish with a clearly marked practice payment.
+
+YOUR TASK
+1. Create an Offer model with an amount and a status.
+2. Let the buyer make an offer.
+3. Let both sides accept, close or send a new price in turn.
+4. Show the contact only after an accepted offer.
+5. Add a practice payment page with a clear warning.
+
+YOU ARE DONE WHEN
+[ ] Two users agree on a price after one counter-offer
+[ ] The practice payment page has no card or UPI field
+
+EXTRA CHALLENGE (OPTIONAL)
+Close an open offer automatically when it is older than 7 days.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 15: Offers, counter-offers and practice payment"

@@ -1,0 +1,123 @@
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.http import FileResponse, Http404
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .forms import PhotoForm, ProductForm, SignUpForm
+from .models import Product, ProductPhoto
+
+
+def home(request):
+    steps = [
+        {"title": "Add your item", "text": "Photos, price and condition."},
+        {"title": "Check the price", "text": "See what similar items cost."},
+        {"title": "Agree with an offer", "text": "Offer, counter-offer, accept."},
+    ]
+    return render(request, "market/home.html", {"steps": steps})
+
+
+def about(request):
+    return render(request, "market/about.html")
+
+
+def signup(request):
+    form = SignUpForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        user = form.save()
+        login(request, user)
+        messages.success(request, f"Welcome, {user.username}!")
+        return redirect("product_list")
+    context = {"form": form, "heading": "Create your account", "button": "Sign up"}
+    return render(request, "market/form.html", context)
+
+
+def product_list(request):
+    products = Product.objects.select_related("category", "owner").prefetch_related("photos")
+    return render(request, "market/product_list.html", {"products": products})
+
+
+def product_detail(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+    return render(request, "market/product_detail.html", {"product": product})
+
+
+@login_required
+def product_create(request):
+    form = ProductForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        product = form.save(commit=False)
+        product.owner = request.user
+        product.save()
+        messages.success(request, "Product added. Now add some photos.")
+        return redirect("product_photos", pk=product.pk)
+    context = {"form": form, "heading": "Add a product"}
+    return render(request, "market/form.html", context)
+
+
+@login_required
+def product_update(request, pk):
+    product = get_object_or_404(Product, pk=pk, owner=request.user)
+    form = ProductForm(request.POST or None, instance=product)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Product updated.")
+        return redirect("product_detail", pk=product.pk)
+    context = {"form": form, "heading": "Edit product"}
+    return render(request, "market/form.html", context)
+
+
+@login_required
+def product_delete(request, pk):
+    product = get_object_or_404(Product, pk=pk, owner=request.user)
+    if request.method == "POST":
+        for photo in product.photos.all():
+            photo.photo.delete(save=False)  # remove the files from the disk too
+        product.delete()
+        messages.success(request, "Product deleted.")
+        return redirect("product_list")
+    return render(request, "market/confirm_delete.html", {"object": product})
+
+
+@login_required
+def my_products(request):
+    products = request.user.products.select_related("category", "owner").prefetch_related("photos")
+    context = {"products": products, "heading": "My products"}
+    return render(request, "market/product_list.html", context)
+
+
+def send_photo(photo):
+    """Sends a saved photo to the browser."""
+    try:
+        return FileResponse(photo.open("rb"), content_type="image/jpeg")
+    except (FileNotFoundError, ValueError):  # the file is missing or was never added
+        raise Http404
+
+
+def photo_file(request, pk):
+    """Product photos are public, but the media folder is not."""
+    return send_photo(get_object_or_404(ProductPhoto, pk=pk).photo)
+
+
+@login_required
+def product_photos(request, pk):
+    product = get_object_or_404(Product, pk=pk, owner=request.user)
+    new_photo = ProductPhoto(product=product)
+    form = PhotoForm(request.POST or None, request.FILES or None, instance=new_photo)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Photo added.")
+        return redirect("product_photos", pk=product.pk)
+    context = {"product": product, "form": form}
+    return render(request, "market/product_photos.html", context)
+
+
+@login_required
+def photo_delete(request, pk):
+    photo = get_object_or_404(ProductPhoto, pk=pk, product__owner=request.user)
+    if request.method == "POST":
+        photo.photo.delete(save=False)
+        photo.delete()
+        messages.success(request, "Photo deleted.")
+        return redirect("product_photos", pk=photo.product_id)
+    return render(request, "market/confirm_delete.html", {"object": photo})

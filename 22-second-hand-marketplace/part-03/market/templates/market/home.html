@@ -1,0 +1,11 @@
+{% extends "market/base.html" %}
+
+{% block content %}
+<h1>Buy and sell used things</h1>
+<p class="lead">Check the fair price and agree with offers.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "market/base.html" %}
+{% load humanize %}
+
+{% block title %}{{ product.title }} | Campus Bazaar{% endblock %}
+
+{% block content %}
+<a href="{% url 'product_list' %}">Back to products</a>
+<div class="card mt-3 overflow-hidden">
+  <div class="row g-0">
+  <div class="col-md-5">
+    {% include "market/_photo.html" %}
+    <div class="d-flex gap-2 p-2">
+      {% for photo in product.photos.all|slice:"1:" %}
+      <a href="{% url 'photo_file' photo.pk %}"><img class="small-photo" src="{% url 'photo_file' photo.pk %}" alt="Photo {{ forloop.counter|add:1 }}"></a>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="card-body col-md-7">
+    <span class="badge text-bg-light border">{{ product.category }}</span>
+    <span class="badge text-bg-light border">{{ product.get_condition_display }}</span>
+    {% include "market/_seller.html" %}
+    {% if product.status != "available" %}{% include "market/_status.html" with status=product.status label=product.get_status_display %}{% endif %}
+    <h1 class="h3 mt-2">{{ product.title }}</h1>
+    <p class="fs-3 fw-semibold mb-1">Rs {{ product.price|intcomma }}</p>
+    <p class="text-secondary">
+      Price when new: Rs {{ product.original_price|intcomma }} |
+      {% if product.age_years %}
+      {{ product.age_years }} year{{ product.age_years|pluralize }} old
+      {% else %}Less than 1 year old{% endif %} |
+      {{ product.area }}
+    </p>
+    <div class="alert alert-light border">
+      {% include "market/_verdict.html" %}
+      {% if fair %}
+      <strong class="ms-1">Rs {{ fair.low|intcomma }} to {{ fair.high|intcomma }}</strong>
+      <div class="small mt-1">
+        {{ fair.count }} similar items cost about {{ fair.share }}% of their price when new.
+        {% if fair.verdict == "low" %}This one is cheaper, so check carefully why.{% endif %}
+      </div>
+      {% else %}
+      <span class="small ms-1">We need at least 3 similar items to find a fair price.</span>
+      {% endif %}
+    </div>
+    {{ product.description|linebreaks }}
+    {% if product.owner is None %}
+    <p class="small text-secondary">This is a sample product, so nobody can answer an offer.</p>
+    {% elif product.owner != user and product.status == "available" %}
+    <p><a class="btn btn-brand" href="{% url 'offer_create' product.pk %}">Make an offer</a></p>
+    {% endif %}
+    <form method="post" action="{% url 'compare_change' product.pk %}" class="mb-3">
+      {% csrf_token %}
+      <button class="btn btn-outline-secondary btn-sm" type="submit">{% if in_compare %}Remove from compare{% else %}Add to compare{% endif %}</button>
+    </form>
+    {% if product.owner == user %}
+    <form method="post" action="{% url 'product_describe' product.pk %}" class="mb-3">
+      {% csrf_token %}
+      <button class="btn btn-brand btn-sm" type="submit">Write a description for me</button>
+      <div class="form-text">With a Gemini key, this sends the first photo and the public details to Google. Demo mode sends nothing.</div>
+    </form>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'product_photos' product.pk %}">Photos</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'product_update' product.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'product_delete' product.pk %}">Delete</a>
+    {% endif %}
+  </div>
+  </div>
+</div>
+
+{% if similar %}
+<h2 class="h5 mt-4">Similar items</h2>
+<div class="row g-3">
+  {% for product in similar %}
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <a href="{% url 'product_detail' product.pk %}">{{ product.title }}</a>
+      <div><strong>Rs {{ product.price|intcomma }}</strong>
+        <span class="text-secondary small">{{ product.get_condition_display }}, {{ product.age_years }} y</span></div>
+    </div></div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "parking/base.html" %}
+
+{% block title %}Find parking | Parking Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">Find parking</h1>
+<div class="row g-4">
+  <div class="col-lg-5">
+    <form method="get" class="card card-body two-columns">
+      {% include "parking/_fields.html" %}
+      <div class="d-flex gap-2">
+        <button class="btn btn-brand" type="submit">Search</button>
+        <button class="btn btn-outline-secondary" type="button" id="use-my-location">Use my location</button>
+      </div>
+    </form>
+  </div>
+  <div class="col-lg-7">
+    {% include "parking/_map.html" %}
+    <p class="small text-secondary mt-2">
+      Click the map to choose your place, then press Search. Numbers show the free slots at your time.
+      Grey pins are full.
+    </p>
+  </div>
+</div>
+<h2 class="h5 mt-4">{{ results|length }} parking area{{ results|length|pluralize }} found</h2>
+<div class="list-group">
+  {% for result in results %}
+  <div class="list-group-item d-flex justify-content-between align-items-center">
+    <span>
+      <a class="fw-bold" href="{% url 'area_detail' result.area.pk %}">{{ result.area.name }}</a><br>
+      <small class="text-secondary">{{ result.area.address }}, {{ result.km }} km away</small>
+    </span>
+    <span class="text-end">
+      {% if result.free %}
+      <a class="btn btn-brand btn-sm me-2" href="{% url 'booking_create' result.area.pk %}?{{ query }}">Book</a>
+      {% endif %}
+      <strong>{% if result.free %}{{ result.free }} of {{ result.slots }} free{% else %}Full{% endif %}</strong><br>
+      <small>Rs {{ result.area.price_per_hour }} per hour</small>
+    </span>
+  </div>
+  {% empty %}
+  <p>No parking area found. Try a longer distance.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+from django.db import models
+
+
+class Vehicle(models.TextChoices):
+    CAR = "car", "Car"
+    BIKE = "bike", "Bike"
+
+
+class ParkingArea(models.Model):
+    name = models.CharField(max_length=80)
+    address = models.CharField(max_length=120, help_text="Street or part of the city")
+    lat = models.FloatField("latitude")
+    lng = models.FloatField("longitude")
+    price_per_hour = models.PositiveIntegerField("price per hour (Rs)")
+    car_slots = models.PositiveSmallIntegerField("number of car slots", default=5)
+    bike_slots = models.PositiveSmallIntegerField("number of bike slots", default=5)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+    def make_slots(self):
+        """Adds the missing slots: C1, C2 ... for cars and B1, B2 ... for bikes."""
+        plan = [(Vehicle.CAR, "C", self.car_slots), (Vehicle.BIKE, "B", self.bike_slots)]
+        for vehicle, letter, total in plan:
+            for number in range(1, total + 1):
+                name = f"{letter}{number}"
+                self.slots.get_or_create(name=name, defaults={"vehicle": vehicle})
+
+
+class Slot(models.Model):
+    """One marked place on the ground for one vehicle."""
+    area = models.ForeignKey(ParkingArea, on_delete=models.CASCADE, related_name="slots")
+    name = models.CharField(max_length=5)
+    vehicle = models.CharField(max_length=4, choices=Vehicle.choices)
+
+    class Meta:
+        ordering = ["area", "id"]
+        constraints = [
+            models.UniqueConstraint(fields=["area", "name"], name="one_slot_name_per_area"),
+        ]
+
+    def __str__(self):
+        return f"{self.name}, {self.area}"

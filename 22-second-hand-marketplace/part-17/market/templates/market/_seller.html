@@ -1,0 +1,3 @@
+{% if product.owner is None %}<span class="badge text-bg-secondary">Sample</span>
+{% elif product.owner == user %}<span class="badge text-bg-success">My product</span>
+{% else %}<span class="small text-secondary">Seller: {{ product.owner.username }}</span>{% endif %}

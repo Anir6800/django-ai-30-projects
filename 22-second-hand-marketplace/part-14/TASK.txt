@@ -1,0 +1,25 @@
+============================================================
+SECOND-HAND PRODUCT MARKETPLACE
+DAY 14 OF 20: DESCRIPTIONS FROM GEMINI AI
+============================================================
+
+GOAL
+Let Gemini write an honest description from the facts and the photo, and use our own sentences when there is no key or internet.
+
+YOUR TASK
+1. Create a .env file and read it in settings.
+2. Send the public facts and the first photo to Gemini.
+3. Write a demo description from the same facts.
+4. Show the text to the seller before it is saved.
+
+YOU ARE DONE WHEN
+[ ] The page works without a key
+[ ] .env is listed in .gitignore
+[ ] The contact is never sent to the AI
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the seller choose the language of the description, for example Hindi or Marathi.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Descriptions from Gemini AI"

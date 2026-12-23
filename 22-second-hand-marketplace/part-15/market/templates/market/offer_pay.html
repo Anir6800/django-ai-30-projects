@@ -1,0 +1,25 @@
+{% extends "market/base.html" %}
+{% load humanize %}
+
+{% block title %}Practice payment | Campus Bazaar{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <h1 class="h3">Practice payment</h1>
+    <div class="alert alert-warning">
+      <strong>This is not a real payment.</strong> No money moves.
+      This app never asks for card, bank, UPI or OTP details.
+    </div>
+    <div class="card card-body">
+      <p>{{ offer.product }}</p>
+      <p class="fs-3 fw-semibold">Rs {{ offer.amount|intcomma }}</p>
+      <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-brand" type="submit">Pretend to pay</button>
+        <a class="btn btn-outline-secondary" href="{% url 'offer_detail' offer.pk %}">Back</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

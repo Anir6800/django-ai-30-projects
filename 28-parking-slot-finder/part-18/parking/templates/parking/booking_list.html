@@ -1,0 +1,41 @@
+{% extends "parking/base.html" %}
+
+{% block title %}My bookings | Parking Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">My bookings</h1>
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if not show %}active{% endif %}" href="?">All</a></li>
+  {% for tab in tabs %}
+  <li class="nav-item"><a class="nav-link {% if tab == show %}active{% endif %}" href="?show={{ tab }}">{{ tab|title }}</a></li>
+  {% endfor %}
+</ul>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Start</th><th>Parking area</th><th>Slot</th><th>Hours</th><th>Price</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for booking in page %}
+      <tr>
+        <td>{{ booking.start|date:"d M Y, H:i" }}</td>
+        <td>{{ booking.slot.area }}</td>
+        <td><a href="{% url 'booking_detail' booking.pk %}">{{ booking.slot.name }}</a></td>
+        <td>{{ booking.hours }}</td>
+        <td>Rs {{ booking.price }}</td>
+        <td>{{ booking.state }}</td>
+        <td>
+          {% if booking.can_cancel %}
+          <form method="post" action="{% url 'booking_cancel' booking.pk %}">
+            {% csrf_token %}
+            <button class="btn btn-outline-danger btn-sm">Cancel</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7">No bookings found. <a href="{% url 'find' %}">Find parking</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "parking/_pagination.html" %}
+{% endblock %}

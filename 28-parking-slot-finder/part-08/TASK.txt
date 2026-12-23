@@ -1,0 +1,24 @@
+============================================================
+SMART PARKING SLOT FINDER
+DAY 8 OF 20: FORMS: ADD A PARKING AREA
+============================================================
+
+GOAL
+Let people add a parking area with a safe, checked form.
+
+YOUR TASK
+1. Create a ModelForm for ParkingArea.
+2. Write a view that shows the form and saves it.
+3. Make the slots after saving.
+4. Show errors beside each field.
+
+YOU ARE DONE WHEN
+[ ] A new parking area appears in the list with its slots
+[ ] Refreshing the page does not add the area twice
+
+EXTRA CHALLENGE (OPTIONAL)
+Add help text that explains where to find latitude and longitude.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 8: Forms: add a parking area"

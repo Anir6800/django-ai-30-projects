@@ -1,0 +1,51 @@
+{% extends "parking/base.html" %}
+
+{% block title %}Busy hours | Parking Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'area_detail' area.pk %}">Back to {{ area.name }}</a>
+<h1 class="h3 mt-2">Busy hours at {{ area.name }}</h1>
+<div class="d-flex flex-wrap gap-2 mb-3">
+  {% for number, name in days %}
+  <a class="btn btn-sm {% if number == weekday %}btn-brand{% else %}btn-outline-secondary{% endif %}"
+     href="?day={{ number }}">{{ name }}</a>
+  {% endfor %}
+</div>
+{% if busy %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card card-body">
+      <h2 class="h6">Prediction for {{ day_name }} <span class="badge text-bg-light border">{{ busy.method }}</span></h2>
+      {% for row in busy.rows %}
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="busy-hour">{{ row.hour }}:00</span>
+        <div class="progress flex-grow-1" role="progressbar" aria-label="{{ row.hour }}:00"
+             aria-valuenow="{{ row.percent }}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar level-{{ row.level|lower }}" style="width: {{ row.percent }}%"></div>
+        </div>
+        <span class="busy-text">{{ row.percent }}% {{ row.level }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card card-body">
+      <h2 class="h6">Which method is better?</h2>
+      <table class="table mb-2">
+        <thead><tr><th>Method</th><th>Average error</th></tr></thead>
+        <tbody>
+          {% for name, error in busy.errors.items %}
+          <tr {% if name == busy.method %}class="fw-bold"{% endif %}><td>{{ name }}</td><td>{{ error }} points</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="mb-2">Each method learned from the older days and then predicted the last 7 days.
+        The app uses the one with the smaller error.</p>
+      <p class="small text-secondary mb-0">The past data is made-up sample data. This is a prediction, not a promise.</p>
+    </div>
+  </div>
+</div>
+{% else %}
+<p>Not enough past data yet. We need at least 14 days.</p>
+{% endif %}
+{% endblock %}

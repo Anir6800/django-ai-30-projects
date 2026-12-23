@@ -1,0 +1,11 @@
+{% extends "parking/base.html" %}
+
+{% block content %}
+<h1>Find a free parking slot before you arrive</h1>
+<p class="lead">See free slots on a map and book one in advance.</p>
+<ul>
+  {% for step in steps %}
+    <li>{{ step }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

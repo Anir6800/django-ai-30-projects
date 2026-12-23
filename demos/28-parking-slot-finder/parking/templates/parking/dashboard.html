@@ -1,0 +1,39 @@
+{% extends "parking/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard | Parking Finder{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">My bookings</span><strong class="fs-2">{{ stats.count }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Hours booked</span><strong class="fs-2">{{ stats.hours }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body">
+    <span class="text-secondary">Total price</span><strong class="fs-2">Rs {{ stats.spent }}</strong></div></div>
+</div>
+
+{% if stats.hour_chart.values %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">How full are all areas during the day?</h2>
+    <div class="chart-box"><canvas id="hour-chart" role="img" aria-label="Line chart of the average percent for each hour"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Which area is usually the fullest?</h2>
+    <div class="chart-box"><canvas id="area-chart" role="img" aria-label="Bar chart of the average percent for each area"></canvas></div>
+  </div></div>
+</div>
+{{ stats.hour_chart|json_script:"hour-data" }}
+{{ stats.area_chart|json_script:"area-data" }}
+<p class="small text-secondary mt-3">Both charts use 28 days of made-up past data.</p>
+{% else %}
+<p>No past data yet. Run <code>python manage.py seed_demo</code> to add sample data.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'parking/dashboard.js' %}"></script>
+{% endblock %}

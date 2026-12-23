@@ -1,0 +1,25 @@
+============================================================
+SECOND-HAND PRODUCT MARKETPLACE
+DAY 12 OF 20: UP TO FOUR PHOTOS PER PRODUCT
+============================================================
+
+GOAL
+Let the seller add up to four safe photos to each product and show them to every visitor.
+
+YOUR TASK
+1. Create a ProductPhoto model linked to Product.
+2. Accept only JPG, PNG and WEBP photos up to 4 MB.
+3. Allow at most four photos for each product.
+4. Show the photos on the list and detail pages.
+5. Delete the files when the product is deleted.
+
+YOU ARE DONE WHEN
+[ ] Your product shows two photos
+[ ] Another user cannot add or delete your photos
+
+EXTRA CHALLENGE (OPTIONAL)
+Let the seller choose which photo comes first.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 12: Up to four photos per product"

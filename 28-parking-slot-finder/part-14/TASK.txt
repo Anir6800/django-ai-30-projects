@@ -1,0 +1,24 @@
+============================================================
+SMART PARKING SLOT FINDER
+DAY 14 OF 20: MACHINE LEARNING: PREDICT THE BUSY HOURS
+============================================================
+
+GOAL
+Learn from past data how full a parking area will be, and test which method is better.
+
+YOUR TASK
+1. Create a table with past hours and add sample data.
+2. Predict with the average of the same weekday and hour.
+3. Predict with the 9 most similar hours.
+4. Compare both methods on the last 7 days.
+
+YOU ARE DONE WHEN
+[ ] The page shows the error of both methods
+[ ] The app uses the method with the smaller error
+
+EXTRA CHALLENGE (OPTIONAL)
+Install `scikit-learn` and compare your result with its `KNeighborsRegressor`.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 14: Machine learning: predict the busy hours"

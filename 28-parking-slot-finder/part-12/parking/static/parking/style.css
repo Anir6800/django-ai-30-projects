@@ -1,0 +1,61 @@
+:root {
+  --brand: #b45309;
+  --brand-dark: #7c2d12;
+  --soft: #fff7ed;
+}
+
+body { background: #f8fafc; }
+
+.navbar { background: var(--brand-dark); }
+
+.btn-brand { background: var(--brand); color: white; }
+.btn-brand:hover { background: var(--brand-dark); color: white; }
+
+.hero {
+  background: var(--soft);
+  border: 1px solid #fed7aa;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+}
+
+.step-number {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.card { border-color: #e2e8f0; border-radius: .75rem; }
+
+.slot {
+  display: inline-block;
+  min-width: 48px;
+  margin: 0 4px 8px 0;
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: .5rem;
+  text-align: center;
+}
+
+.map-box { height: 340px; border-radius: .75rem; border: 1px solid #cbd5e1; background: #e2e8f0; z-index: 0; }
+
+.pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: var(--brand);
+  color: white;
+  font: bold 12px/26px sans-serif;
+  text-align: center;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+}
+.pin.me { background: #0f172a; font-size: 10px; }
+.pin.soft { background: #475569; }
+
+.two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.two-columns > .d-flex { grid-column: 1 / -1; }

@@ -1,0 +1,20 @@
+TEXT = {
+    "name": "Second-Hand Product Marketplace", "brand": "Campus Bazaar", "app": "market",
+    "headline": "Buy and sell used things",
+    "subline": "Add photos, check the fair price, compare items and agree on a price with offers.",
+    "subline_short": "Check the fair price and agree with offers.",
+    "about_short": "Buy and sell used things at a fair price.",
+    "about_long": "This app finds a fair price from similar items. Buyers and sellers agree with offers\n   and counter-offers. The payment page is only for practice. No real money moves.",
+    "step1": "Add your item", "step1_text": "Photos, price and condition.",
+    "step2": "Check the price", "step2_text": "See what similar items cost.",
+    "step3_long": "Agree with an offer", "step3": "Agree with an offer", "step3_text": "Offer, counter-offer, accept.",
+    "entity": "product", "form": "ProductForm", "jobs_word": "products",
+    "color": "#c2410c", "color_dark": "#7c2d12", "color_soft": "#fff7ed", "color_border": "#fed7aa",
+    "tests": "18 tests",
+    "demo_steps": "sign up two users, add a product with a photo, check the fair price, make an offer, accept it, open the dashboard",
+    "private_note": "The payment page is only a practice page. Never add a card or UPI form to a college project.",
+    "uploads_note": "SQLite data and uploaded photos",
+    "more": {"dark teal": "dark orange", "light teal": "light orange"},
+}
+P = {"APP": "market", "BRAND": "Campus Bazaar", "MODEL": "Product", "FORM": "ProductForm", "ENTITY": "product",
+     "NOUN": "a product", "NOUNS": "products", "URL": "products"}

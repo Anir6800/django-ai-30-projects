@@ -1,0 +1,24 @@
+============================================================
+SMART PARKING SLOT FINDER
+DAY 17 OF 20: DASHBOARD AND CHARTS
+============================================================
+
+GOAL
+Show your bookings and the busiest hours and places with numbers and charts.
+
+YOUR TASK
+1. Show the number of bookings, hours and the total price.
+2. Draw a line chart of the average use by hour.
+3. Draw a bar chart of the average use by area.
+4. Show a friendly message when there is no data.
+
+YOU ARE DONE WHEN
+[ ] Both charts are visible
+[ ] A cancelled booking is not in the total price
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a chart that compares weekdays and weekends.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 17: Dashboard and charts"

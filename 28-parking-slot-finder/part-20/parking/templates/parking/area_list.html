@@ -1,0 +1,54 @@
+{% extends "parking/base.html" %}
+
+{% block title %}Parking areas | Parking Finder{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Parking areas</h1>
+  <a class="btn btn-brand" href="{% url 'area_create' %}">Add a parking area</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-5">
+    <input class="form-control" type="search" name="q" value="{{ query }}"
+           placeholder="Search by name or address" aria-label="Search parking areas">
+  </div>
+  <div class="col-md-3">
+    <select class="form-select" name="vehicle" aria-label="Vehicle">
+      <option value="">Car and bike</option>
+      {% for value, label in vehicles %}
+      <option value="{{ value }}" {% if value == vehicle %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <select class="form-select" name="sort" aria-label="Sort">
+      <option value="">By name</option>
+      <option value="price" {% if sort == "price" %}selected{% endif %}>Lowest price</option>
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-brand w-100" type="submit">Search</button></div>
+</form>
+
+<div class="row g-3">
+  {% for area in page %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge {% if area.owner == user %}text-bg-success{% else %}text-bg-secondary{% endif %} float-end">
+          {% if area.owner == user %}My parking{% elif not area.owner %}Sample{% else %}Member{% endif %}
+        </span>
+        <h2 class="h5 mb-1">{{ area.name }}</h2>
+        <p class="text-secondary mb-2">{{ area.address }}</p>
+        <p class="mb-1">{{ area.car_slots }} car slots, {{ area.bike_slots }} bike slots</p>
+        <p class="mb-2"><strong>Rs {{ area.price_per_hour }}</strong> per hour</p>
+        <a href="{% url 'area_detail' area.pk %}">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No parking areas found.</p>
+  {% endfor %}
+</div>
+{% include "parking/_pagination.html" %}
+{% endblock %}

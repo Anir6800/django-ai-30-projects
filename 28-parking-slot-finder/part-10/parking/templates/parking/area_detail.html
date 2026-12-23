@@ -1,0 +1,24 @@
+{% extends "parking/base.html" %}
+
+{% block title %}{{ area }} | Parking Finder{% endblock %}
+
+{% block content %}
+<a href="{% url 'area_list' %}">Back to the list</a>
+<div class="card mt-3">
+  <div class="card-body">
+    <h1 class="h3">{{ area.name }}</h1>
+    <p class="text-secondary">{{ area.address }}, Rs {{ area.price_per_hour }} per hour</p>
+    <h2 class="h6">Slots</h2>
+    <p>
+      {% for slot in area.slots.all %}
+      <span class="slot">{{ slot.name }}</span>
+      {% endfor %}
+    </p>
+    <p class="small text-secondary">C is for cars and B is for bikes.</p>
+    {% if user.is_authenticated %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'area_update' area.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'area_delete' area.pk %}">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

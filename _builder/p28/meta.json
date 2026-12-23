@@ -1,0 +1,10 @@
+{
+ "name": "Smart Parking Slot Finder",
+ "folder": "28-parking-slot-finder",
+ "parts": 20,
+ "tagline": "See free parking slots nearby and book one before you arrive",
+ "app": "parking",
+ "seed_line": "8 parking areas with 120 slots",
+ "shell_code": "ParkingArea.objects.create(name=\"City Mall Parking\", address=\"Navrangpura\", lat=23.0365, lng=72.5611, price_per_hour=30, car_slots=6, bike_slots=6)",
+ "vercel": "django-ai-28-parking-slot-finder"
+}

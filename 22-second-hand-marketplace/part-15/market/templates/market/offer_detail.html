@@ -1,0 +1,60 @@
+{% extends "market/base.html" %}
+{% load humanize %}
+
+{% block title %}Offer | Campus Bazaar{% endblock %}
+
+{% block content %}
+<a href="{% url 'offer_list' %}">Back to offers</a>
+<div class="row g-4 mt-1">
+  <div class="col-lg-5">
+    <div class="card overflow-hidden">
+      {% include "market/_photo.html" %}
+      <div class="card-body">
+        <h1 class="h4"><a href="{% url 'product_detail' product.pk %}">{{ product.title }}</a></h1>
+        <p class="mb-1">Asking price: Rs {{ product.price|intcomma }}</p>
+        <p class="mb-1">Seller: {{ product.owner.username }} | Buyer: {{ offer.buyer.username }}</p>
+        <p class="mb-0"><strong>Contact of the seller:</strong>
+          {% if show_contact %}{{ product.contact|default:"Not given" }}{% else %}Hidden until an offer is accepted{% endif %}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card card-body mb-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="fs-3 fw-semibold">Rs {{ offer.amount|intcomma }}</span>
+        {% include "market/_status.html" with status=offer.status label=offer.get_status_display %}
+      </div>
+      <ul class="mb-0">
+        {% for step in offer.steps.all %}
+        <li><strong>{{ step.sender.username }}</strong>: {{ step.text }}
+          <span class="text-secondary small">{{ step.created_at|date:"d M, h:i A" }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% if my_turn %}
+    <form method="post" action="{% url 'offer_answer' offer.pk %}" class="mb-3">
+      {% csrf_token %}
+      <button class="btn btn-success" name="action" value="accept">Accept Rs {{ offer.amount|intcomma }}</button>
+    </form>
+    <form method="post" action="{% url 'offer_answer' offer.pk %}" class="card card-body mb-3">
+      {% csrf_token %}
+      {% include "market/_fields.html" %}
+      <button class="btn btn-outline-secondary" name="action" value="counter">Send new price</button>
+    </form>
+    {% elif offer.status == "open" %}
+    <p>Waiting for an answer from {{ offer.next_person.username }}.</p>
+    {% elif offer.status == "accepted" %}
+    <p>Meet in a public place on campus. Check the item before you pay.</p>
+    {% if offer.buyer == user %}<a class="btn btn-brand mb-3" href="{% url 'offer_pay' offer.pk %}">Go to practice payment</a>{% endif %}
+    {% elif offer.status == "paid" %}
+    <p class="alert alert-success">Sold. Receipt number: PRACTICE-{{ offer.pk }}. No real money was moved.</p>
+    {% endif %}
+    {% if offer.status == "open" or offer.status == "accepted" %}
+    <form method="post" action="{% url 'offer_answer' offer.pk %}">
+      {% csrf_token %}
+      <button class="btn btn-outline-danger btn-sm" name="action" value="close">Close this offer</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

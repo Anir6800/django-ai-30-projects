@@ -1,0 +1,26 @@
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-4"><input class="form-control" type="search" name="q" value="{{ query }}"
+       placeholder="Search by title, detail or area" aria-label="Search products"></div>
+  <div class="col-6 col-md-2">
+    <select class="form-select" name="category" aria-label="Category">
+      <option value="">All categories</option>
+      {% for item in categories %}<option value="{{ item.pk }}" {% if category == item.pk|stringformat:"d" %}selected{% endif %}>{{ item }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-md-2">
+    <select class="form-select" name="condition" aria-label="Condition">
+      <option value="">Any condition</option>
+      {% for key, label in conditions %}<option value="{{ key }}" {% if key == condition %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-md-2"><input class="form-control" type="number" min="1" name="max_price" value="{{ max_price }}"
+       placeholder="Max Rs" aria-label="Highest price"></div>
+  <div class="col-6 col-md-2">
+    <select class="form-select" name="sort" aria-label="Order">
+      <option value="">Newest first</option>
+      <option value="price" {% if sort == "price" %}selected{% endif %}>Lowest price</option>
+    </select>
+  </div>
+  <div class="col-12"><button class="btn btn-brand" type="submit">Search</button>
+    <a class="btn btn-link" href="{% url 'product_list' %}">Clear</a></div>
+</form>

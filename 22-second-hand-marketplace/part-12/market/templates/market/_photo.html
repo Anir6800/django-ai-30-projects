@@ -1,0 +1,7 @@
+{% with first=product.photos.all.0 %}
+{% if first %}
+  <img class="product-photo" src="{% url 'photo_file' first.pk %}" alt="Photo of {{ product.title }}">
+{% else %}
+  <div class="product-photo no-photo">No photo</div>
+{% endif %}
+{% endwith %}

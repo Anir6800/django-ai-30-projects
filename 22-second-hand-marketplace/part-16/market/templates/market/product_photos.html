@@ -1,0 +1,39 @@
+{% extends "market/base.html" %}
+
+{% block title %}Photos | Campus Bazaar{% endblock %}
+
+{% block content %}
+<a href="{% url 'product_detail' product.pk %}">Back to the product</a>
+<h1 class="h3 mt-3">Photos of {{ product.title }}</h1>
+<div class="row g-3 mb-4">
+  {% for photo in product.photos.all %}
+  <div class="col-6 col-md-3">
+    <div class="card overflow-hidden">
+      <img class="product-photo" src="{% url 'photo_file' photo.pk %}" alt="Photo {{ forloop.counter }} of {{ product.title }}">
+      <a class="btn btn-outline-danger btn-sm m-2" href="{% url 'photo_delete' photo.pk %}">Delete</a>
+    </div>
+  </div>
+  {% empty %}
+  <p>No photos yet. A product with clear photos is easier to sell.</p>
+  {% endfor %}
+</div>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <form method="post" enctype="multipart/form-data" class="card card-body">
+      {% csrf_token %}
+      {% include "market/_fields.html" %}
+      <button class="btn btn-brand" type="submit">Add photo</button>
+    </form>
+  </div>
+  <div class="col-lg-6">
+    <div class="card card-body">
+      <h2 class="h6">Honest photos</h2>
+      <ul class="mb-0">
+        <li>Use daylight and a plain background.</li>
+        <li>Show scratches and other damage too.</li>
+        <li>Do not show faces, documents, bills or your address.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

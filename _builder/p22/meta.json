@@ -1,0 +1,10 @@
+{
+ "name": "Second-Hand Product Marketplace",
+ "folder": "22-second-hand-marketplace",
+ "parts": 20,
+ "tagline": "Buy and sell used things with photos, a fair price check, offers and counter-offers",
+ "app": "market",
+ "seed_line": "5 categories, 20 products",
+ "shell_code": "Category.objects.create(name=\"Books\")",
+ "vercel": "django-ai-22-secondhand-market"
+}

@@ -1,0 +1,37 @@
+{% extends "market/base.html" %}
+{% load humanize %}
+
+{% block title %}Offers | Campus Bazaar{% endblock %}
+
+{% block content %}
+<h1 class="h3">Offers</h1>
+<p class="text-secondary">Offers you made, and offers on your products.</p>
+<form class="d-flex gap-2 mb-3" method="get">
+  <select class="form-select w-auto" name="status" aria-label="Status">
+    <option value="">All offers</option>
+    {% for key, label in statuses %}<option value="{{ key }}" {% if key == status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-brand" type="submit">Filter</button>
+</form>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead><tr><th>Date</th><th>Product</th><th>Buyer</th><th>Price</th><th>Status</th><th>Next</th><th></th></tr></thead>
+    <tbody>
+      {% for offer in page %}
+      <tr>
+        <td>{{ offer.created_at|date:"d M Y" }}</td>
+        <td>{{ offer.product }}</td>
+        <td>{% if offer.buyer == user %}You{% else %}{{ offer.buyer.username }}{% endif %}</td>
+        <td>Rs {{ offer.amount|intcomma }}</td>
+        <td>{% include "market/_status.html" with status=offer.status label=offer.get_status_display %}</td>
+        <td>{% if offer.status == "open" %}{% if offer.next_person == user %}<strong>Your turn</strong>{% else %}Waiting{% endif %}{% else %}-{% endif %}</td>
+        <td><a href="{% url 'offer_detail' offer.pk %}">Open</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7">No offers found. Open a product of another user and click Make an offer.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "market/_pagination.html" %}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "market/base.html" %}
+{% load static humanize %}
+
+{% block title %}Dashboard | Campus Bazaar{% endblock %}
+
+{% block content %}
+<h1 class="h3">Dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-3"><div class="card card-body h-100">
+    <span class="text-secondary">Products for sale</span><strong class="fs-2">{{ stats.for_sale }}</strong></div></div>
+  <div class="col-6 col-md-3"><div class="card card-body h-100">
+    <span class="text-secondary">Offers to answer</span><strong class="fs-2">{{ stats.to_answer }}</strong></div></div>
+  <div class="col-6 col-md-3"><div class="card card-body h-100">
+    <span class="text-secondary">Products sold</span><strong class="fs-2">{{ stats.sold }}</strong></div></div>
+  <div class="col-6 col-md-3"><div class="card card-body h-100">
+    <span class="text-secondary">Sold for (practice)</span><strong class="fs-2">Rs {{ stats.earned|intcomma }}</strong></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">My offers by status</h2>
+    <div class="chart-box"><canvas id="offer-chart" role="img" aria-label="Bar chart of offers"></canvas></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body">
+    <h2 class="h6">Average price of products for sale</h2>
+    <div class="chart-box"><canvas id="price-chart" role="img" aria-label="Bar chart of average prices"></canvas></div>
+  </div></div>
+</div>
+{% if not stats.offer_chart.labels %}
+<p class="mt-3">You have no offers yet. <a href="{% url 'product_list' %}">Browse products</a>.</p>
+{% endif %}
+{{ stats.offer_chart|json_script:"offer-data" }}
+{{ stats.price_chart|json_script:"price-data" }}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="{% static 'market/dashboard.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,24 @@
+============================================================
+SECOND-HAND PRODUCT MARKETPLACE
+DAY 17 OF 20: DASHBOARD AND CHARTS
+============================================================
+
+GOAL
+Show sellers their products, offers and practice sales, plus the average price of each category.
+
+YOUR TASK
+1. Show the number of products for sale and sold.
+2. Show how many offers wait for your answer.
+3. Draw a chart of offers by status.
+4. Draw a chart of the average price in each category.
+
+YOU ARE DONE WHEN
+[ ] The numbers change after a practice payment
+[ ] A new user sees zeros, not an error
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a card that shows how many of your products have a high price.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 17: Dashboard and charts"

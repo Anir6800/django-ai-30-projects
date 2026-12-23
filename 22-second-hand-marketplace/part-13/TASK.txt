@@ -1,0 +1,24 @@
+============================================================
+SECOND-HAND PRODUCT MARKETPLACE
+DAY 13 OF 20: MAIN LOGIC: FAIR PRICE AND COMPARE
+============================================================
+
+GOAL
+Find a fair price from similar items and compare up to three products side by side.
+
+YOUR TASK
+1. Find other products of the same category.
+2. Calculate the average share with weights.
+3. Show the fair range and the words low, fair or high.
+4. Let a visitor compare up to three products.
+
+YOU ARE DONE WHEN
+[ ] The fair range is visible on every sample product
+[ ] Compare works without login
+
+EXTRA CHALLENGE (OPTIONAL)
+Add the town or area to the weights, because prices are different in each city.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 13: Main logic: fair price and compare"

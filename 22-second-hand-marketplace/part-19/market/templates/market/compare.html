@@ -1,0 +1,29 @@
+{% extends "market/base.html" %}
+{% load humanize %}
+
+{% block title %}Compare | Campus Bazaar{% endblock %}
+
+{% block content %}
+<h1 class="h3">Compare products</h1>
+{% if rows %}
+<div class="table-responsive">
+  <table class="table bg-white align-middle compare-table">
+    <tr><th></th>{% for product, fair in rows %}<td>{% include "market/_photo.html" %}
+      <a class="fw-semibold" href="{% url 'product_detail' product.pk %}">{{ product.title }}</a></td>{% endfor %}</tr>
+    <tr><th>Price</th>{% for product, fair in rows %}<td class="fs-5 fw-semibold">Rs {{ product.price|intcomma }}</td>{% endfor %}</tr>
+    <tr><th>Price check</th>{% for product, fair in rows %}<td>{% include "market/_verdict.html" %}
+      {% if fair %}<div class="small">Rs {{ fair.low|intcomma }} to {{ fair.high|intcomma }}</div>{% endif %}</td>{% endfor %}</tr>
+    <tr><th>Price when new</th>{% for product, fair in rows %}<td>Rs {{ product.original_price|intcomma }}</td>{% endfor %}</tr>
+    <tr><th>Condition</th>{% for product, fair in rows %}<td>{{ product.get_condition_display }}</td>{% endfor %}</tr>
+    <tr><th>Age</th>{% for product, fair in rows %}<td>{{ product.age_years }} year{{ product.age_years|pluralize }}</td>{% endfor %}</tr>
+    <tr><th>Area</th>{% for product, fair in rows %}<td>{{ product.area }}</td>{% endfor %}</tr>
+    <tr><th></th>{% for product, fair in rows %}<td>
+      <form method="post" action="{% url 'compare_change' product.pk %}">{% csrf_token %}
+        <button class="btn btn-outline-danger btn-sm" type="submit">Remove</button></form></td>{% endfor %}</tr>
+  </table>
+</div>
+{% else %}
+<p>Nothing to compare yet. Open a product and click Add to compare.</p>
+{% endif %}
+<a class="btn btn-outline-secondary" href="{% url 'product_list' %}">Browse products</a>
+{% endblock %}

@@ -1,0 +1,24 @@
+============================================================
+SMART PARKING SLOT FINDER
+DAY 16 OF 20: SEARCH, FILTERS AND PAGINATION
+============================================================
+
+GOAL
+Help users find parking areas and bookings quickly, even when there are hundreds.
+
+YOUR TASK
+1. Add a search box to the parking areas page.
+2. Add a dropdown for the vehicle and one for sorting.
+3. Show 6 areas on each page.
+4. Add tabs to the bookings page.
+
+YOU ARE DONE WHEN
+[ ] ?sort=price shows the cheapest area first
+[ ] Search and page number work together
+
+EXTRA CHALLENGE (OPTIONAL)
+Add a filter for the maximum price.
+
+SUBMIT
+- A screenshot of the working page or terminal
+- Your code, committed with the message "Day 16: Search, filters and pagination"
